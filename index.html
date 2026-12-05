@@ -55,7 +55,10 @@ svg{display:block}
 .wk .lg1{animation:lg .7s ease-in-out infinite}.wk .lg2{animation:lg .7s ease-in-out infinite reverse}
 .walk{animation:walk var(--t,10s) linear infinite}.flp{transform-box:fill-box;transform-origin:center;animation:flp var(--t,10s) step-end infinite}
 .arm.wr{transform-origin:0 0;animation:wr 1.1s ease-in-out infinite}
-.arm.typ{transform-origin:0 0;animation:typ .35s ease-in-out infinite}
+.arm.sip{transform-origin:0 0;animation:sip 6s ease-in-out infinite}
+@keyframes sip{0%,68%,100%{transform:rotate(0)}76%,90%{transform:rotate(-72deg)}}
+.tap{animation:tapk .32s steps(2) infinite}@keyframes tapk{50%{transform:translateY(-2px)}}
+.look{transform-box:fill-box;transform-origin:50% 100%;animation:look 6s ease-in-out infinite}@keyframes look{0%,40%,100%{transform:rotate(0)}50%,85%{transform:rotate(-9deg)}}
 .blk{animation:bl 1.2s steps(2) infinite}
 .bob{animation:bob 2.4s ease-in-out infinite}
 .bx{animation:belt 2.4s linear infinite}
@@ -142,7 +145,7 @@ svg{display:block}
 .hs{cursor:pointer;outline:none}
 .hs:focus-visible>*:first-child,.hs:hover>*:first-child{filter:brightness(1.12)}
 .hs:focus-visible{outline:3px dashed #3fe6ff}
-.bub{position:absolute;z-index:5;max-width:min(280px,80%);background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px 14px 12px;font-size:15px;line-height:1.4;box-shadow:0 4px 0 var(--ink);transform:translate(-50%,calc(-100% - 14px));display:none}
+.bub{position:absolute;z-index:5;width:max-content;max-width:min(280px,84%);background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px 14px 12px;font-size:15px;line-height:1.4;box-shadow:0 4px 0 var(--ink);transform:translate(-50%,calc(-100% - 14px));display:none}
 .bub b{display:block;font-family:Bungee,sans-serif;font-weight:400;font-size:15px;margin-bottom:2px}
 .bub::after{content:"";position:absolute;left:50%;bottom:-12px;width:18px;height:18px;background:var(--paper);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
 .bub.on{display:block;animation:pop .25s cubic-bezier(.3,1.6,.5,1)}
@@ -176,7 +179,7 @@ svg{display:block}
       <a class="key" href="https://github.com/ohhhhhhhm">GitHub</a>
      </div>
     </div>
-    <div class="view" id="view">
+    <div class="view hsw" id="view">
      <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-label="Cartoon production line: a robot arm loads boxes on a conveyor, workers walk the floor, a PLC blinks">
       <defs><clipPath id="hc"><rect x="30" y="200" width="450" height="80"/></clipPath></defs>
       <rect width="640" height="420" fill="#bfe3d6"/>
@@ -220,7 +223,7 @@ svg{display:block}
       </g>
       <g id="hwk"></g>
      </svg>
-     <div class="bub" id="bub" role="status" aria-live="polite"></div>
+     <div class="bub" role="status" aria-live="polite"></div>
     </div>
    </div>
    <div class="sfoot">
@@ -360,7 +363,8 @@ svg{display:block}
 .strip{flex:1;display:flex;width:400%;will-change:transform;min-height:0}
 .stn{width:25%;flex:none;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(10px,2vh,24px) max(5vw,16px)}
 .stn .art{border:4px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 8px 0 var(--ink);position:relative;aspect-ratio:600/380;max-height:62vh;width:100%;justify-self:center}
-.stn .art svg{width:100%;height:100%}
+.stn .art svg{width:100%;height:100%;clip-path:inset(0 round 16px)}
+.stn .art.hsw{overflow:visible;z-index:2}
 .cap{background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:18px 20px;box-shadow:0 6px 0 var(--ink)}
 .cap .lv{font:400 22px/1 VT323,monospace;display:inline-block;padding:3px 10px;border:2px solid var(--ink);border-radius:6px;background:var(--c)}
 .cap h3{font-size:clamp(22px,2.4vw,30px);margin:10px 0 8px}
@@ -381,22 +385,22 @@ svg{display:block}
 </style>
 <section class="plant" id="plant" data-anim>
  <div class="pin">
-  <div class="ph"><div><span class="kick" style="margin-bottom:8px">Chapter 3 &middot; Jan 2024 to now</span><h2>Into the plant</h2></div><p>At ROIMA Intelligence I work on every floor of the factory, from the robot cell to the ERP. Keep scrolling to ride the line.</p></div>
+  <div class="ph"><div><span class="kick" style="margin-bottom:8px">Chapter 3 &middot; Jan 2024 to now</span><h2>Into the plant</h2></div><p>At ROIMA Intelligence I work on every floor of the factory, from the robot cell to the ERP. Keep scrolling to ride the line, and tap anyone to see what they are up to.</p></div>
   <div class="strip" id="strip">
    <div class="stn">
-    <div class="art" style="background:#ffe9a8"><svg viewBox="0 0 600 380" aria-label="Field level: forklift, robot, conveyor and a technician at the PLC"><g id="sA"></g></svg></div>
+    <div class="art hsw" style="background:#ffe9a8"><div class="bub" role="status" aria-live="polite"></div><svg viewBox="0 0 600 380" aria-label="Field level: forklift, robot, conveyor and a technician at the PLC"><g id="sA"></g></svg></div>
     <div class="cap" style="--c:#ffe9a8"><span class="lv">ISA-95 Level 1</span><h3>Field and control</h3><p>Robots, conveyors and PLCs. I integrate MES with control systems and PLCs for consistent production data capture and end-to-end traceability.</p><ul class="tags"><li>PLC communication</li><li>OPC UA / DA</li><li>KEPServerEX</li><li>OPC Router</li></ul></div>
    </div>
    <div class="stn">
-    <div class="art" style="background:#cde7ff"><svg viewBox="0 0 600 380" aria-label="SCADA control room with an operator at the screens"><g id="sB"></g></svg></div>
+    <div class="art hsw" style="background:#cde7ff"><div class="bub" role="status" aria-live="polite"></div><svg viewBox="0 0 600 380" aria-label="SCADA control room with an operator at the screens"><g id="sB"></g></svg></div>
     <div class="cap" style="--c:#cde7ff"><span class="lv">ISA-95 Level 2</span><h3>SCADA and HMI</h3><p>Supervision, alarms and history. After go-live I troubleshoot runtime issues across MES, SCADA and backend systems.</p><ul class="tags"><li>System Platform</li><li>InTouch / OMI</li><li>Historian</li><li>Operator</li><li>Supervisor</li><li>AVEVA PI</li></ul></div>
    </div>
    <div class="stn">
-    <div class="art" style="background:#ffd9c2"><svg viewBox="0 0 600 380" aria-label="MES room: servers, a work order printer and a worker scanning with a handheld terminal"><g id="sC"></g></svg></div>
+    <div class="art hsw" style="background:#ffd9c2"><div class="bub" role="status" aria-live="polite"></div><svg viewBox="0 0 600 380" aria-label="MES room: servers, a work order printer and a worker scanning with a handheld terminal"><g id="sC"></g></svg></div>
     <div class="cap" style="--c:#ffd9c2"><span class="lv">ISA-95 Level 3</span><h3>MES</h3><p>Tech Lead for an AVEVA Composable MES implementation with AVEVA. I also built a shop-floor Handheld Terminal Interface and a Quality Management System.</p><ul class="tags"><li>AVEVA CMES</li><li>MES Client</li><li>MDM</li><li>Skelta / WorkTasks</li><li>ABB (Hitachi) MES</li><li>MS SQL Server</li></ul></div>
    </div>
    <div class="stn">
-    <div class="art" style="background:#e3d6ff"><svg viewBox="0 0 600 380" aria-label="ERP office: production data arrives in SAP and Infor M3"><g id="sD"></g></svg></div>
+    <div class="art hsw" style="background:#e3d6ff"><div class="bub" role="status" aria-live="polite"></div><svg viewBox="0 0 600 380" aria-label="ERP office: production data arrives in SAP and Infor M3"><g id="sD"></g></svg></div>
     <div class="cap" style="--c:#e3d6ff"><span class="lv">ISA-95 Level 4</span><h3>ERP</h3><p>Shop-floor-to-ERP integration, so planners see what the line actually made.</p><ul class="tags"><li>SAP</li><li>Infor M3</li><li>AVEVA EI</li><li>OI Gateway</li><li>RabbitMQ</li><li>REST APIs</li><li>WebSockets</li></ul></div>
    </div>
   </div>
@@ -462,14 +466,14 @@ svg{display:block}
 <section class="road band" id="road" data-anim>
  <div class="wrap">
   <span class="kick rv">Chapter 5 &middot; International delivery</span>
-  <h2 class="rv">From Ahmedabad to plants across Europe</h2>
+  <h2 class="rv">From Ahmedabad to the world</h2>
   <p class="lead rv">I work with international teams and customers, and I flew to Germany to support Henkel on site: leading requirements workshops with plant stakeholders and key users, and supporting the MES deployment and go-live.</p>
   <div class="sky" aria-hidden="true">
    <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet">
     <g fill="#fff" stroke="#1d1a2b" stroke-width="3"><g class="cl"><path d="M60 70a24 24 0 0 1 44-14 20 20 0 0 1 34 18H60Z"/></g><g class="cl" style="animation-delay:-14s"><path d="M300 40a24 24 0 0 1 44-14 20 20 0 0 1 34 18h-78Z"/></g></g>
-    <path id="arc" d="M90 250 C 360 20, 840 20, 1110 210" fill="none" stroke="#1d1a2b" stroke-width="3" stroke-dasharray="10 10"/>
+    <path id="arc" d="M90 250 C 360 20, 840 20, 1086 182" fill="none" stroke="#1d1a2b" stroke-width="3" stroke-dasharray="10 10"/>
     <g><circle cx="90" cy="250" r="12" fill="#ff8a1f" stroke="#1d1a2b" stroke-width="3"/><text x="90" y="290" text-anchor="middle" font-family="Bungee" font-size="20" fill="#1d1a2b">Ahmedabad</text></g>
-    <g><circle cx="1110" cy="210" r="12" fill="#ffd23f" stroke="#1d1a2b" stroke-width="3"/><text x="1110" y="250" text-anchor="middle" font-family="Bungee" font-size="20" fill="#1d1a2b">Germany</text></g>
+    <g><circle cx="1110" cy="196" r="30" fill="#3fa7ff" stroke="#1d1a2b" stroke-width="3"/><path d="M1094 178q12-6 18 4t-4 16-14-4ZM1116 200q12-4 16 6t-8 14-10-8Z" fill="#46e88a" stroke="#1d1a2b" stroke-width="2.5"/><path d="M1080 196h60M1110 166c-14 18-14 42 0 60M1110 166c14 18 14 42 0 60" fill="none" stroke="#1d1a2b" stroke-width="1.5" opacity=".45"/><text x="1110" y="256" text-anchor="middle" font-family="Bungee" font-size="20" fill="#1d1a2b">The world</text></g>
     <g id="plane"><g transform="rotate(0)"><path d="M-34 0 L26 -6 Q40 0 26 6 Z" fill="#fff" stroke="#1d1a2b" stroke-width="3" stroke-linejoin="round"/><path d="M0 -4 L-12 -30 L-2 -30 L14 -4 Z M0 4 L-12 30 L-2 30 L14 4Z M-30 -2 L-38 -16 L-32 -16 L-22 -2Z" fill="#ff8a1f" stroke="#1d1a2b" stroke-width="3" stroke-linejoin="round"/></g></g>
    </svg>
   </div>
@@ -497,6 +501,21 @@ svg{display:block}
 .scrub input{flex:1;min-width:160px;accent-color:#ffd23f;height:28px}
 .scrub output{background:var(--y);color:var(--ink);padding:2px 10px;border-radius:6px;border:2px solid var(--ink);white-space:nowrap}
 .desk{width:100%;max-height:460px}
+.hsw{position:relative}
+#op{cursor:pointer}
+#op .hd{transform-box:view-box;transform-origin:157px 306px;animation:snore 3.2s ease-in-out infinite}
+@keyframes snore{0%,100%{transform:rotate(22deg)}50%{transform:rotate(28deg)}}
+#op .brth{transform-box:fill-box;transform-origin:50% 100%;animation:brth 3.2s ease-in-out infinite}@keyframes brth{50%{transform:scaleY(1.05)}}
+#op .zz text{font:400 30px VT323,monospace;fill:#fff;opacity:0;transform-box:fill-box;transform-origin:center;animation:zz 3.6s ease-out infinite}
+#op .zz text:nth-child(2){animation-delay:1.2s}#op .zz text:nth-child(3){animation-delay:2.4s}
+@keyframes zz{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(26px,-70px) scale(1.4)}}
+#op .eyo,#op .mo2,#op .ex{display:none}
+#op.awake .hd{animation:none;transform:rotate(-6deg)}
+#op.awake .brth{animation:none}
+#op.awake .zz,#op.awake .eyc,#op.awake .mo{display:none}
+#op.awake .eyo,#op.awake .mo2{display:inline}
+#op.awake .ex{display:inline;animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+#op:focus{outline:none}#op:focus-visible{outline:3px dashed var(--y)}
 .glb{animation:glb 14s linear infinite}@keyframes glb{from{transform:translateX(0)}to{transform:translateX(-160px)}}
 .stm{animation:stm 2.6s ease-in-out infinite;opacity:.7}@keyframes stm{0%{transform:translateY(6px);opacity:0}50%{opacity:.7}100%{transform:translateY(-14px);opacity:0}}
 .tw{animation:bl 2.2s ease-in-out infinite}
@@ -506,7 +525,7 @@ svg{display:block}
 .hw::before{content:"";position:absolute;left:0;right:0;top:15px;border-top:3px dashed #ffffff30}
 .trk{position:absolute;bottom:4px;left:-150px;width:120px;height:48px;overflow:visible;animation:drive 20s linear infinite}
 @keyframes drive{to{transform:translateX(calc(100vw + 300px))}}
-@media(max-width:860px){.night .wrap{grid-template-columns:minmax(0,1fr)}.desk{max-height:320px;order:-1}}
+@media(max-width:860px){.night .wrap{grid-template-columns:minmax(0,1fr)}.desk{max-height:320px}#nwrap{order:-1}}
 </style>
 <section class="night band" id="night" data-anim>
  <svg class="stars px" data-s="-.2" aria-hidden="true" width="100%" height="100%"><g id="stars" fill="#fff"></g></svg>
@@ -522,7 +541,7 @@ svg{display:block}
     <div class="scrub"><label for="hr">Pick an hour (IST)</label><input type="range" id="hr" min="0" max="23" step="1" value="12"><output id="ho" for="hr">12:00 covered</output></div>
    </div>
   </div>
-  <svg class="desk px" data-s=".1" viewBox="0 0 520 460" aria-label="A support engineer with a headset at a desk at night, a globe turning beside them">
+  <div class="hsw px" data-s=".1" id="nwrap"><svg class="desk" viewBox="0 0 520 460" aria-label="A support engineer asleep at a desk at night, a globe turning beside them">
    <defs><clipPath id="gc"><circle cx="400" cy="120" r="70"/></clipPath></defs>
    <g class="sunmoon" id="sm"><circle cx="90" cy="80" r="40" fill="#ffe9a8" stroke="#1d1a2b" stroke-width="3"/><circle cx="106" cy="68" r="34" fill="#0f1838" id="moonbite"/></g>
    <circle cx="400" cy="120" r="70" fill="#3a8fe8" stroke="#1d1a2b" stroke-width="4"/>
@@ -533,10 +552,30 @@ svg{display:block}
    <path d="M210 360l20-90h150l-20 90Z" fill="#c8d3f5" stroke="#1d1a2b" stroke-width="3"/>
    <path d="M232 280h138l-16 70H218Z" fill="#9fd8ff" opacity=".7"/>
    <path d="M186 300 L120 460 H420 L330 300Z" fill="#9fd8ff" opacity=".08"/>
-   <g id="sup"></g>
+   <g id="op" tabindex="0" role="button" aria-label="Night shift engineer, asleep. Click to wake him">
+    <rect x="80" y="230" width="150" height="230" fill="transparent"/>
+    <path d="M96 452V396H154M96 396V318" fill="none" stroke="#1d1a2b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M140 388H196V450" fill="none" stroke="#2f4b8f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M192 452h18" stroke="#1d1a2b" stroke-width="8" stroke-linecap="round"/>
+    <g transform="rotate(14 136 392)"><g class="brth"><rect x="114" y="304" width="44" height="90" rx="18" fill="#ff8a1f" stroke="#1d1a2b" stroke-width="3.5"/><path d="M115 346h42" stroke="#fff6c8" stroke-width="4"/></g></g>
+    <path d="M156 328 L206 354" stroke="#c98d5f" stroke-width="11" stroke-linecap="round"/>
+    <g class="hd">
+     <circle cx="164" cy="282" r="20" fill="#c98d5f" stroke="#1d1a2b" stroke-width="3.5"/>
+     <path d="M145 278a19 19 0 0 1 37 -4" fill="none" stroke="#1d1a2b" stroke-width="4" stroke-linecap="round"/>
+     <rect x="176" y="276" width="10" height="15" rx="4" fill="#ff4f7b" stroke="#1d1a2b" stroke-width="2.5"/>
+     <path d="M184 291q2 10-10 11" fill="none" stroke="#1d1a2b" stroke-width="2.5"/>
+     <path class="eyc" d="M165 281q4 4 8 0" fill="none" stroke="#1d1a2b" stroke-width="2.5" stroke-linecap="round"/>
+     <g class="eyo"><circle cx="170" cy="279" r="4.5" fill="#fff" stroke="#1d1a2b" stroke-width="2"/><circle cx="171.5" cy="279" r="2" fill="#1d1a2b"/></g>
+     <ellipse class="mo" cx="171" cy="293" rx="3" ry="4" fill="#1d1a2b"/>
+     <ellipse class="mo2" cx="171" cy="293" rx="4" ry="5" fill="#1d1a2b"/>
+    </g>
+    <g class="zz"><text x="190" y="256">z</text><text x="190" y="256">z</text><text x="190" y="256">Z</text></g>
+    <text class="ex" x="184" y="250" font-family="Bungee,sans-serif" font-size="40" fill="#ffd23f" stroke="#1d1a2b" stroke-width="2">!</text>
+   </g>
+
    <rect x="400" y="320" width="34" height="40" rx="5" fill="#ff8a1f" stroke="#1d1a2b" stroke-width="3"/><path d="M434 330q14 0 14 12t-14 10" fill="none" stroke="#1d1a2b" stroke-width="3"/>
    <path class="stm" d="M410 310q-6-10 0-20M422 310q-6-10 0-20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-  </svg>
+  </svg><div class="bub" role="status" aria-live="polite"></div></div>
  </div>
  <div class="hw" aria-hidden="true"><svg class="trk" viewBox="0 0 120 48"><path d="M104 22L170 10V42Z" fill="#ffe9a8" opacity=".22"/><rect x="2" y="6" width="74" height="30" rx="3" fill="#e0484f" stroke="#1d1a2b" stroke-width="3"/><path d="M14 9v24M26 9v24M38 9v24M50 9v24M62 9v24" stroke="#a52f35" stroke-width="2"/><text x="39" y="26" text-anchor="middle" font-family="VT323" font-size="15" fill="#fff">OG-01</text><path d="M76 16h16l12 10v10H76Z" fill="#ffd23f" stroke="#1d1a2b" stroke-width="3" stroke-linejoin="round"/><path d="M84 19h8l7 6h-15Z" fill="#9fd8ff"/><circle cx="20" cy="38" r="6" fill="#56657f" stroke="#1d1a2b" stroke-width="3"/><circle cx="58" cy="38" r="6" fill="#56657f" stroke="#1d1a2b" stroke-width="3"/><circle cx="92" cy="38" r="6" fill="#56657f" stroke="#1d1a2b" stroke-width="3"/></svg></div>
 </section>
@@ -646,38 +685,43 @@ const put=(id,h)=>{const e=$(id);if(e)e.innerHTML=h};
 const INK='#1d1a2b';
 /* cartoon worker: feet at (x,y) */
 const W=(x,y,o={})=>{const s=o.s||1,v=o.v||'#ff8a1f',sk=o.sk||'#c98d5f',pn=o.p||'#2f4b8f',hat=o.h||'#ffd23f',f=o.walk?' class="wk"':'';
- const tool=o.tool==='wrench'?'<path d="M17 -30l9 6" stroke="#8592a8" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="-23" r="4" fill="none" stroke="#8592a8" stroke-width="3"/>':o.tool==='tab'?'<rect x="14" y="-40" width="16" height="22" rx="3" fill="#2c3d63" stroke="'+INK+'" stroke-width="2.5"/><rect x="17" y="-37" width="10" height="12" fill="#46e88a"/>':o.tool==='clip'?'<rect x="13" y="-36" width="14" height="18" rx="2" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/>':'';
- const armc=o.arm?'arm '+o.arm:'';
+ const tool=o.tool==='wrench'?'<path d="M17 -30l9 6" stroke="#8592a8" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="-23" r="4" fill="none" stroke="#8592a8" stroke-width="3"/>':o.tool==='tab'?'<rect x="14" y="-40" width="16" height="22" rx="3" fill="#2c3d63" stroke="'+INK+'" stroke-width="2.5"/><rect x="17" y="-37" width="10" height="12" fill="#46e88a"/>':o.tool==='clip'?'<rect x="13" y="-36" width="14" height="18" rx="2" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/>':o.tool==='mug'?'<rect x="15" y="-38" width="9" height="10" rx="2" fill="#fff" stroke="'+INK+'" stroke-width="2"/>':'';
  const legs=o.sit?'<path d="M-4 -26 L14 -24 L14 -4" fill="none" stroke="'+pn+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>':'<path class="lg1" d="M-4 -26 L-5 0" stroke="'+pn+'" stroke-width="7" stroke-linecap="round"/><path class="lg2" d="M4 -26 L5 0" stroke="'+pn+'" stroke-width="7" stroke-linecap="round"/>';
- return '<g transform="translate('+x+' '+y+') scale('+s+')"><g'+f+'>'+legs+
- '<path d="M-8 -46 L-14 -30" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>'+
- '<rect x="-11" y="-53" width="22" height="30" rx="9" fill="'+v+'" stroke="'+INK+'" stroke-width="2.5"/><path d="M-10 -39H10" stroke="#fff6c8" stroke-width="3"/>'+
- '<g class="'+armc+'"><path d="M8 -47 L17 -31" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>'+tool+'</g>'+
- (o.head?'<path d="M-13 -62a13 13 0 0 1 26 0" fill="none" stroke="'+INK+'" stroke-width="3"/><rect x="9" y="-66" width="7" height="10" rx="3" fill="#ff4f7b" stroke="'+INK+'" stroke-width="2"/><path d="M14 -58q6 6 0 10" fill="none" stroke="'+INK+'" stroke-width="2"/>':'')+
- '<circle cy="-63" r="10" fill="'+sk+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="4" cy="-64" r="1.7" fill="'+INK+'"/><path d="M3 -59q3 2 6 0" fill="none" stroke="'+INK+'" stroke-width="1.8" stroke-linecap="round"/>'+
- (o.head?'':'<path d="M-11 -65a11 11 0 0 1 22 0Z" fill="'+hat+'" stroke="'+INK+'" stroke-width="2.5"/><rect x="-12" y="-67" width="28" height="4" rx="2" fill="'+hat+'" stroke="'+INK+'" stroke-width="2"/>')+
- '</g></g>'};
+ const back=o.cross||o.point?'':'<path d="M-8 -46 L-14 -30" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>';
+ const body='<rect x="-11" y="-53" width="22" height="30" rx="9" fill="'+v+'" stroke="'+INK+'" stroke-width="2.5"/>'+(o.tie?'<path d="M0 -52l-3 4 3 14 3-14Z" fill="#e0484f" stroke="'+INK+'" stroke-width="1.5"/>':'<path d="M-10 -39H10" stroke="#fff6c8" stroke-width="3"/>');
+ const arm=o.cross?'<path d="M-12 -42 L12 -37M-12 -37 L12 -42" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>':o.point?'<path d="M-8 -46 L-14 -30" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><path d="M8 -47 L26 -61" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>':'<g class="'+(o.arm?'arm '+o.arm:'')+'"><path d="M8 -47 L17 -31" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>'+tool+(o.tap?'<circle class="tap" cx="18" cy="-30" r="3.5" fill="'+sk+'" stroke="'+INK+'" stroke-width="1.5"/>':'')+'</g>';
+ const top=o.head?'<path d="M-13 -62a13 13 0 0 1 26 0" fill="none" stroke="'+INK+'" stroke-width="3"/><rect x="9" y="-66" width="7" height="10" rx="3" fill="#ff4f7b" stroke="'+INK+'" stroke-width="2"/><path d="M14 -58q6 6 0 10" fill="none" stroke="'+INK+'" stroke-width="2"/>':o.hair?'<path d="M-10 -64a10 10 0 0 1 20 -2q-5-3-9 0q-6-4-11 2Z" fill="#2b2233" stroke="'+INK+'" stroke-width="2"/>':'<path d="M-11 -65a11 11 0 0 1 22 0Z" fill="'+hat+'" stroke="'+INK+'" stroke-width="2.5"/><rect x="-12" y="-67" width="28" height="4" rx="2" fill="'+hat+'" stroke="'+INK+'" stroke-width="2"/>';
+ const head='<g'+(o.look?' class="look"':'')+'><circle cy="-63" r="10" fill="'+sk+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="4" cy="-64" r="1.7" fill="'+INK+'"/><path d="M3 -59q3 2 6 0" fill="none" stroke="'+INK+'" stroke-width="1.8" stroke-linecap="round"/>'+top+'</g>';
+ return '<g transform="translate('+x+' '+y+') scale('+s+')"><g'+f+'>'+legs+back+body+arm+head+'</g></g>'};
+const H=(t,tip,inner)=>'<g class="hs" tabindex="0" role="button" aria-label="'+t+'" data-t="'+t+'" data-tip="'+tip+'">'+inner+'</g>';
+const SUP={h:'#f5f7fb',v:'#d7f542',sk:'#8d5a3b'};
 const walker=(x,y,dx,t,o)=>'<g class="walk" style="--dx:'+dx+'px;--t:'+t+'s"><g class="flp" style="--t:'+t+'s">'+W(x,y,Object.assign({walk:1},o))+'</g></g>';
 const robot=(bx,by,c,d)=>'<g><rect x="'+(bx-32)+'" y="'+by+'" width="64" height="20" rx="8" fill="#56657f" stroke="'+INK+'" stroke-width="3"/><g style="transform-box:view-box;transform-origin:'+bx+'px '+by+'px;animation:ra1 '+d+'s ease-in-out infinite"><rect x="'+(bx-12)+'" y="'+(by-90)+'" width="24" height="96" rx="12" fill="'+c+'" stroke="'+INK+'" stroke-width="3"/><g style="transform-box:view-box;transform-origin:'+bx+'px '+(by-80)+'px;animation:ra2 '+d+'s ease-in-out infinite"><rect x="'+(bx-10)+'" y="'+(by-156)+'" width="20" height="82" rx="10" fill="'+c+'" stroke="'+INK+'" stroke-width="3"/><path d="M'+(bx-7)+' '+(by-152)+'v-16M'+(bx+7)+' '+(by-152)+'v-16" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><circle cx="'+bx+'" cy="'+(by-152)+'" r="8" fill="#56657f" stroke="'+INK+'" stroke-width="3"/></g><circle cx="'+bx+'" cy="'+(by-80)+'" r="11" fill="#56657f" stroke="'+INK+'" stroke-width="3"/></g><circle cx="'+bx+'" cy="'+by+'" r="13" fill="#56657f" stroke="'+INK+'" stroke-width="3"/></g>';
 const leds=(x,y,c,r)=>{let h='';for(let j=0;j<r;j++)for(let i=0;i<c;i++)h+='<rect x="'+(x+i*14)+'" y="'+(y+j*12)+'" width="8" height="6" rx="2" fill="'+((i+j)%3?'#46e88a':'#ffd23f')+'" class="blk" style="animation-delay:-'+((i*7+j*3)%10)/7+'s"/>';return h};
 
 /* hero */
 put('plcled',leds(540,222,4,3));
-put('hwk','<g class="hs" tabindex="0" role="button" aria-label="Operator" data-t="Operator" data-tip="Operators run the line. I build tools for them, like a shop-floor Handheld Terminal Interface and a Quality Management System.">'+walker(40,396,380,11,{v:'#3fa7ff',h:'#ffd23f',tool:'clip'})+'</g>'+
- '<g class="hs" tabindex="0" role="button" aria-label="Technician" data-t="Technician" data-tip="When a line stops, the fix often spans PLC, SCADA and MES at once. That is where I troubleshoot.">'+W(500,372,{v:'#ff8a1f',sk:'#8d5a3b',arm:'wr',tool:'wrench'})+'</g>');
+put('hwk',H('Shift supervisor','Checks line OEE live on a tablet. Asks if we are on plan roughly every four minutes.',W(150,376,Object.assign({tool:'tab',look:1},SUP)))+
+ H('Operator','Doing hourly quality rounds. I build tools for people like her, such as a shop-floor Handheld Terminal Interface. The clipboard has seen more coffee than paper.',walker(40,396,380,11,{v:'#3fa7ff',h:'#ffd23f',tool:'clip'}))+
+ H('Technician','Re-seating a PLC cable. Step 1: check the cable. Step 2: check the cable again. It is always the cable. When a fix spans PLC, SCADA and MES at once, that is where I come in.',W(500,372,{v:'#ff8a1f',sk:'#8d5a3b',arm:'wr',tool:'wrench'})));
 
 /* hero controls */
-const hmi=$('hmi'),st=$('st'),bub=$('bub'),view=$('view');
+const hmi=$('hmi'),st=$('st'),view=$('view');
 const setSt=(m,t)=>{hmi.classList.remove('stop','alarm');if(m)hmi.classList.add(m);st.textContent=t;st.dataset.t=t;$('kgo').setAttribute('aria-pressed',m?'false':'true');$('kst').setAttribute('aria-pressed',m==='stop'?'true':'false');$('kal').setAttribute('aria-pressed',m==='alarm'?'true':'false')};
-const say=(el,title,txt)=>{const vr=view.getBoundingClientRect();let x,y;if(el){const r=el.getBoundingClientRect();x=r.left+r.width/2-vr.left;y=r.top-vr.top}else{x=vr.width/2;y=vr.height*.4}
- x=Math.max(120,Math.min(vr.width-120,x));bub.classList.toggle('below',y<130);if(y<130&&el){const r=el.getBoundingClientRect();y=r.bottom-vr.top}bub.style.left=x+'px';bub.style.top=y+'px';bub.innerHTML='';const b=document.createElement('b');b.textContent=title;bub.append(b,document.createTextNode(txt));bub.classList.remove('on');void bub.offsetWidth;bub.classList.add('on')};
-view.addEventListener('click',e=>{const h=e.target.closest('.hs');if(h){say(h,h.dataset.t,h.dataset.tip);e.stopPropagation()}else bub.classList.remove('on')});
-view.addEventListener('keydown',e=>{const h=e.target.closest('.hs');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();say(h,h.dataset.t,h.dataset.tip)}if(e.key==='Escape')bub.classList.remove('on')});
-document.addEventListener('click',e=>{if(!view.contains(e.target)&&!e.target.closest('.sfoot'))bub.classList.remove('on')});
-$('kgo').onclick=()=>{setSt('','LINE 1 RUNNING');say(null,'Line started','Boxes are moving again.')};
-$('kst').onclick=()=>{setSt('stop','LINE 1 STOPPED');say(null,'Line stopped','Planned stop. Press START when ready.')};
-$('kal').onclick=()=>{setSt('alarm','ALARM: CONVEYOR JAM');say(null,'Alarm raised','Conveyor jam on line 1. Press ACK to acknowledge.')};
-$('kak').onclick=()=>{if(hmi.classList.contains('alarm')){setSt('','LINE 1 RUNNING');say(null,'Acknowledged','Alarm cleared, line back to running.')}else say(null,'Nothing to acknowledge','No active alarms. Try ALARM first.')};
+const closeB=x=>document.querySelectorAll('.bub.on').forEach(b=>{if(b!==x)b.classList.remove('on')});
+const say=(wrap,el,title,txt)=>{const bub=wrap.querySelector('.bub');closeB(bub);const vr=wrap.getBoundingClientRect();let x,y,below=false;
+ if(el){const r=el.getBoundingClientRect();x=r.left+r.width/2-vr.left;y=r.top-vr.top;if(y<140){below=true;y=Math.min(r.bottom-vr.top,vr.height-20)}}else{x=vr.width/2;y=vr.height*.45}
+ const half=Math.min(140,vr.width*.42);x=Math.max(half,Math.min(vr.width-half,x));
+ bub.classList.toggle('below',below);bub.style.left=x+'px';bub.style.top=y+'px';bub.innerHTML='';const b=document.createElement('b');b.textContent=title;bub.append(b,document.createTextNode(txt));bub.classList.remove('on');void bub.offsetWidth;bub.classList.add('on')};
+let sleepT=0;const op=$('op'),nwrap=$('nwrap');
+const wake=()=>{op.classList.add('awake');op.setAttribute('aria-label','Night shift engineer, awake');say(nwrap,op.querySelector('.hd'),'Night shift engineer','Huh? Wide awake! Just resting my eyes. The pager would have woken me anyway, and every ticket is covered.');clearTimeout(sleepT);sleepT=setTimeout(()=>{op.classList.remove('awake');op.setAttribute('aria-label','Night shift engineer, asleep. Click to wake him');nwrap.querySelector('.bub').classList.remove('on')},5200)};
+const act=h=>{if(h===op)return wake();const w=h.closest('.hsw');if(w)say(w,h,h.dataset.t,h.dataset.tip)};
+document.addEventListener('click',e=>{const h=e.target.closest('.hs,#op');if(h){act(h);return}if(!e.target.closest('.sfoot'))closeB(null)});
+document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.hs,#op');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(h)}if(e.key==='Escape')closeB(null)});
+$('kgo').onclick=()=>{setSt('','LINE 1 RUNNING');say(view,null,'Line started','Boxes are moving again.')};
+$('kst').onclick=()=>{setSt('stop','LINE 1 STOPPED');say(view,null,'Line stopped','Planned stop. Press START when ready.')};
+$('kal').onclick=()=>{setSt('alarm','ALARM: CONVEYOR JAM');say(view,null,'Alarm raised','Conveyor jam on line 1. Press ACK to acknowledge.')};
+$('kak').onclick=()=>{if(hmi.classList.contains('alarm')){setSt('','LINE 1 RUNNING');say(view,null,'Acknowledged','Alarm cleared, line back to running.')}else say(view,null,'Nothing to acknowledge','No active alarms. Try ALARM first.')};
 const tz=o=>{try{return new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:'Asia/Kolkata',hour12:false},o)).format(new Date())}catch(e){return''}};
 const clk=()=>{$('clk').textContent='IST '+tz({hour:'2-digit',minute:'2-digit'});$('clk2').textContent=tz({hour:'2-digit',minute:'2-digit',second:'2-digit'})};clk();setInterval(clk,1000);
 
@@ -695,11 +739,12 @@ put('sA','<rect y="300" width="600" height="80" fill="#e0c77a"/><rect y="300" wi
  '<g fill="#fff6d6" stroke="'+INK+'" stroke-width="3"><rect x="30" y="30" width="110" height="70" rx="6"/><rect x="170" y="30" width="110" height="70" rx="6"/></g>'+
  '<rect x="40" y="232" width="330" height="16" rx="8" fill="#3c4a63" stroke="'+INK+'" stroke-width="3"/><path d="M70 248v52M200 248v52M340 248v52" stroke="'+INK+'" stroke-width="6" stroke-linecap="round"/>'+
  '<g clip-path="url(#cAe)"><g class="bx" style="--bx:60px">'+[-40,20,80,140,200,260,320,380].map(x=>'<use href="#btE" x="'+x+'" y="186"/>').join('')+'</g></g><g clip-path="url(#cAf)"><g class="bx" style="--bx:60px">'+[-40,20,80,140,200,260,320,380].map(x=>'<use href="#btl" x="'+x+'" y="186"/>').join('')+'</g></g>'+
- '<path d="M210 100v22" stroke="'+INK+'" stroke-width="7"/><rect x="196" y="120" width="28" height="44" rx="5" fill="#56657f" stroke="'+INK+'" stroke-width="3"/><path d="M204 164h12l-3 10h-6Z" fill="#56657f" stroke="'+INK+'" stroke-width="2.5"/><circle cx="210" cy="180" r="3.5" fill="#3fa7ff" class="blk"/>'+
- robot(300,290,'#ff8a1f',4.2)+
+ '<path d="M210 100v22" stroke="'+INK+'" stroke-width="7"/>'+H('Filler','Fills every empty bottle that passes underneath. The drip tray is the most photographed part of the line.','<rect x="196" y="120" width="28" height="44" rx="5" fill="#56657f" stroke="'+INK+'" stroke-width="3"/><path d="M204 164h12l-3 10h-6Z" fill="#56657f" stroke="'+INK+'" stroke-width="2.5"/><circle cx="210" cy="180" r="3.5" fill="#3fa7ff" class="blk"/>')+
+ H('Capping robot','Caps every bottle the filler hands over. Never takes a break, never asks for overtime, occasionally needs a firmware update.',robot(300,290,'#ff8a1f',4.2))+
  '<rect x="470" y="150" width="90" height="150" rx="8" fill="#4c5d82" stroke="'+INK+'" stroke-width="3"/><text x="515" y="140" text-anchor="middle" font-family="Bungee" font-size="18" fill="'+INK+'">PLC</text>'+leds(482,170,4,4)+
- W(452,348,{v:'#ff8a1f',sk:'#8d5a3b',arm:'wr',tool:'wrench'})+
- '<g class="fork"><g transform="translate(400 330)"><rect x="0" y="-46" width="70" height="36" rx="8" fill="#ffd23f" stroke="'+INK+'" stroke-width="3"/><path d="M-6 -76V-4M-6 -12H-40" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><use href="#sack" x="-50" y="-58" transform="scale(.8)"/><circle cx="14" cy="-8" r="10" fill="#56657f" stroke="'+INK+'" stroke-width="3"/><circle cx="56" cy="-8" r="10" fill="#56657f" stroke="'+INK+'" stroke-width="3"/><path d="M20 -46v-30h30v30" fill="none" stroke="'+INK+'" stroke-width="4"/>'+W(36,-34,{s:.6,v:'#3fa7ff'})+'</g></g>'+
+ H('Maintenance technician','Swapping an I/O card. He labelled every wire first, because future him deserves nice things.',W(452,348,{v:'#ff8a1f',sk:'#8d5a3b',arm:'wr',tool:'wrench'}))+
+ H('Supervisor','Points at the walkway. Asks who left a pallet there, every single shift.',W(372,374,Object.assign({point:1},SUP)))+
+ '<g class="fork">'+H('Forklift driver','Bringing raw material sacks to line 1. Beeps when reversing, sings when nobody is around.','<g transform="translate(400 330)"><rect x="0" y="-46" width="70" height="36" rx="8" fill="#ffd23f" stroke="'+INK+'" stroke-width="3"/><path d="M-6 -76V-4M-6 -12H-40" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><use href="#sack" x="-50" y="-58" transform="scale(.8)"/><circle cx="14" cy="-8" r="10" fill="#56657f" stroke="'+INK+'" stroke-width="3"/><circle cx="56" cy="-8" r="10" fill="#56657f" stroke="'+INK+'" stroke-width="3"/><path d="M20 -46v-30h30v30" fill="none" stroke="'+INK+'" stroke-width="4"/>'+W(36,-34,{s:.6,v:'#3fa7ff'})+'</g>')+'</g>'+
  '<defs><clipPath id="cAe"><rect x="40" y="160" width="170" height="80"/></clipPath><clipPath id="cAf"><rect x="210" y="160" width="160" height="80"/></clipPath></defs>');
 put('sB','<rect y="300" width="600" height="80" fill="#9fbfe0"/>'+
  '<g stroke="'+INK+'" stroke-width="4"><rect x="40" y="40" width="160" height="110" rx="10" fill="#13203a"/><rect x="220" y="40" width="160" height="110" rx="10" fill="#13203a"/><rect x="400" y="40" width="160" height="110" rx="10" fill="#13203a"/></g>'+
@@ -708,23 +753,25 @@ put('sB','<rect y="300" width="600" height="80" fill="#9fbfe0"/>'+
  '<g><rect x="414" y="56" width="132" height="14" fill="#46e88a"/><rect x="414" y="78" width="132" height="14" fill="#ffd23f" class="blk"/><rect x="414" y="100" width="132" height="14" fill="#46e88a"/><rect x="414" y="122" width="132" height="14" fill="#46e88a"/></g>'+
  '<rect x="120" y="250" width="360" height="18" rx="6" fill="#6a4a8c" stroke="'+INK+'" stroke-width="3"/><path d="M150 268v32M450 268v32" stroke="'+INK+'" stroke-width="8" stroke-linecap="round"/>'+
  '<path d="M220 250l14-46h110l-14 46Z" fill="#2c3d63" stroke="'+INK+'" stroke-width="3"/><path d="M236 214h96l-8 28h-96Z" fill="#46e88a" opacity=".5"/>'+
- '<path d="M196 300v-40h40" fill="none" stroke="'+INK+'" stroke-width="6" stroke-linecap="round"/>'+W(206,286,{sit:1,v:'#3fa7ff',sk:'#c98d5f',arm:'typ',head:1})+
- walker(470,350,-380,12,{v:'#ff8a1f',tool:'clip'}));
+ '<path d="M196 300v-40h40" fill="none" stroke="'+INK+'" stroke-width="6" stroke-linecap="round"/>'+
+ H('Control room operator','Watching trends, tank level and alarms across the line. Can spot a flatlining trend from across the room, and a missing biscuit from further.',W(206,286,{sit:1,v:'#3fa7ff',sk:'#c98d5f',arm:'sip',tool:'mug',look:1,head:1}))+
+ H('Shift supervisor','Reads over the operator’s shoulder. The oldest HMI feature still in production.',W(96,300,Object.assign({cross:1},SUP)))+
+ H('Shift lead','Carrying handover notes to the next shift. The MES has them too, but tradition is tradition.',walker(470,350,-380,12,{v:'#ff8a1f',tool:'clip'})));
 put('sC','<rect y="300" width="600" height="80" fill="#e2a988"/>'+
- [40,110,180].map((x,i)=>'<rect x="'+x+'" y="70" width="60" height="230" rx="6" fill="#2c3d63" stroke="'+INK+'" stroke-width="3"/>'+leds(x+10,86,3,14)).join('')+
+ H('MES servers','Running the MES and its SQL Server database. Warm enough to proof bread. Please do not.',[40,110,180].map((x,i)=>'<rect x="'+x+'" y="70" width="60" height="230" rx="6" fill="#2c3d63" stroke="'+INK+'" stroke-width="3"/>'+leds(x+10,86,3,14)).join(''))+
  '<text x="140" y="56" text-anchor="middle" font-family="Bungee" font-size="20" fill="'+INK+'">MES</text>'+
  '<rect x="290" y="170" width="110" height="70" rx="8" fill="#eef2f7" stroke="'+INK+'" stroke-width="3"/><rect x="304" y="180" width="82" height="10" rx="3" fill="'+INK+'"/>'+
- '<g class="tick"><rect x="312" y="186" width="66" height="44" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><path d="M320 198h50M320 208h40M320 218h30" stroke="'+INK+'" stroke-width="2"/></g>'+
+ H('Work order printer','Prints batch labels and work orders from the MES. Only jams during audits.','<g class="tick"><rect x="312" y="186" width="66" height="44" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><path d="M320 198h50M320 208h40M320 218h30" stroke="'+INK+'" stroke-width="2"/></g>')+
  '<rect x="290" y="226" width="110" height="20" fill="#eef2f7" stroke="'+INK+'" stroke-width="3"/><path d="M300 246v54M390 246v54" stroke="'+INK+'" stroke-width="6" stroke-linecap="round"/>'+
  '<rect x="440" y="262" width="110" height="14" fill="#a06c3a" stroke="'+INK+'" stroke-width="3"/><use href="#btlL" x="448" y="216"/><use href="#btlL" x="472" y="216"/><use href="#btlL" x="496" y="216"/><use href="#btlL" x="520" y="216"/>'+
- '<path d="M460 284 L486 244" stroke="#ff4f7b" stroke-width="3" stroke-dasharray="4 4" class="blk"/><g class="bob"><circle cx="540" cy="190" r="15" fill="#46e88a" stroke="'+INK+'" stroke-width="3"/><path d="M533 190l5 5 9-10" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="540" y="168" text-anchor="middle" font-family="VT323" font-size="18" fill="'+INK+'">QC PASS</text></g>'+W(430,320,{v:'#46e88a',sk:'#c98d5f',tool:'tab'}));
+ '<path d="M460 284 L486 244" stroke="#ff4f7b" stroke-width="3" stroke-dasharray="4 4" class="blk"/>'+H('QC check','QC passed. The bottle looks as relieved as everyone else.','<g class="bob"><circle cx="540" cy="190" r="15" fill="#46e88a" stroke="'+INK+'" stroke-width="3"/><path d="M533 190l5 5 9-10" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="540" y="168" text-anchor="middle" font-family="VT323" font-size="18" fill="'+INK+'">QC PASS</text></g>')+H('Quality inspector','Scanning each label with the shop-floor Handheld Terminal Interface I built. Every beep adds one more line of batch genealogy.',W(430,320,{v:'#46e88a',sk:'#c98d5f',tool:'tab'})));
 put('sD','<rect y="300" width="600" height="80" fill="#bba5ee"/>'+
- '<rect x="60" y="40" width="250" height="160" rx="10" fill="#fff" stroke="'+INK+'" stroke-width="4"/><text x="80" y="74" font-family="Bungee" font-size="18" fill="'+INK+'">OUTPUT VS PLAN</text>'+
+ '<rect x="60" y="40" width="250" height="160" rx="10" fill="#fff" stroke="'+INK+'" stroke-width="4"/>'+'<g transform="translate(560 0) scale(-1 1)">'+H('Plant manager','Reviewing output against plan. Loves the chart. Would love it more if every bar were green.',W(280,300,{hair:1,tie:1,v:'#f4f4f4',p:'#3c4a63',sk:'#c98d5f',point:1}))+'</g>'+'<text x="80" y="74" font-family="Bungee" font-size="18" fill="'+INK+'">OUTPUT VS PLAN</text>'+
  [0,1,2,3,4,5].map(i=>'<rect class="bar" style="animation-delay:'+(i*.2)+'s" x="'+(84+i*36)+'" y="'+(180-[50,70,60,90,80,100][i])+'" width="24" height="'+[50,70,60,90,80,100][i]+'" rx="3" fill="'+(i%2?'#6c3cf0':'#ff8a1f')+'" stroke="'+INK+'" stroke-width="2"/>').join('')+
  '<g stroke="'+INK+'" stroke-width="4"><rect x="360" y="60" width="90" height="60" rx="8" fill="#13203a"/><rect x="470" y="60" width="90" height="60" rx="8" fill="#13203a"/></g><text x="405" y="98" text-anchor="middle" font-family="Bungee" font-size="18" fill="#fff">SAP</text><text x="515" y="96" text-anchor="middle" font-family="VT323" font-size="26" fill="#fff">Infor M3</text>'+
- '<g class="fly"><rect x="380" y="150" width="34" height="24" rx="3" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M380 150l17 13 17-13" fill="none" stroke="'+INK+'" stroke-width="3"/></g><g class="fly" style="animation-delay:-1.6s"><rect x="380" y="170" width="34" height="24" rx="3" fill="#ffd23f" stroke="'+INK+'" stroke-width="3"/><path d="M380 170l17 13 17-13" fill="none" stroke="'+INK+'" stroke-width="3"/></g>'+
+ '<g>'+H('Goods receipts','Production confirmations arriving from the MES. No emails were printed in the making of this report.','<g class="fly"><rect x="380" y="150" width="34" height="24" rx="3" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M380 150l17 13 17-13" fill="none" stroke="'+INK+'" stroke-width="3"/></g><g class="fly" style="animation-delay:-1.6s"><rect x="380" y="170" width="34" height="24" rx="3" fill="#ffd23f" stroke="'+INK+'" stroke-width="3"/><path d="M380 170l17 13 17-13" fill="none" stroke="'+INK+'" stroke-width="3"/></g>')+'</g>'+
  '<rect x="300" y="250" width="240" height="16" rx="6" fill="#6a4a8c" stroke="'+INK+'" stroke-width="3"/><path d="M320 266v34M520 266v34" stroke="'+INK+'" stroke-width="8" stroke-linecap="round"/><path d="M380 250l10-36h80l-10 36Z" fill="#eef2f7" stroke="'+INK+'" stroke-width="3"/>'+
- '<path d="M466 300v-40h-36" fill="none" stroke="'+INK+'" stroke-width="6" stroke-linecap="round"/>'+'<g transform="translate(900 0) scale(-1 1)">'+W(444,286,{sit:1,v:'#6c3cf0',sk:'#8d5a3b',arm:'typ',head:1})+'</g>');
+ '<path d="M466 300v-40h-36" fill="none" stroke="'+INK+'" stroke-width="6" stroke-linecap="round"/>'+'<g transform="translate(900 0) scale(-1 1)">'+H('Production planner','Posting confirmations to SAP and Infor M3, so the plan finally meets reality.',W(444,286,{sit:1,v:'#6c3cf0',sk:'#8d5a3b',hair:1,tap:1}))+'</g>');
 
 /* chapter 4 job sheet */
 const jobs=[['CMES','Tech Lead, Composable MES','Lead solution design for a project implementing AVEVA CMES modules, in direct partnership with AVEVA.'],['OPS','MES setup and operations','Set up, configure and maintain MES applications on AVEVA/Wonderware platforms across multiple customer sites.'],['INTEG','Shop floor to ERP','Integrate MES with control systems, PLCs and ERPs (SAP, Infor M3) via AVEVA EI, OI Gateway, RabbitMQ, OPC Router and KEPServerEX.'],['SQL','SQL Server engineering','Design, develop and tune T-SQL, stored procedures, functions, triggers and SQL Agent jobs for transfer, reporting, archival and performance.'],['WEB','MES and SCADA web apps','C# (.NET Framework/Core) REST Web APIs and WebSockets with Angular, JavaScript, HTML and CSS front ends.'],['MDM','AVEVA MDM and PoCs','Configure and customize the out-of-the-box AVEVA MDM module; deliver customer demos and proofs of concept with AVEVA.'],['DEPLOY','Deployments and upgrades','Setup, testing and stabilization, including splitting a monolithic MES into site-based environments and version upgrades.'],['ANALYSE','Process to design','Work with international teams and customers to turn shop-floor processes into MES functionality, workflows and solution designs.'],['CONSULT','Customer consulting','Requirements, design and code reviews; bug fixes, change requests, emergency hotfixes and new features from development to test to production, fully documented.'],['SUPPORT','Troubleshooting','Resolve runtime issues across MES, SCADA and backend systems after deployment, keeping data accurate and systems reliable.']];
@@ -740,7 +787,7 @@ put('port',cl.map((n,i)=>'<div class="ct rv'+(n==='Henkel'?' hl':'')+'" style="-
 let stars='';let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
 for(let i=0;i<70;i++)stars+='<circle cx="'+(rnd()*100).toFixed(1)+'%" cy="'+(rnd()*100).toFixed(1)+'%" r="'+(rnd()*1.6+.6).toFixed(1)+'"'+(i%4?'':' class="tw" style="animation-delay:-'+(rnd()*2).toFixed(1)+'s"')+'/>';
 put('stars',stars);
-put('sup',W(170,360,{sit:1,s:1.5,v:'#ff8a1f',sk:'#c98d5f',arm:'typ',head:1})+'<path d="M218 360v-56h52" fill="none" stroke="'+INK+'" stroke-width="8" stroke-linecap="round" transform="translate(-60 0)"/>');
+
 const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 let hrNow=12;try{hrNow=+tz({hour:'2-digit'})%24}catch(e){}
 const dNow=(new Date().getDay()+6)%7;
