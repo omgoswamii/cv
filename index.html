@@ -324,7 +324,7 @@ body.visiting .key.go{animation:none;background:#46e88a}
 .gen li:not(.done):not(.now) button{color:#8a8698}
 @media(max-width:600px){.tag{left:10px;bottom:10px;width:auto;max-width:72vw;padding:5px 26px 5px 8px;gap:8px}.pb{display:none}.tic{width:32px;height:32px}.tx b{font-size:13px}.tx small{font-size:15px}.gen{left:10px;bottom:76px}}
 </style>
-<button class="tag" id="tag" aria-expanded="false" aria-controls="gen" aria-label="Batch tracker: show batch genealogy"><svg class="tic" id="tic" viewBox="0 0 40 40" aria-hidden="true"></svg><span class="tx"><small>BATCH OG-0001 &middot; <span id="tn">1</span>/14</small><b id="tl">Raw material received</b><span class="pb"><i id="pb"></i></span></span></button>
+<button class="tag" id="tag" aria-expanded="false" aria-controls="gen" aria-label="Batch tracker: show batch genealogy"><svg class="tic" id="tic" viewBox="0 0 40 40" aria-hidden="true"></svg><span class="tx"><small><span class="bpre">BATCH OG-0001 &middot; </span><span id="tn">1</span>/14</small><b id="tl">Raw material received</b><span class="pb"><i id="pb"></i></span></span></button>
 <div class="gen" id="gen" hidden><p>Batch OG-0001 genealogy</p><ol id="genl"></ol></div>
 
 <style>
@@ -1020,6 +1020,94 @@ body.panic .look,body.panic .lookup{animation:look .45s ease-in-out infinite}
  </article>
 </div>
 
+<div class="dockbg" id="dockbg" aria-hidden="true"></div>
+<style>
+/* ===== mobile polish: dock, compact hero, landscape, tap targets ===== */
+button,a,.hs,.tk,.gopen,canvas{-webkit-tap-highlight-color:transparent}
+button,.key,.sw,.tk,.gopen{touch-action:manipulation}
+.scrub input{height:40px}
+.sw{width:64px;height:38px;border-radius:19px}.sw::after{width:28px;height:28px}.sw[aria-checked=true]::after{transform:translateX(26px)}
+.gx{width:40px;height:40px}
+.rail a{padding:6px 0}.rail a i{position:relative}.rail a i::after{content:"";position:absolute;inset:-12px}
+.card2 a{display:inline-block;padding:8px 0}
+.dockbg{display:none}
+/* phones, small tablets and short screens get one bottom dock */
+@media (max-width:860px),(max-height:560px){
+ body{padding-bottom:58px}
+ .dockbg{display:block;position:fixed;left:0;right:0;bottom:0;height:58px;z-index:24;background:#13203af2;border-top:3px solid var(--ink);transform:translateY(110%);transition:transform .35s ease}
+ .dockbg.show{transform:none}
+ .dockbg.thru,.sb.thru,.tag.thru{opacity:.3;pointer-events:none}
+ .tag{left:56px;right:124px;bottom:6px;width:auto;max-width:none;height:46px;padding:4px 10px 4px 6px;gap:8px;border-radius:10px;box-shadow:none}
+ .tag::after{display:none}
+ .tic{width:30px;height:30px}
+ .tx{gap:1px}.tx small{font-size:14px}.tx b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .pb{display:none}
+ .sb{right:6px;bottom:6px;width:112px;height:46px;padding:3px 10px;box-shadow:none;border-radius:10px;align-content:center}
+ .sb b{font-size:24px}.sb .sbl{font-size:15px}.sb small{font-size:13px;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .sbp{right:6px;bottom:66px}
+ .spx{display:none}
+ .gen{left:6px;bottom:66px}
+ .guide{left:4px;bottom:6px!important}
+ .gbtn{width:44px}
+ .gsay{max-width:min(240px,calc(100vw - 16px));margin-left:2px}
+ .gdot{right:-6px}
+ .kick{font-size:18px;padding:4px 10px}
+}
+/* portrait phones: a first screen that fits */
+@media (max-width:600px){
+ .hero{padding:10px 10px 34px;gap:14px}
+ .mon{padding:8px;border-radius:18px;box-shadow:0 7px 0 var(--ink)}
+ .mon::before,.mon::after{display:none}
+ .scr{border-radius:14px}
+ .sbar{padding:6px 12px;font-size:18px}.sbar .op{display:none}
+ .face{padding:14px 16px 16px}
+ .face h1{font-size:clamp(34px,11vw,46px)}
+ .face .where{display:none}
+ .chips.sm{flex-wrap:nowrap}.chips.sm .key{padding:6px 10px;font-size:13px;min-height:40px;white-space:nowrap}
+ .view{aspect-ratio:64/38}
+ .sfoot{flex-wrap:nowrap;gap:6px;padding:8px}.sfoot .key{flex:1 1 0;justify-content:center;padding:6px 0;font-size:18px;min-height:42px}.sfoot .hint{display:none}
+ .boot{padding:16px 14px}
+ .boot .wel{font-size:clamp(28px,9vw,40px)}
+ .boot .gate{margin:8px 0 6px;font-size:19px}
+ .boot .st2{font-size:19px}
+ .boot .who{margin:12px auto 16px;font-size:14.5px}
+ .boot .rules{margin:14px 0 4px;gap:6px}.boot .rules span{font-size:16px;padding:3px 10px}
+ .boot .wan{font-size:17px}
+ .cue{font-size:18px}
+ .stn .art{max-height:36vh}
+ .track{margin-bottom:66px}
+ .band{padding-block:clamp(44px,12vw,64px)}
+ .ghead{font-size:19px}
+}
+@media (max-width:400px){.bpre{display:none}}
+@media (max-width:360px){.boot .rules{display:none}.sfoot .key{font-size:16px}.sfoot .k-pl{display:none}.chips.sm .key{padding:6px 8px}.chips.sm .key svg{display:none}}
+@media (max-height:600px) and (max-width:600px){.boot .gate{display:none}.boot .who{margin:8px auto 12px}}
+/* landscape phones and short windows */
+@media (max-height:560px) and (min-width:600px){
+ .rail{display:none}
+ .hero{min-height:auto;padding:8px 12px 26px;gap:10px}
+ .mon{padding:8px;border-radius:18px}
+ .sgrid{grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr)}
+ .face{border-right:3px solid var(--ink);border-bottom:0;padding:12px 16px}
+ .face .sum,.face .where,.face .tag{display:none}
+ .face h1{font-size:34px}.face .role{font-size:14px;margin:8px 0 10px}
+ .view{aspect-ratio:auto;min-height:0;height:min(54vh,250px)}
+ .sbar{padding:5px 12px;font-size:18px}
+ .sfoot{padding:6px 10px}.sfoot .key{min-height:38px;padding:4px 12px;font-size:18px}.sfoot .hint{display:none}
+ .cue{display:none}
+ .boot{padding:10px}.boot .gate,.boot .rules,.boot .wan{display:none}.boot .wel{font-size:28px}.boot .who{margin:8px auto 12px;font-size:14px}.boot .key.go{min-height:48px}
+ .ph{padding-top:10px}.ph .kick{display:none}.ph h2{font-size:24px}.ph p{display:none}
+ .stn{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-content:center;gap:14px;padding:6px max(4vw,14px)}
+ .stn .art{max-height:56vh}
+ .cap{padding:10px 12px}.cap p{display:none}.cap h3{font-size:20px;margin:6px 0}.tags li{font-size:12.5px;padding:2px 8px}
+ .track{margin-bottom:64px;height:28px}
+ #gc{height:min(46vh,210px)}
+ .band{padding-block:40px}
+ .jscene{height:150px}
+ .night .wrap,.spark .wrap{gap:20px}
+}
+</style>
+
 <script>
 {
 document.body.classList.remove('no-js');
@@ -1240,7 +1328,7 @@ const tag=$('tag'),gen=$('gen'),tic=$('tic');let cur=-1;
 const drawGen=()=>{$('genl').innerHTML=STEPS.map((x,i)=>'<li class="'+(i<cur?'done':i===cur?'now':'')+'"><button data-i="'+i+'"><i>'+(i<cur?'&#10003;':'')+'</i>'+x[1]+'</button></li>').join('')};
 const setStep=i=>{if(i===cur)return;cur=i;tic.innerHTML=IC[i];tic.classList.remove('pop');void tic.getBBox;requestAnimationFrame(()=>tic.classList.add('pop'));$('tn').textContent=i+1;$('tl').textContent=STEPS[i][1];$('pb').style.width=((i+1)/STEPS.length*100)+'%';if(!gen.hidden)drawGen()};
 const plantP=()=>{const r=plant.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
-const track=()=>{const vh=innerHeight;let si=0;for(let i=0;i<secs.length;i++)if(secs[i].getBoundingClientRect().top<vh*.5)si=i;const id=secs[si].id;let st=SECBASE[id]||0;const stn=id==='plant'?Math.round(plantP()*3):0;st+=stn;setStep(st);tag.classList.toggle('show',scrollY>vh*.35);if(window.GUIDE_)GUIDE_.update(id,stn)};
+const track=()=>{const vh=innerHeight;let si=0;for(let i=0;i<secs.length;i++)if(secs[i].getBoundingClientRect().top<vh*.5)si=i;const id=secs[si].id;let st=SECBASE[id]||0;const stn=id==='plant'?Math.round(plantP()*3):0;st+=stn;setStep(st);tag.classList.toggle('show',scrollY>vh*.35);$('dockbg').classList.toggle('show',scrollY>vh*.35||$('sb').classList.contains('show'));if(window.GUIDE_)GUIDE_.update(id,stn)};
 tag.addEventListener('click',e=>{e.stopPropagation();const open=gen.hidden;gen.hidden=!open;tag.setAttribute('aria-expanded',open);if(open)drawGen()});
 gen.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const st=STEPS[+b.dataset.i],el=$(st[0]);let y=el.getBoundingClientRect().top+scrollY;if(st[2]!==undefined)y+=(el.offsetHeight-innerHeight)*(st[2]/3)+2;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});gen.hidden=true;tag.setAttribute('aria-expanded','false')});
 document.addEventListener('click',e=>{if(!gen.hidden&&!gen.contains(e.target)){gen.hidden=true;tag.setAttribute('aria-expanded','false')}});
@@ -1332,10 +1420,10 @@ const SB=(()=>{
  try{const d=JSON.parse(localStorage.getItem('og-story-score')||'{}');(d.f||[]).forEach(id=>{if(items.some(e=>e.dataset.sid===id))found.add(id)});boxes=+d.b||0}catch(e){}
  const save=()=>{try{localStorage.setItem('og-story-score',JSON.stringify({f:[...found],b:boxes}))}catch(e){}};
  const pad=n=>String(n).padStart(4,'0');
- const draw=bump=>{sbn.textContent=pad(found.size+boxes);sbs.textContent='stories '+found.size+'/'+total+(boxes?' + '+boxes+' boxes':'');$('sbx').textContent=found.size===total?'Every story found. You know this shop floor better than the supervisor.':(total-found.size)+' stories still hiding.';
+ const draw=bump=>{sbn.textContent=pad(found.size+boxes);sbs.innerHTML='<span class="spx">stories </span>'+found.size+'/'+total+(boxes?' + '+boxes+(boxes>1?' boxes':' box'):'');$('sbx').textContent=found.size===total?'Every story found. You know this shop floor better than the supervisor.':(total-found.size)+' stories still hiding.';
   if(bump){sb.classList.remove('bump');void sb.offsetWidth;sb.classList.add('bump')}};
  const hw=document.querySelector('.hw'),tagE=$('tag');
- const vis=()=>{sb.classList.toggle('show',found.size+boxes>0||scrollY>innerHeight*.35);const r=hw.getBoundingClientRect(),th=r.top<innerHeight&&r.bottom>innerHeight-120;sb.classList.toggle('thru',th);tagE.classList.toggle('thru',th)};
+ const vis=()=>{sb.classList.toggle('show',found.size+boxes>0||scrollY>innerHeight*.35);const r=hw.getBoundingClientRect(),th=r.top<innerHeight&&r.bottom>innerHeight-120;sb.classList.toggle('thru',th);tagE.classList.toggle('thru',th);$('dockbg').classList.toggle('thru',th);$('dockbg').classList.toggle('show',tagE.classList.contains('show')||sb.classList.contains('show'))};
  const getAC=()=>{try{if(!AC)return null;actx=actx||new AC();if(actx.resume)actx.resume();return actx}catch(e){return null}};
  const tone=(notes,type,vol)=>{const c=getAC();if(!c)return;const t=c.currentTime;notes.forEach(([f,d,len])=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(vol,t+d+.01);g.gain.exponentialRampToValueAtTime(.0005,t+d+(len||.5));o.connect(g);g.connect(c.destination);o.start(t+d);o.stop(t+d+(len||.5)+.05)})};
  const ding=()=>tone([[1318.5,0],[1760,.09]],'sine',.13);
@@ -1382,7 +1470,7 @@ const GUIDE=(()=>{
   contact:['End of the tour','Clock in and say hello before you go.']};
  const render=(t,m,hi)=>{gtx.innerHTML='';if(hi){const h=document.createElement('span');h.className='hi';h.lang='hi';h.textContent=hi;gtx.append(h)}if(t){const b=document.createElement('b');b.textContent=t;gtx.append(b)}gtx.append(document.createTextNode(m));gon.hidden=!quiet};
  const close=()=>{sayEl.classList.remove('on');sticky=false};
- const open=(t,m,o={})=>{render(t,m,o.hi);sayEl.classList.remove('on');void sayEl.offsetWidth;sayEl.classList.add('on');shownY=scrollY;sticky=!!o.sticky;clearTimeout(hideT);hideT=setTimeout(close,o.ms||(innerWidth<600?5000:6500))};
+ const open=(t,m,o={})=>{render(t,m,o.hi);sayEl.classList.remove('on');void sayEl.offsetWidth;sayEl.classList.add('on');shownY=scrollY;sticky=!!o.sticky;clearTimeout(hideT);hideT=setTimeout(close,o.ms||(innerWidth<861||innerHeight<561?4500:6500))};
  const speak=(t,m,ms,o={})=>{if(quiet&&!o.force)return;open(t,m,Object.assign({ms},o))};
  const place=()=>{const t=$('tag');g.style.setProperty('--gb',((t.classList.contains('show')?t.offsetHeight+12:8))+'px')};
  const greet=()=>{greeted=true;g.classList.add('bow');setTimeout(()=>g.classList.remove('bow'),1900);open("I'm mini Om, your guide","Welcome to Om's plant. Scroll down and follow me.",{hi:'नमस्ते!',ms:7000,sticky:true})};
