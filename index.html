@@ -17,6 +17,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Om Goswami","jobTitle":"Senior Consultant, MES & SCADA","worksFor":{"@type":"Organization","name":"ROIMA Intelligence"},"address":{"@type":"PostalAddress","addressLocality":"Ahmedabad","addressRegion":"Gujarat","addressCountry":"IN"},"email":"mailto:goswamiom000@gmail.com","alumniOf":"Pandit Deendayal Energy University","url":"https://ohhhhhhhm.github.io/cv.io/","sameAs":["https://www.linkedin.com/in/omgoswami/","https://github.com/ohhhhhhhm"],"knowsAbout":["Manufacturing Execution Systems","SCADA","AVEVA System Platform","AVEVA Composable MES","ABB MES","ISA-95","SAP integration","Infor M3","Microsoft SQL Server","C#","Angular"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=swap&text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%E0%A4%85%E0%A4%B2%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A4%BE%21" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=VT323&display=swap" rel="stylesheet">
 <style>
 /* VOICE  playful but exact: an illustrated story of one engineer's shift
@@ -42,6 +43,8 @@ svg{display:block}
 .rv.in,.no-js .rv{opacity:1;transform:none}
 .off *{animation-play-state:paused!important}
 .px{will-change:transform}
+.seam{height:clamp(20px,2.8vw,38px);background:var(--p);line-height:0;margin-bottom:-1px;position:relative;z-index:1}
+.seam svg{display:block;width:100%;height:100%}
 /* shared cartoon motion */
 @keyframes lg{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-18deg)}}
 @keyframes walk{0%{transform:translateX(0)}50%{transform:translateX(var(--dx))}100%{transform:translateX(0)}}
@@ -137,7 +140,22 @@ svg{display:block}
 .key:focus-visible{outline:3px solid #3fe6ff;outline-offset:3px}
 .key.y{background:var(--y)}
 .key svg{width:18px;height:18px;flex:none}
-.vgo{margin:2px 0 14px}
+.boot{position:absolute;inset:0;z-index:6;display:grid;place-items:center;text-align:center;padding:clamp(18px,3vw,40px);background:radial-gradient(120% 90% at 50% 35%,#1b3157,#0b1428 72%);color:#eaf2ff;border-radius:14px}
+.boot[hidden]{display:none}
+.boot::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 3px,#ffffff07 3px 4px);border-radius:14px}
+.boot>div{position:relative;z-index:1}
+.boot .st2{display:inline-flex;align-items:center;gap:8px;font:400 22px/1 VT323,monospace;color:var(--y)}
+.boot .st2 i{width:12px;height:12px;border-radius:50%;background:var(--y);border:2px solid var(--ink);animation:bl 1s steps(2) infinite}
+.boot .gate{font:400 22px/1 VT323,monospace;color:#9fb3d6;margin:12px 0 8px}
+.boot .wel{margin:0;font:400 clamp(32px,5.4vw,64px)/1.02 Bungee,Impact,sans-serif;color:var(--y);text-shadow:4px 4px 0 var(--ink)}
+.boot .who{margin:16px auto 22px;max-width:50ch;color:#d5e1f5;font-size:clamp(15px,1.5vw,17px)}
+.boot .who b{color:#fff}
+.boot .rules{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 8px}
+.boot .rules span{font:400 19px/1 VT323,monospace;border:2px solid #9fb3d6;border-radius:20px;padding:4px 12px;color:#cfe2ff}
+.boot .wan{margin:10px 0 0;font:400 19px/1 VT323,monospace;color:#9fb3d6}
+.boot.off{animation:crt .5s ease-in forwards}
+@keyframes crt{0%{transform:scale(1);opacity:1}45%{transform:scale(1,.015);opacity:1;filter:brightness(2.2)}100%{transform:scale(0,0);opacity:0}}
+.hmi.standby .view *{animation-play-state:paused!important}
 .key.go{min-height:56px;padding:10px 24px;background:var(--y);font:400 clamp(16px,1.7vw,20px)/1 Bungee,Impact,sans-serif;animation:gopulse 2.2s ease-in-out infinite}
 .key.go svg{width:20px;height:20px}
 @keyframes gopulse{0%,100%{box-shadow:0 4px 0 var(--ink),0 0 0 0 #ffd23fb0}60%{box-shadow:0 4px 0 var(--ink),0 0 0 14px #ffd23f00}}
@@ -154,7 +172,7 @@ body.visiting .key.go{animation:none;background:#46e88a}
 .hs{cursor:pointer;outline:none}
 .hs:focus-visible>*:first-child,.hs:hover>*:first-child{filter:brightness(1.12)}
 .hs:focus-visible{outline:3px dashed #3fe6ff}
-.bub{position:absolute;z-index:5;width:max-content;max-width:min(280px,84%);background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px 14px 12px;font-size:15px;line-height:1.4;box-shadow:0 4px 0 var(--ink);transform:translate(-50%,calc(-100% - 14px));display:none}
+.bub{position:absolute;z-index:8;width:max-content;max-width:min(280px,84%);background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px 14px 12px;font-size:15px;line-height:1.4;box-shadow:0 4px 0 var(--ink);transform:translate(-50%,calc(-100% - 14px));display:none}
 .bub b{display:block;font-family:Bungee,sans-serif;font-weight:400;font-size:15px;margin-bottom:2px}
 .bub::after{content:"";position:absolute;left:50%;bottom:-12px;width:18px;height:18px;background:var(--paper);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
 .bub.on{display:block;animation:pop .25s cubic-bezier(.3,1.6,.5,1)}
@@ -173,8 +191,17 @@ body.visiting .key.go{animation:none;background:#46e88a}
 </style>
 <section class="hero" id="top" data-anim>
  <div class="mon">
-  <div class="scr hmi" id="hmi">
-   <div class="sbar"><span><span class="lmp"></span><b class="gl" id="st" data-t="LINE 1 RUNNING">LINE 1 RUNNING</b></span><span class="op">OPERATOR: OM GOSWAMI</span><span id="clk" style="color:#9fb3d6">IST --:--</span></div>
+  <div class="scr hmi stop standby" id="hmi">
+   <div class="boot" id="boot"><div>
+    <span class="st2"><i></i>LINE 1 STANDBY, waiting for visitor</span>
+    <p class="gate">&gt; visitor entrance, gate 1</p>
+    <p class="wel">Welcome to<br>Om's plant</p>
+    <p class="who"><b>Om Goswami</b>, Senior Consultant for MES &amp; SCADA, has the line ready for your tour. Press start and line 1 powers up.</p>
+    <button class="key go" id="startv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8Z" fill="#1d1a2b"/></svg>Start the visit</button>
+    <div class="rules"><span>hard hat on</span><span>stay behind the yellow lines</span><span>tap anything with a story</span></div>
+    <p class="wan">&darr; or scroll down to wander on your own</p>
+   </div></div>
+   <div class="sbar"><span><span class="lmp"></span><b class="gl" id="st" data-t="LINE 1 STANDBY">LINE 1 STANDBY</b></span><span class="op">OPERATOR: OM GOSWAMI</span><span id="clk" style="color:#9fb3d6">IST --:--</span></div>
    <div class="sgrid">
     <div class="face">
      <p class="tag" id="vtag">&gt; welcome, visitor. your pass is ready</p>
@@ -182,7 +209,6 @@ body.visiting .key.go{animation:none;background:#46e88a}
      <p class="role">Senior Consultant, MES &amp; SCADA<span>Tech Lead and Team Lead, 24/7 Global Support</span></p>
      <p class="where">ROIMA Intelligence, Ahmedabad, Gujarat, India</p>
      <p class="sum">I design, build and integrate Manufacturing Execution Systems on AVEVA/Wonderware and ABB (Hitachi) platforms, linking machines on the shop floor to SAP and Infor M3 for manufacturing and FMCG clients across Europe.</p>
-     <div class="vgo"><button class="key go" id="startv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8Z" fill="#1d1a2b"/></svg>Start the visit</button></div>
      <div class="chips sm">
       <a class="key" href="mailto:goswamiom000@gmail.com"><svg viewBox="0 0 24 24" class="ink" style="stroke-width:2.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
       <a class="key" href="https://www.linkedin.com/in/omgoswami/">LinkedIn</a>
@@ -246,7 +272,7 @@ body.visiting .key.go{animation:none;background:#46e88a}
    </div>
   </div>
  </div>
- <div class="cue"><i>&darr;</i> or scroll to wander on your own</div>
+ <div class="cue"><i>&darr;</i> scroll down to begin the tour</div>
 </section>
 
 <style>
@@ -334,6 +360,7 @@ body.visiting .key.go{animation:none;background:#46e88a}
 .gpa{display:inline-block;margin-top:8px;background:var(--y);color:var(--ink);font-weight:700;padding:2px 10px;border-radius:6px;border:2px solid var(--ink)}
 @media(max-width:700px){.jcards{grid-template-columns:minmax(0,1fr);gap:10px}.spec{width:96px}.bld{width:31%}.jc{padding:10px 14px 12px}.jc .y{font-size:30px}}
 </style>
+<div class="seam" aria-hidden="true" style="--p:#ffd23f;--c:#1e4fd8"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#1e4fd8"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
 <section class="spark band" id="spark" data-anim>
  <div class="wrap">
   <div class="sp-h">
@@ -397,6 +424,7 @@ body.visiting .key.go{animation:none;background:#46e88a}
 .card ul{margin:0;padding-left:20px}
 @media(max-width:860px){.fc .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
+<div class="seam" aria-hidden="true" style="--p:#1e4fd8;--c:#bdf0d2"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#bdf0d2"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
 <section class="fc band" id="firstcode" data-anim>
  <div class="wrap">
   <div>
@@ -444,6 +472,7 @@ body.visiting .key.go{animation:none;background:#46e88a}
 .lvl{transform-box:fill-box;transform-origin:bottom;animation:lvl 5s ease-in-out infinite}@keyframes lvl{50%{transform:scaleY(.45)}}
 .bar{transform-box:fill-box;transform-origin:bottom;animation:grow 4s ease-in-out infinite}@keyframes grow{0%{transform:scaleY(.2)}60%,100%{transform:scaleY(1)}}
 </style>
+<div class="seam" aria-hidden="true" style="--p:#bdf0d2;--c:#f4efe6"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#f4efe6"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
 <section class="plant" id="plant" data-anim>
  <div class="pin">
   <div class="ph"><div><span class="kick" style="margin-bottom:8px">Chapter 3 &middot; Jan 2024 to now</span><h2>Into the plant</h2></div><p>At ROIMA Intelligence I work on every floor of the factory, from the robot cell to the ERP. Keep scrolling to ride the line, and tap anyone to see what they are up to.</p></div>
@@ -470,7 +499,7 @@ body.visiting .key.go{animation:none;background:#46e88a}
 </section>
 
 <style>
-.jobs{background:#c99566;background-image:radial-gradient(#00000018 1.5px,transparent 2px),radial-gradient(#ffffff14 1.5px,transparent 2px);background-size:14px 14px,22px 22px;background-position:0 0,7px 9px;border-block:6px solid #7a5230}
+.jobs{background:#c99566;background-image:radial-gradient(#00000018 1.5px,transparent 2px),radial-gradient(#ffffff14 1.5px,transparent 2px);background-size:14px 14px,22px 22px;background-position:0 0,7px 9px;border-bottom:6px solid #7a5230}
 .jobs h2{color:var(--paper);text-shadow:4px 4px 0 var(--ink)}
 .jobs .kick{color:var(--paper)}
 .jobs .lead{color:#fff4e4;max-width:56ch;margin:14px 0 34px;font-weight:500}
@@ -493,6 +522,7 @@ body.visiting .key.go{animation:none;background:#46e88a}
 .tp{transform-box:fill-box;transform-origin:top;animation:tp 4.6s ease-out infinite}@keyframes tp{0%,60%{transform:scaleY(0)}74%,100%{transform:scaleY(1)}}
 @media(max-width:600px){.ctn{width:140px;margin-bottom:22px}}
 </style>
+<div class="seam" aria-hidden="true" style="--p:#f4efe6;--c:#7a5230"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#7a5230"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
 <section class="jobs band" id="jobs" data-anim>
  <div class="wrap">
   <div class="jh"><div>
@@ -526,12 +556,13 @@ body.visiting .key.go{animation:none;background:#46e88a}
 .cli span{border:2px solid var(--ink);border-radius:14px;padding:1px 10px;font-weight:600;font-size:14px;background:#ffffff80}
 .sail{animation:sail 18s ease-in-out infinite alternate}@keyframes sail{from{transform:translateX(0)}to{transform:translateX(420px)}}
 </style>
+<div class="seam" aria-hidden="true" style="--p:#7a5230;--c:#8fd3ff"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#8fd3ff"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
 <section class="road band" id="road" data-anim>
  <div class="wrap">
   <span class="kick rv">Chapter 5 &middot; International delivery</span>
   <h2 class="rv">From Ahmedabad to the world</h2>
   <p class="lead rv">I work with international teams and customers, and I flew to Germany to support Henkel on site: leading requirements workshops with plant stakeholders and key users, and supporting the MES deployment and go-live.</p>
-  <div class="sky hsw"><div class="bub" role="status" aria-live="polite"></div>
+  <div class="sky hsw" data-up="1"><div class="bub" role="status" aria-live="polite"></div>
    <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" aria-label="Om waves from a plane flying from Ahmedabad to the world">
     <g fill="#fff" stroke="#1d1a2b" stroke-width="3"><g class="cl"><path d="M60 70a24 24 0 0 1 44-14 20 20 0 0 1 34 18H60Z"/></g><g class="cl" style="animation-delay:-14s"><path d="M300 40a24 24 0 0 1 44-14 20 20 0 0 1 34 18h-78Z"/></g></g>
     <path id="arc" d="M90 250 C 360 64, 840 64, 1086 182" fill="none" stroke="#1d1a2b" stroke-width="3" stroke-dasharray="10 10"/>
@@ -583,7 +614,7 @@ body.visiting .key.go{animation:none;background:#46e88a}
 .tw{animation:bl 2.2s ease-in-out infinite}
 .sunmoon{transition:transform .5s}
 .night{padding-bottom:calc(clamp(56px,8vw,120px) + clamp(96px,11vw,150px))}
-.hw{position:absolute;left:0;right:0;bottom:0;height:40px;z-index:2;background:#0a1028;border-top:3px solid var(--ink);overflow:visible}
+.hw{position:absolute;left:0;right:0;bottom:0;height:40px;z-index:4;background:#0a1028;border-top:3px solid var(--ink);overflow:visible}
 .hw::before{content:"";position:absolute;left:0;right:0;top:15px;border-top:3px dashed #ffffff30}
 .trk{position:absolute;bottom:4px;left:0;width:clamp(230px,27vw,370px);height:auto;overflow:visible;animation:drive 20s linear infinite;will-change:transform}
 .whl{transform-box:fill-box;transform-origin:center;animation:spin .7s linear infinite}
@@ -597,6 +628,7 @@ body.visiting .key.go{animation:none;background:#46e88a}
 @keyframes drive{from{transform:translateX(-320px)}to{transform:translateX(calc(100vw + 80px))}}
 @media(max-width:860px){.night .wrap{grid-template-columns:minmax(0,1fr)}.desk{max-height:320px}#nwrap{order:-1}}
 </style>
+<div class="seam" aria-hidden="true" style="--p:#8fd3ff;--c:#0f1838"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#0f1838"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
 <section class="night band" id="night" data-anim>
  <svg class="stars px" data-s="-.2" aria-hidden="true" width="100%" height="100%"><g id="stars" fill="#fff"></g></svg>
  <div class="wrap">
@@ -611,7 +643,7 @@ body.visiting .key.go{animation:none;background:#46e88a}
     <div class="scrub"><label for="hr">Pick an hour (IST)</label><input type="range" id="hr" min="0" max="23" step="1" value="12"><output id="ho" for="hr">12:00 covered</output></div>
    </div>
   </div>
-  <div class="hsw px" data-s=".1" id="nwrap"><svg class="desk" viewBox="0 0 520 460" aria-label="A support engineer asleep at a desk at night, a globe turning beside them">
+  <div class="hsw px" data-s=".1" id="nwrap" data-up="1"><svg class="desk" viewBox="0 0 520 460" aria-label="A support engineer asleep at a desk at night, a globe turning beside them">
    <defs><clipPath id="gc"><circle cx="400" cy="120" r="70"/></clipPath></defs>
    <g class="sunmoon" id="sm"><circle cx="90" cy="80" r="40" fill="#ffe9a8" stroke="#1d1a2b" stroke-width="3"/><circle cx="106" cy="68" r="34" fill="#0f1838" id="moonbite"/></g>
    <circle cx="400" cy="120" r="70" fill="#3a8fe8" stroke="#1d1a2b" stroke-width="4"/>
@@ -647,7 +679,7 @@ body.visiting .key.go{animation:none;background:#46e88a}
    <path class="stm" d="M410 310q-6-10 0-20M422 310q-6-10 0-20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
   </svg><div class="bub" role="status" aria-live="polite"></div></div>
  </div>
- <div class="hw hsw"><div class="bub" role="status" aria-live="polite"></div>
+ <div class="hw hsw" data-up="1"><div class="bub" role="status" aria-live="polite"></div>
   <i class="drop" style="--dx:calc(-316px + (100vw + 400px) * .44);animation-delay:2.8s"></i><i class="drop" style="--dx:calc(-316px + (100vw + 400px) * .64);animation-delay:6.8s"></i><i class="drop" style="--dx:calc(-316px + (100vw + 400px) * .84);animation-delay:10.8s"></i>
   <svg class="trk" viewBox="0 0 270 104">
    <g class="hs" tabindex="0" role="button" aria-label="OG Packing and Co. truck" data-t="OG Packing and Co." data-tip="Overnight delivery, tracked 24/7. Every box arrives. Most of them inside the truck.">
@@ -694,6 +726,7 @@ body.visiting .key.go{animation:none;background:#46e88a}
 @media(max-width:980px){.rack{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.rack{grid-template-columns:minmax(0,1fr)}}
 </style>
+<div class="seam" aria-hidden="true" style="--p:#0f1838;--c:#d6dde6"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#d6dde6"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
 <section class="tools band" id="tools" data-anim>
  <div class="wrap">
   <span class="kick rv">Chapter 7 &middot; Skills</span>
@@ -723,6 +756,7 @@ body.visiting .key.go{animation:none;background:#46e88a}
 @keyframes cf{to{transform:translateY(560px) rotate(720deg)}}
 @media(max-width:860px){.award .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
+<div class="seam" aria-hidden="true" style="--p:#d6dde6;--c:#6c3cf0"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#6c3cf0"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
 <section class="award" id="award" data-anim aria-label="Achievement: Employee of the Month">
  <div id="conf" aria-hidden="true"></div>
  <div class="wrap">
@@ -776,6 +810,7 @@ body.visiting .key.go{animation:none;background:#46e88a}
 .gcard .key{min-height:40px;padding:6px 12px;font-size:14px}
 @media(max-width:860px){.hampers{grid-template-columns:minmax(0,1fr)}.gopen svg{width:180px}}
 </style>
+<div class="seam" aria-hidden="true" style="--p:#6c3cf0;--c:#ffd9e6"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#ffd9e6"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
 <section class="gifts band" id="gifts" data-anim>
  <div class="wrap">
   <span class="kick rv">Gift shop &middot; exit this way</span>
@@ -856,6 +891,7 @@ body.visiting .key.go{animation:none;background:#46e88a}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:48px;padding-top:16px;border-top:3px solid var(--ink);font:400 20px VT323,monospace}
 @media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
+<div class="seam" aria-hidden="true" style="--p:#ffd9e6;--c:#ffd23f"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#ffd23f"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
 <section class="contact band" id="contact" data-anim>
  <div class="wrap">
   <div>
@@ -887,17 +923,32 @@ body.visiting .key.go{animation:none;background:#46e88a}
 </section>
 
 <style>
-.guide{position:fixed;left:20px;bottom:var(--gb,84px);z-index:26;transform:translateY(240%);transition:transform .45s cubic-bezier(.3,1.4,.5,1),bottom .3s;pointer-events:none}
+.guide{position:fixed;left:16px;bottom:var(--gb,84px);z-index:26;display:flex;flex-direction:column;align-items:flex-start;transform:translateY(240%);transition:transform .45s cubic-bezier(.3,1.4,.5,1),bottom .3s,opacity .3s;pointer-events:none}
 .guide.show{transform:none}
-.gbtn{pointer-events:auto;background:none;border:0;padding:0;width:56px;cursor:pointer;display:block}
+.guide.leave{transform:translateX(-200px);opacity:0;transition:transform 1.8s linear,opacity .5s 1.3s}
+.guide.gone{transform:translateY(240%);opacity:0}
+.gbtn{position:relative;pointer-events:auto;background:none;border:0;padding:0;width:54px;cursor:pointer;display:block}
 .gbtn svg{width:100%;height:auto;display:block;overflow:visible}
 .gbtn:focus-visible{outline:3px solid var(--o);outline-offset:2px;border-radius:8px}
+.gdot{display:none;position:absolute;top:0;right:-14px;background:var(--paper);border:2px solid var(--ink);border-radius:10px;font:400 15px/1 VT323,monospace;padding:1px 5px}
+.guide.quiet .gdot{display:block}
 .gbob{animation:bob 2.2s ease-in-out infinite}
+.gflip{transform-box:fill-box;transform-origin:center}
+.guide.leave .gflip{transform:scaleX(-1)}
+.guide.leave .lg1,.guide.leave .lg2{animation:lg .3s ease-in-out infinite}.guide.leave .lg2{animation-direction:reverse}
+.ub{transform-box:view-box}
+.guide.bow .ub{transform-origin:0 -26px;animation:bowk 1.8s ease-in-out}
+@keyframes bowk{0%,100%{transform:rotate(0)}28%,64%{transform:rotate(34deg)}}
 .arm.fg{transform-origin:0 100%;animation:fgw 1.6s ease-in-out infinite}@keyframes fgw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg)}}
-.gsay{position:absolute;left:60px;bottom:40px;width:max-content;max-width:min(300px,calc(100vw - 100px));background:var(--paper);border:3px solid var(--ink);border-radius:14px 14px 14px 4px;box-shadow:0 4px 0 var(--ink);padding:8px 12px;font-size:14.5px;line-height:1.35;opacity:0;transform:translateY(8px) scale(.94);transform-origin:0 100%;transition:opacity .25s,transform .25s;pointer-events:none}
-.gsay.on{opacity:1;transform:none}
-.gsay b{display:block;font:400 18px/1 VT323,monospace;color:#5b5870;margin-bottom:2px}
-@media(max-width:600px){.guide{left:12px}.gbtn{width:42px}.gsay{left:44px;bottom:34px;font-size:13.5px;max-width:calc(100vw - 80px)}}
+.gsay{position:relative;margin:0 0 6px;width:max-content;max-width:min(240px,calc(100vw - 32px));background:#fffdf6f0;border:3px solid var(--ink);border-radius:14px 14px 14px 4px;box-shadow:0 4px 0 var(--ink);padding:7px 34px 8px 12px;font-size:14px;line-height:1.35;opacity:0;visibility:hidden;transform:translateY(8px) scale(.94);transform-origin:0 100%;transition:opacity .25s,transform .25s,visibility .25s;pointer-events:none}
+.gsay.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.gsay b{display:block;font:400 17px/1 VT323,monospace;color:#5b5870;margin-bottom:2px}
+.gsay .hi{display:block;font:700 30px/1.15 'Baloo 2','Nirmala UI','Kohinoor Devanagari','Noto Sans Devanagari',sans-serif;color:var(--ink)}
+.gx{position:absolute;top:0;right:0;width:34px;height:34px;border:0;background:none;font:700 20px/1 system-ui,sans-serif;color:var(--ink);cursor:pointer;border-radius:10px}
+.gx:hover,.gx:focus-visible{background:#ffd23f80;outline:none}
+.gon{display:block;margin-top:6px;border:2px solid var(--ink);border-radius:8px;background:var(--y);font:600 13px "DM Sans",sans-serif;padding:4px 8px;cursor:pointer}
+.gon[hidden]{display:none}
+@media(max-width:600px){.guide{left:10px}.gbtn{width:42px}.gsay{font-size:13.5px;max-width:min(230px,calc(100vw - 24px))}}
 .sb{position:fixed;right:14px;bottom:14px;z-index:25;display:grid;grid-template-columns:auto auto;align-items:baseline;gap:0 10px;padding:8px 14px 8px;background:#13203a;color:#eaf2ff;border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);font:400 18px/1 VT323,monospace;cursor:pointer;transform:translateY(160%);transition:transform .45s cubic-bezier(.3,1.4,.5,1);text-align:left}
 .sb.show{transform:none}
 .sb.thru,.tag.thru{opacity:.3;pointer-events:none}
@@ -956,7 +1007,7 @@ body.panic .look,body.panic .lookup{animation:look .45s ease-in-out infinite}
 .zbody{transition:opacity .18s,transform .18s}
 .zbody.sw{opacity:0;transform:translateX(var(--sx,20px))}
 </style>
-<div class="guide" id="guide"><button class="gbtn" id="gbtn" aria-label="Mini guide: repeat the tip"><svg viewBox="-30 -112 72 116" id="gsvg" aria-hidden="true"></svg></button><div class="gsay" id="gsay" role="status" aria-live="polite"></div></div>
+<div class="guide" id="guide"><div class="gsay" id="gsay" role="status" aria-live="polite"><button class="gx" id="gx" aria-label="Hide guide tips">&times;</button><div id="gtx"></div><button class="gon" id="gon" hidden>Tips are off. Turn them on</button></div><button class="gbtn" id="gbtn" aria-label="Mini guide: show a tip"><svg viewBox="-30 -112 72 116" id="gsvg" aria-hidden="true"></svg><span class="gdot" aria-hidden="true">...</span></button></div>
 <button class="sb" id="sb" aria-expanded="false" aria-controls="sbp" aria-label="Story score"><span class="sbl">SCORE</span><b id="sbn">0000</b><small id="sbs">stories 0</small></button>
 <div class="sbp" id="sbp" hidden><b>Find the stories</b><p>Tap people, machines and job notes. Every new story scores a point with a ding. Catch the boxes that fall off the night truck for bonus points.</p><p id="sbx"></p><button class="key" id="sbreset">Reset score</button></div>
 <div class="redal" aria-hidden="true"></div><div class="calm" id="calm" aria-hidden="true"></div>
@@ -984,7 +1035,7 @@ const W=(x,y,o={})=>{const s=o.s||1,v=o.v||'#ff8a1f',sk=o.sk||'#c98d5f',pn=o.p||
  const arm=o.flag?'<g class="arm fg"><path d="M8 -47 L15 -66" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><path d="M16 -64V-108" stroke="'+INK+'" stroke-width="2.5" stroke-linecap="round"/><path d="M16 -108h24l-6 7 6 7H16Z" fill="#46e88a" stroke="'+INK+'" stroke-width="2"/></g>':o.wave?'<g class="arm wv"><path d="M8 -47 L20 -68" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><circle cx="21" cy="-71" r="4.5" fill="'+sk+'" stroke="'+INK+'" stroke-width="1.5"/></g>':o.trophy?'<path d="M-8 -46 L-11 -76M8 -47 L11 -76" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><g class="bob"><path d="M-12 -102h24v8a12 12 0 0 1-24 0Z" fill="#ffd23f" stroke="'+INK+'" stroke-width="2.5"/><path d="M-3 -86h6v4h-6Z" fill="#ff8a1f" stroke="'+INK+'" stroke-width="2"/><rect x="-8" y="-82" width="16" height="5" rx="1.5" fill="#2c3d63" stroke="'+INK+'" stroke-width="2"/></g>':o.cheer?'<g class="arm chr" style="animation-delay:'+(o.cd||0)+'s"><path d="M8 -47 L15 -70" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><rect x="9" y="-87" width="14" height="17" rx="3" fill="#ffb020" stroke="'+INK+'" stroke-width="2"/><path d="M9 -84q3-6 7-2q4-5 7 1v1h-14Z" fill="#fff" stroke="'+INK+'" stroke-width="1.5"/><path d="M23 -83q6 0 6 6t-6 5" fill="none" stroke="'+INK+'" stroke-width="2"/></g>':o.cross?'<path d="M-12 -42 L12 -37M-12 -37 L12 -42" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>':o.point?'<path d="M-8 -46 L-14 -30" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><path d="M8 -47 L26 -61" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>':'<g class="arm '+(o.arm||'')+'"><path d="M8 -47 L17 -31" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>'+tool+(o.tap?'<circle class="tap" cx="18" cy="-30" r="3.5" fill="'+sk+'" stroke="'+INK+'" stroke-width="1.5"/>':'')+'</g>';
  const top=o.topx?o.topx:o.head?'<path d="M-13 -62a13 13 0 0 1 26 0" fill="none" stroke="'+INK+'" stroke-width="3"/><rect x="9" y="-66" width="7" height="10" rx="3" fill="#ff4f7b" stroke="'+INK+'" stroke-width="2"/><path d="M14 -58q6 6 0 10" fill="none" stroke="'+INK+'" stroke-width="2"/>':o.hair?'<path d="M-10 -64a10 10 0 0 1 20 -2q-5-3-9 0q-6-4-11 2Z" fill="#2b2233" stroke="'+INK+'" stroke-width="2"/>':'<path d="M-11 -65a11 11 0 0 1 22 0Z" fill="'+hat+'" stroke="'+INK+'" stroke-width="2.5"/><rect x="-12" y="-67" width="28" height="4" rx="2" fill="'+hat+'" stroke="'+INK+'" stroke-width="2"/>';
  const head='<g'+(o.look?' class="look"':o.lookup?' class="lookup"':'')+'><circle cy="-63" r="10" fill="'+sk+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="4" cy="-64" r="1.7" fill="'+INK+'"/><path d="M3 -59q3 2 6 0" fill="none" stroke="'+INK+'" stroke-width="1.8" stroke-linecap="round"/>'+top+'<text class="exc" x="-5" y="-80" font-family="Bungee,Impact,sans-serif" font-size="17" fill="#ff2b4a" stroke="'+INK+'" stroke-width="1.2">!</text><path class="swt" d="M-13 -71q3 5 0 7q-3-2 0-7Z" fill="#9fd8ff" stroke="'+INK+'" stroke-width="1"/></g>';
- return '<g transform="translate('+x+' '+y+') scale('+s+')"><g'+f+'>'+legs+back+(o.behind||'')+body+arm+head+'</g></g>'};
+ return '<g transform="translate('+x+' '+y+') scale('+s+')"><g'+f+'>'+legs+'<g class="ub">'+back+(o.behind||'')+body+arm+head+'</g></g></g>'};
 const H=(t,tip,inner)=>'<g class="hs" tabindex="0" role="button" aria-label="'+t+'" data-t="'+t+'" data-tip="'+tip+'">'+inner+'</g>';
 const SUP={h:'#f5f7fb',v:'#d7f542',sk:'#8d5a3b'};
 const walker=(x,y,dx,t,o)=>'<g class="walk" style="--dx:'+dx+'px;--t:'+t+'s"><g class="flp" style="--t:'+t+'s">'+W(x,y,Object.assign({walk:1},o))+'</g></g>';
@@ -993,6 +1044,7 @@ const leds=(x,y,c,r)=>{let h='';for(let j=0;j<r;j++)for(let i=0;i<c;i++)h+='<rec
 
 /* hero */
 put('plcled',leds(540,222,4,3));
+{const sv=document.querySelector('#view svg');if(sv&&sv.pauseAnimations)sv.pauseAnimations()}
 put('hwk',H('Shift supervisor','Checks line OEE live on a tablet. Asks if we are on plan roughly every four minutes.',W(150,376,Object.assign({tool:'tab',look:1},SUP)))+
  H('Operator','Doing hourly quality rounds. I build tools for people like her, such as a shop-floor Handheld Terminal Interface. The clipboard has seen more coffee than paper.',walker(40,396,380,11,{v:'#3fa7ff',h:'#ffd23f',tool:'clip'}))+
  H('Technician','Re-seating a PLC cable. Step 1: check the cable. Step 2: check the cable again. It is always the cable. When a fix spans PLC, SCADA and MES at once, that is where I come in.',W(500,372,{v:'#ff8a1f',sk:'#8d5a3b',arm:'wr',tool:'wrench'})));
@@ -1002,9 +1054,9 @@ const hmi=$('hmi'),st=$('st'),view=$('view');
 const setSt=(m,t)=>{hmi.classList.remove('stop','alarm');if(m)hmi.classList.add(m);st.textContent=t;st.dataset.t=t;$('kgo').setAttribute('aria-pressed',m?'false':'true');$('kst').setAttribute('aria-pressed',m==='stop'?'true':'false');$('kal').setAttribute('aria-pressed',m==='alarm'?'true':'false')};
 const closeB=x=>document.querySelectorAll('.bub.on').forEach(b=>{if(b!==x)b.classList.remove('on')});
 const say=(wrap,el,title,txt)=>{const bub=wrap.querySelector('.bub');closeB(bub);const vr=wrap.getBoundingClientRect();let x,y,below=false;
- if(el){const r=el.getBoundingClientRect();x=r.left+r.width/2-vr.left;y=r.top-vr.top;if(y<140){below=true;y=Math.min(r.bottom-vr.top,vr.height-20)}}else{x=vr.width/2;y=vr.height*.45}
+ if(el){const r=el.getBoundingClientRect();x=r.left+r.width/2-vr.left;y=r.top-vr.top;const room=wrap.dataset.up?r.top-60:y;if(room<140){below=true;y=Math.min(r.bottom-vr.top,vr.height-20)}}else{x=vr.width/2;y=vr.height*.45}
  const half=Math.min(140,vr.width*.42);x=Math.max(half,Math.min(vr.width-half,x));
- bub.classList.toggle('below',below);bub.style.left=x+'px';bub.style.top=y+'px';bub.innerHTML='';if(title){const b=document.createElement('b');b.textContent=title;bub.append(b)}bub.append(document.createTextNode(txt));bub.classList.remove('on');void bub.offsetWidth;bub.classList.add('on')};
+ bub.classList.toggle('below',below);bub.style.left=x+'px';bub.style.top=y+'px';bub.innerHTML='';if(title){const b=document.createElement('b');b.textContent=title;bub.append(b)}bub.append(document.createTextNode(txt));bub.classList.remove('on');void bub.offsetWidth;bub.classList.add('on');clearTimeout(bub._t);bub._t=setTimeout(()=>bub.classList.remove('on'),wrap.classList.contains('sky')?5000:7000)};
 let sleepT=0;const op=$('op'),nwrap=$('nwrap');
 const wake=()=>{op.classList.add('awake');op.setAttribute('aria-label','Night shift engineer, awake');say(nwrap,op.querySelector('.hd'),'Night shift engineer','Huh? Wide awake! Just resting my eyes. The pager would have woken me anyway, and every ticket is covered.');clearTimeout(sleepT);sleepT=setTimeout(()=>{op.classList.remove('awake');op.setAttribute('aria-label','Night shift engineer, asleep. Click to wake him');nwrap.querySelector('.bub').classList.remove('on')},5200)};
 const act=h=>{SB.award(h);if(h.closest('#planeart')){h.classList.add('hi');setTimeout(()=>h.classList.remove('hi'),1600)}if(h===op)return wake();const w=h.closest('.hsw');if(w)say(w,h,h.dataset.t,h.dataset.tip)};
@@ -1022,10 +1074,10 @@ const sirenOn=()=>{try{if(!AC||siren)return;actx=actx||new AC();if(actx.resume)a
 const sirenOff=()=>{clearTimeout(silT);if(!siren||!actx)return;const s=siren;siren=null;try{const t=actx.currentTime;s.g.gain.cancelScheduledValues(t);s.g.gain.setValueAtTime(s.g.gain.value,t);s.g.gain.linearRampToValueAtTime(0,t+.3);[s.o,s.lfo,s.pulse].forEach(n=>n.stop(t+.35))}catch(e){}};
 const alb=$('alb'),calmEl=$('calm'),alsil=$('alsil');
 const setSil=v=>{alsil.disabled=v;alsil.textContent=v?'SIREN OFF':'SILENCE'};
-const panic=on=>{document.body.classList.toggle('panic',on);if(window.GUIDE_)on?GUIDE_.speak('Alarm on line 1!','Press ACK on the HMI or in the red banner.',9000):GUIDE_.speak('Phew','Everyone is calm again. Back to the tour.');alb.hidden=!on;if(on){clearTimeout(sleepT);op.classList.add('awake');setSil(false)}else op.classList.remove('awake')};
+const panic=on=>{document.body.classList.toggle('panic',on);if(window.GUIDE_)on?GUIDE_.speak('Alarm on line 1!','Press ACK on the HMI or in the red banner.',9000,{force:true}):GUIDE_.speak('Phew','Everyone is calm again. Back to the tour.');alb.hidden=!on;if(on){clearTimeout(sleepT);op.classList.add('awake');setSil(false)}else op.classList.remove('awake')};
 const isAlarm=()=>hmi.classList.contains('alarm');
 const ack=()=>{setSt('','LINE 1 RUNNING');panic(false);sirenOff();calmEl.classList.remove('go');void calmEl.offsetWidth;calmEl.classList.add('go');say(view,null,'Acknowledged','Alarm cleared. Everyone breathes out and the line is running again.')};
-$('kgo').onclick=()=>{if(isAlarm())return say(view,null,'Acknowledge first','An active alarm blocks START. Press ACK.');setSt('','LINE 1 RUNNING');say(view,null,'Line started','Raw material is moving again.')};
+$('kgo').onclick=()=>{if(hmi.classList.contains('standby'))return startVisit();if(isAlarm())return say(view,null,'Acknowledge first','An active alarm blocks START. Press ACK.');setSt('','LINE 1 RUNNING');say(view,null,'Line started','Raw material is moving again.')};
 $('kst').onclick=()=>{if(isAlarm())return say(view,null,'Acknowledge first','The line is already down. Press ACK to clear the alarm.');setSt('stop','LINE 1 STOPPED');say(view,null,'Line stopped','Planned stop. Press START when ready.')};
 $('kal').onclick=()=>{if(isAlarm())return say(view,null,'Alarm already active','Press ACK to calm everyone down.');setSt('alarm','ALARM: CONVEYOR JAM');panic(true);sirenOn();say(view,null,'Alarm raised','Conveyor jam on line 1! The supervisor is already asking if we are on plan. Press ACK to calm the floor.')};
 $('kak').onclick=()=>{if(isAlarm())ack();else say(view,null,'Nothing to acknowledge','No active alarms. Try ALARM first.')};
@@ -1188,7 +1240,7 @@ const tag=$('tag'),gen=$('gen'),tic=$('tic');let cur=-1;
 const drawGen=()=>{$('genl').innerHTML=STEPS.map((x,i)=>'<li class="'+(i<cur?'done':i===cur?'now':'')+'"><button data-i="'+i+'"><i>'+(i<cur?'&#10003;':'')+'</i>'+x[1]+'</button></li>').join('')};
 const setStep=i=>{if(i===cur)return;cur=i;tic.innerHTML=IC[i];tic.classList.remove('pop');void tic.getBBox;requestAnimationFrame(()=>tic.classList.add('pop'));$('tn').textContent=i+1;$('tl').textContent=STEPS[i][1];$('pb').style.width=((i+1)/STEPS.length*100)+'%';if(!gen.hidden)drawGen()};
 const plantP=()=>{const r=plant.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
-const track=()=>{const vh=innerHeight;let si=0;for(let i=0;i<secs.length;i++)if(secs[i].getBoundingClientRect().top<vh*.5)si=i;const id=secs[si].id;let st=SECBASE[id]||0;const stn=id==='plant'?Math.round(plantP()*3):0;st+=stn;setStep(st);tag.classList.toggle('show',scrollY>vh*.35||document.body.classList.contains('visiting'));if(window.GUIDE_)GUIDE_.update(id,stn)};
+const track=()=>{const vh=innerHeight;let si=0;for(let i=0;i<secs.length;i++)if(secs[i].getBoundingClientRect().top<vh*.5)si=i;const id=secs[si].id;let st=SECBASE[id]||0;const stn=id==='plant'?Math.round(plantP()*3):0;st+=stn;setStep(st);tag.classList.toggle('show',scrollY>vh*.35);if(window.GUIDE_)GUIDE_.update(id,stn)};
 tag.addEventListener('click',e=>{e.stopPropagation();const open=gen.hidden;gen.hidden=!open;tag.setAttribute('aria-expanded',open);if(open)drawGen()});
 gen.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const st=STEPS[+b.dataset.i],el=$(st[0]);let y=el.getBoundingClientRect().top+scrollY;if(st[2]!==undefined)y+=(el.offsetHeight-innerHeight)*(st[2]/3)+2;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});gen.hidden=true;tag.setAttribute('aria-expanded','false')});
 document.addEventListener('click',e=>{if(!gen.hidden&&!gen.contains(e.target)){gen.hidden=true;tag.setAttribute('aria-expanded','false')}});
@@ -1308,9 +1360,12 @@ const SB=(()=>{
 
 /* mini guide: mini Om walks the visitor through the site */
 const GUIDE=(()=>{
- const g=$('guide'),say_=$('gsay'),gb=$('gbtn'),gameS=$('game');let key='',hideT=0,pendT=0;
- put('gsvg','<g class="gbob">'+W(0,0,{v:'#ff8a1f',sk:'#c98d5f',flag:1,behind:'<rect x="-21" y="-53" width="12" height="24" rx="5" fill="#3fa7ff" stroke="'+INK+'" stroke-width="2.5"/>'})+'</g>');
- const GL={top:['Mini Om, your guide','Hi! Press START THE VISIT and stay behind the yellow lines.'],
+ const g=$('guide'),sayEl=$('gsay'),gtx=$('gtx'),gb=$('gbtn'),gon=$('gon'),gameS=$('game'),endz=document.querySelector('.endz');
+ let key='',hideT=0,pendT=0,shownY=0,quiet=false,greeted=false,state='here',sticky=false;
+ put('gsvg','<g class="gflip"><g class="gbob">'+W(0,0,{v:'#ff8a1f',sk:'#c98d5f',flag:1,behind:'<rect x="-21" y="-53" width="12" height="24" rx="5" fill="#3fa7ff" stroke="'+INK+'" stroke-width="2.5"/>'})+'</g></g>');
+ try{quiet=localStorage.getItem('og-guide-quiet')==='1'}catch(e){}
+ g.classList.toggle('quiet',quiet);
+ const GL={top:['Mini Om, your guide','Scroll down and follow me through the plant.'],
   game:['Warm-up','Beat the forklift high score before the shift starts. Space or tap to jump.'],
   spark:['Chapter 1','School, higher secondary, then a degree in ECE. Scroll and watch me grow up.'],
   firstcode:['Chapter 2','Two internships: Python by day, a 16-bit counter by night.'],
@@ -1324,19 +1379,38 @@ const GUIDE=(()=>{
   tools:['Chapter 7','The toolbox. Flip a switch to isolate a module.'],
   award:['Achievement','April 2025. Yes, there was a party.'],
   gifts:['Gift shop','Before you leave, grab a hamper. Packed gently this time, I promise.'],
-  contact:['End of the tour','Thanks for visiting! Clock in and say hello.']};
- const speak=(t,m,ms)=>{say_.innerHTML='';const b=document.createElement('b');b.textContent=t;say_.append(b,document.createTextNode(m));say_.classList.remove('on');void say_.offsetWidth;say_.classList.add('on');clearTimeout(hideT);hideT=setTimeout(()=>say_.classList.remove('on'),ms||(innerWidth<600?5000:7000))};
- const place=()=>{const t=$('tag');g.style.setProperty('--gb',((t.classList.contains('show')?t.offsetHeight+12:6))+'px')};
- const update=(id,station)=>{const vh=innerHeight,show=document.body.classList.contains('visiting')||scrollY>vh*.35;g.classList.toggle('show',show);place();if(!show)return;
-  const gr=gameS.getBoundingClientRect();let k=(gr.top<vh*.6&&gr.bottom>vh*.35)?'game':id==='plant'?'plant'+station:id;
-  if(k!==key&&GL[k]){key=k;clearTimeout(pendT);pendT=setTimeout(()=>{if(document.body.classList.contains('panic'))return;speak(GL[k][0],GL[k][1])},380)}};
- gb.addEventListener('click',e=>{e.stopPropagation();if(say_.classList.contains('on')){say_.classList.remove('on');return}const l=GL[key]||GL.top;speak(l[0],l[1])});
+  contact:['End of the tour','Clock in and say hello before you go.']};
+ const render=(t,m,hi)=>{gtx.innerHTML='';if(hi){const h=document.createElement('span');h.className='hi';h.lang='hi';h.textContent=hi;gtx.append(h)}if(t){const b=document.createElement('b');b.textContent=t;gtx.append(b)}gtx.append(document.createTextNode(m));gon.hidden=!quiet};
+ const close=()=>{sayEl.classList.remove('on');sticky=false};
+ const open=(t,m,o={})=>{render(t,m,o.hi);sayEl.classList.remove('on');void sayEl.offsetWidth;sayEl.classList.add('on');shownY=scrollY;sticky=!!o.sticky;clearTimeout(hideT);hideT=setTimeout(close,o.ms||(innerWidth<600?5000:6500))};
+ const speak=(t,m,ms,o={})=>{if(quiet&&!o.force)return;open(t,m,Object.assign({ms},o))};
+ const place=()=>{const t=$('tag');g.style.setProperty('--gb',((t.classList.contains('show')?t.offsetHeight+12:8))+'px')};
+ const greet=()=>{greeted=true;g.classList.add('bow');setTimeout(()=>g.classList.remove('bow'),1900);open("I'm mini Om, your guide","Welcome to Om's plant. Scroll down and follow me.",{hi:'नमस्ते!',ms:7000,sticky:true})};
+ const bye=()=>{state='leaving';clearTimeout(pendT);open('Thanks for visiting','See you at the next shift.',{hi:'अलविदा!',ms:4000,sticky:true});
+  setTimeout(()=>{if(state!=='leaving')return;close();g.classList.add('leave');setTimeout(()=>{if(state==='leaving'){state='gone';g.classList.add('gone')}},1900)},2600)};
+ const comeBack=()=>{state='here';g.classList.remove('leave','gone');key='';speak('Back again?','The tour continues. Follow me.')};
+ const update=(id,station)=>{
+  const vh=innerHeight,show=document.body.classList.contains('visiting')||scrollY>vh*.35;
+  g.classList.toggle('show',show);place();if(!show)return;
+  if(!greeted){greet();return}
+  const er=endz?endz.getBoundingClientRect():null;
+  if(er&&er.top<vh*.88){if(state==='here')bye();return}
+  if(state!=='here'){if(!er||er.top>vh*1.02)comeBack();else return}
+  if(sayEl.classList.contains('on')&&!sticky&&Math.abs(scrollY-shownY)>240)close();
+  const gr=gameS.getBoundingClientRect();const k=(gr.top<vh*.6&&gr.bottom>vh*.35)?'game':id==='plant'?'plant'+station:id;
+  if(k!==key&&GL[k]){key=k;clearTimeout(pendT);pendT=setTimeout(()=>{if(document.body.classList.contains('panic')||state!=='here')return;speak(GL[k][0],GL[k][1])},380)}};
+ gb.addEventListener('click',e=>{e.stopPropagation();if(sayEl.classList.contains('on')){close();return}const l=GL[key]||GL.top;open(l[0],l[1])});
+ $('gx').addEventListener('click',e=>{e.stopPropagation();quiet=true;g.classList.add('quiet');try{localStorage.setItem('og-guide-quiet','1')}catch(_){}close()});
+ gon.addEventListener('click',e=>{e.stopPropagation();quiet=false;g.classList.remove('quiet');try{localStorage.setItem('og-guide-quiet','0')}catch(_){}open('Tips are back on','I will pop up at each stop.')});
  addEventListener('resize',place);
- return{update,speak}
+ return{update,speak,greet}
 })();
-
 window.GUIDE_=GUIDE;
-$('startv').onclick=()=>{document.body.classList.add('visiting');$('vtag').textContent='> visitor checked in. enjoy the tour';SB.ding();$('startv').lastChild.textContent='Visit started';GUIDE.speak('Welcome aboard!','Follow me. First stop: a quick warm-up.');setTimeout(()=>{$('game').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})},450);setTimeout(track,60)};
+const boot=$('boot');let started=false;
+const startVisit=()=>{if(started)return;started=true;document.body.classList.add('visiting');SB.ding();boot.classList.add('off');setTimeout(()=>{boot.hidden=true},520);
+ setSt('stop','LINE 1 STARTING...');$('vtag').textContent='> visitor checked in. enjoy the tour';
+ setTimeout(()=>{hmi.classList.remove('standby');setSt('','LINE 1 RUNNING');const sv=document.querySelector('#view svg');if(sv&&sv.unpauseAnimations&&!RMq())sv.unpauseAnimations();track()},1000)};
+$('startv').onclick=startVisit;
 document.querySelectorAll('.gopen').forEach(b=>b.addEventListener('click',()=>{const g=b.closest('.gift');const o=!g.classList.contains('open');g.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.querySelector('.hint2').textContent=o?'unwrapped, enjoy':'tap to unwrap';if(o)SB.award(b)}));
 $('gcopy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText('goswamiom000@gmail.com');ok=true}catch(e){}$('gcopy').textContent=ok?'Email copied':'goswamiom000@gmail.com'};
 
@@ -1363,7 +1437,7 @@ const railA=[...document.querySelectorAll('#rail a')];
 if('IntersectionObserver' in window){
  const io=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target;s.classList.toggle('off',!e.isIntersecting);
   if(s.id==='firstcode'){if(e.isIntersecting&&!RM){startT('t',typeStep,55);startT('c',countStep,90)}else{stopT('t');stopT('c')}}
-  if(s.id==='top'){const svg=s.querySelector('svg[viewBox="0 0 640 420"]');if(svg&&svg.pauseAnimations)e.isIntersecting&&!RM?svg.unpauseAnimations():svg.pauseAnimations()}
+  if(s.id==='top'){const svg=s.querySelector('svg[viewBox="0 0 640 420"]');if(svg&&svg.pauseAnimations)e.isIntersecting&&!RM&&!hmi.classList.contains('standby')?svg.unpauseAnimations():svg.pauseAnimations()}
  }),{rootMargin:'100px 0px'});
  document.querySelectorAll('[data-anim]').forEach(s=>io.observe(s));
  const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
