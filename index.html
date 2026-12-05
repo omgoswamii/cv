@@ -110,6 +110,7 @@ html.lock,html.lock body{overflow:hidden}
 .kiosk .who b{color:#fff}
 .kiosk .rules{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:16px 0 0}
 .kiosk .rules span{font:400 18px/1 VT323,monospace;border:2px solid #9fb3d6;border-radius:20px;padding:4px 11px;color:#cfe2ff}
+#intro .key.go{background:var(--y);animation:gopulse 2.2s ease-in-out infinite}
 .mtog{margin-top:14px;min-height:40px;padding:6px 14px;border:2px solid #9fb3d6;border-radius:20px;background:transparent;color:#eaf2ff;font:400 19px/1 VT323,monospace;cursor:pointer}
 .mtog[aria-pressed=true]{background:#46e88a22;border-color:#46e88a;color:#bff7d4}
 .mtog:focus-visible{outline:3px solid var(--y);outline-offset:3px}
@@ -130,14 +131,14 @@ html.lock,html.lock body{overflow:hidden}
 @media (max-width:420px){.kiosk .rules span{font-size:16px}}
 </style>
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introT">
- <div class="ifac"><span class="bcn" aria-hidden="true"></span><div class="sign"><b>Om's plant</b><small>VISITOR ENTRANCE &middot; GATE 1</small></div><span class="bcn" aria-hidden="true"></span></div>
+ <div class="ifac"><span class="bcn" aria-hidden="true"></span><div class="sign"><b>Om Goswami</b><small>MES &amp; SCADA &middot; VISITOR ENTRANCE</small></div><span class="bcn" aria-hidden="true"></span></div>
  <div class="ibay">
   <div class="glow" aria-hidden="true"></div>
   <div class="shut" id="shut">
    <span class="stc" aria-hidden="true">VISITORS WELCOME</span>
    <div class="kiosk">
     <span class="st2"><i></i>LINE 1 STANDBY, waiting for you</span>
-    <p class="wel" id="introT">Welcome to <br>Om's plant</p>
+    <p class="wel" id="introT">Welcome to <br>the shop floor</p>
     <p class="who"><b>Om Goswami</b>, Senior Consultant for MES &amp; SCADA, has the line ready for your tour. Press start and the shutter opens.</p>
     <button class="key go" id="startv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8Z" fill="#1d1a2b"/></svg>Start the visit</button>
     <div><button class="mtog" id="mtog" aria-pressed="true">&#9835; Music: on</button></div>
@@ -1026,10 +1027,11 @@ body{background:#1d1a2b}
   <div class="tape" style="--r:-9deg;top:14%"><span></span></div>
   <div class="tape blk" style="--r:7deg;top:36%;--sp:36s"><span></span></div>
   <div class="tape rev" style="--r:-2deg;top:63%;--sp:42s"><span></span></div>
-  <div class="mark"><b>1</b></div><span class="exh">exhibit 1: you reached the end of the site</span>
+  <div class="mark"><b>1</b></div><span class="exh">exhibit 1: you reached the end of the site</span><span class="lph">&darr; scroll on to close up and start over</span>
  </div>
 </section>
 </div>
+<div class="loopz" id="loopz" aria-hidden="true"></div>
 <style>
 .tag{position:fixed;left:14px;bottom:14px;z-index:25;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;background:var(--paper);border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);font:inherit;color:var(--ink);text-align:left;cursor:pointer;transform:translateY(160%);transition:transform .45s cubic-bezier(.3,1.4,.5,1);width:250px;max-width:calc(100vw - 28px)}
 .tag.show{transform:none}
@@ -1140,6 +1142,30 @@ body.panic .look,body.panic .lookup{animation:look .45s ease-in-out infinite}
 .zbody{transition:opacity .18s,transform .18s}
 .zbody.sw{opacity:0;transform:translateX(var(--sx,20px))}
 </style>
+<style>
+.lph{position:absolute;z-index:3;left:50%;top:10px;translate:-50% 0;width:max-content;max-width:calc(100% - 24px);text-align:center;font:400 18px/1.1 VT323,monospace;background:var(--ink);color:var(--y);border-radius:6px;padding:4px 10px;animation:bob 1.8s ease-in-out infinite}
+.loopz{height:100vh;height:100svh}
+.eshut{position:fixed;inset:0;z-index:62;pointer-events:none;visibility:hidden;overflow:hidden}
+.eshut.vis{visibility:visible}
+.esl{position:absolute;inset:0;transform:translateY(-101%);background:linear-gradient(90deg,#00000018,transparent 12%,transparent 88%,#00000018),repeating-linear-gradient(180deg,#c3ccd8 0 20px,#a4afbe 20px 23px,#dde3eb 23px 25px,#c3ccd8 25px 44px);box-shadow:0 10px 0 #00000030}
+.esl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;background:#56657f;border-top:4px solid var(--ink)}
+.esl .hdl{position:absolute;left:50%;bottom:34px;width:96px;height:16px;margin-left:-48px;border:3px solid var(--ink);border-radius:8px;background:#8592a8}
+.esl .stc{position:absolute;left:0;right:0;top:clamp(14px,6vh,60px);text-align:center;font:400 clamp(20px,3vw,34px)/1 Bungee,Impact,sans-serif;color:#7f8a99;letter-spacing:.08em}
+.esp{position:absolute;top:0;bottom:0;z-index:2;width:clamp(16px,3vw,40px);background:repeating-linear-gradient(-45deg,var(--ink) 0 14px,var(--y) 14px 28px);border-inline:4px solid var(--ink)}
+.esp.l{left:0;transform:translateX(-110%)}.esp.r{right:0;transform:translateX(110%)}
+.esk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 100px));background:var(--nv);color:#eaf2ff;border:4px solid var(--ink);border-radius:20px;box-shadow:0 8px 0 var(--ink);padding:clamp(16px,3vw,26px);text-align:center;opacity:0;transition:opacity .35s}
+.eshut.closed .esk{opacity:1}
+.esk .st3{display:inline-flex;align-items:center;gap:8px;font:400 20px/1 VT323,monospace;color:var(--y)}
+.esk .st3 i{width:12px;height:12px;border-radius:50%;background:var(--y);border:2px solid var(--ink);animation:bl .6s steps(2) infinite}
+.esk .wel{margin:10px 0 0;font:400 clamp(24px,4vw,40px)/1.05 Bungee,Impact,sans-serif;color:var(--y);text-shadow:3px 3px 0 var(--ink)}
+.esk .who{margin:10px 0 0;color:#d5e1f5;font-size:15px}
+@media (max-height:560px){.esk .who{display:none}}
+</style>
+<div class="eshut" id="eshut" aria-hidden="true"><i class="esp l"></i><i class="esp r"></i>
+ <div class="esl"><span class="stc">VISITORS WELCOME</span>
+  <div class="esk"><span class="st3"><i></i>SHIFT COMPLETE</span><p class="wel">Thanks for the visit</p><p class="who">Batch OG-0001 is packed and shipped. Back to the gate.</p></div>
+  <span class="hdl"></span></div>
+</div>
 <div class="guide" id="guide"><div class="gsay" id="gsay" role="status" aria-live="polite"><button class="gx" id="gx" aria-label="Hide guide tips">&times;</button><div id="gtx"></div><button class="gon" id="gon" hidden>Tips are off. Turn them on</button></div><button class="gbtn" id="gbtn" aria-label="Mini guide: show a tip"><svg viewBox="-30 -112 72 116" id="gsvg" aria-hidden="true"></svg><span class="gdot" aria-hidden="true">...</span></button></div>
 <button class="sb" id="sb" aria-expanded="false" aria-controls="sbp" aria-label="Story score"><span class="sbl">SCORE</span><b id="sbn">0000</b><small id="sbs">stories 0</small></button>
 <div class="sbp" id="sbp" hidden><b>Find the stories</b><p>Tap people, machines and job notes. Every new story scores a point with a ding. Catch the boxes that fall off the night truck for bonus points.</p><p id="sbx"></p><button class="key" id="sbreset">Reset score</button></div>
@@ -1431,22 +1457,33 @@ const MUSIC=(()=>{
  kt.addEventListener('click',e=>{e.stopPropagation();pref=!pref;try{localStorage.setItem('og-music',pref?'1':'0')}catch(_){}ui()});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(on){hid=true;stop()}}else if(hid){hid=false;if(pref&&started)play()}});
  ui();
- return{userStart:()=>{started=true;if(pref)play()},duck:d=>{duckV=d?.12:1;if(on)fade(.5*duckV,.6)},set}
+ return{userStart:()=>{started=true;if(pref)play()},duck:d=>{duckV=d?.12:1;if(on)fade(.5*duckV,.6)},set,on:()=>pref}
 })();
 window.MUSIC_=MUSIC;
+/* whoosh between chapters: filtered noise swept across the stereo field */
+let whNoise=null;
+const whoosh=up=>{try{if(!opened||!MUSIC.on()||!actx||document.hidden)return;const c=actx;if(c.state==='suspended')c.resume();
+ if(!whNoise){const len=Math.floor(c.sampleRate*1.2);whNoise=c.createBuffer(1,len,c.sampleRate);const d=whNoise.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1}
+ const t=c.currentTime+.01,D=.8,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=whNoise;f.type='bandpass';f.Q.value=.9;
+ const lo=up?1900:320,hi=up?380:2300;f.frequency.setValueAtTime(lo,t);f.frequency.exponentialRampToValueAtTime(hi,t+D*.55);f.frequency.exponentialRampToValueAtTime(hi*.55,t+D);
+ const pk=up?.09:.13;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+D*.38);g.gain.exponentialRampToValueAtTime(.0008,t+D);
+ n.connect(f);f.connect(g);let out=g;if(c.createStereoPanner){const pn=c.createStereoPanner();pn.pan.setValueAtTime(up?.6:-.6,t);pn.pan.linearRampToValueAtTime(up?-.6:.6,t+D);g.connect(pn);out=pn}
+ out.connect(c.destination);n.start(t,Math.random()*.3);n.stop(t+D+.05)}catch(e){}};
 /* shutter motor sound */
 const motor=()=>{try{const c=actx||(AC?(actx=new AC()):null);if(!c)return;if(c.resume)c.resume();const t=c.currentTime,len=c.sampleRate*2.8,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<len;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}
  const n=c.createBufferSource();n.buffer=b;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=420;const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.25);g.gain.setValueAtTime(.22,t+2.3);g.gain.linearRampToValueAtTime(0,t+2.7);n.connect(f);f.connect(g);g.connect(c.destination);n.start(t);n.stop(t+2.8);
  const o=c.createOscillator(),og=c.createGain();o.type='square';o.frequency.setValueAtTime(48,t);o.frequency.linearRampToValueAtTime(62,t+2.4);og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(.025,t+.3);og.gain.linearRampToValueAtTime(0,t+2.6);o.connect(og);og.connect(c.destination);o.start(t);o.stop(t+2.7);
  const k=c.createOscillator(),kg=c.createGain();k.type='sine';k.frequency.setValueAtTime(140,t+2.7);k.frequency.exponentialRampToValueAtTime(50,t+2.9);kg.gain.setValueAtTime(0,t+2.7);kg.gain.linearRampToValueAtTime(.25,t+2.71);kg.gain.exponentialRampToValueAtTime(.001,t+3.05);k.connect(kg);kg.connect(c.destination);k.start(t+2.7);k.stop(t+3.1)}catch(e){}};
 /* the entrance: start opens the shutter, then the line starts */
-const intro=$('intro');let opened=false;
+const intro=$('intro');let opened=false,opening=false;
 document.documentElement.classList.add('lock');
-$('startv').addEventListener('click',()=>{if(opened)return;opened=true;MUSIC.userStart();motor();
+$('startv').addEventListener('click',()=>{if(opening)return;opening=true;const first=!opened;opened=true;MUSIC.userStart();if(first||MUSIC.on())motor();
  const RMi=matchMedia('(prefers-reduced-motion: reduce)').matches;
  intro.classList.add('opening');
- setTimeout(()=>{intro.classList.add('done');document.documentElement.classList.remove('lock');window.scrollTo(0,0)},RMi?300:2750);
- setTimeout(()=>{intro.hidden=true;startVisit();setTops&&setTops()},RMi?700:3400)});
+ setTimeout(()=>{intro.classList.add('done');document.documentElement.classList.remove('lock');window.scrollTo({top:0,behavior:'instant'})},RMi?300:2750);
+ setTimeout(()=>{intro.hidden=true;opening=false;if(first)startVisit();else{SB.ding();if(window.GUIDE_)GUIDE_.update('top',0)}setTops&&setTops()},RMi?700:3400)});
+/* back to the gate after the end of the tour: the shutter stays shut until start is pressed again */
+const showIntro=()=>{intro.classList.remove('opening');intro.hidden=false;void intro.offsetWidth;intro.classList.remove('done');document.documentElement.classList.add('lock');setTimeout(()=>{try{$('startv').focus({preventScroll:true})}catch(e){}},700)};
 /* chapter 5: the cabin, built once, driven by scroll */
 const FL=(()=>{
  const svg=$('cabsvg'),sec=$('road');
@@ -1771,11 +1808,12 @@ const GUIDE=(()=>{
  const open=(t,m,o={})=>{render(t,m,o.hi);sayEl.classList.remove('on');void sayEl.offsetWidth;sayEl.classList.add('on');shownY=scrollY;sticky=!!o.sticky;clearTimeout(hideT);hideT=setTimeout(close,o.ms||(innerWidth<861||innerHeight<561?4500:6500))};
  const speak=(t,m,ms,o={})=>{if(quiet&&!o.force)return;open(t,m,Object.assign({ms},o))};
  const place=()=>{const t=$('tag');g.style.setProperty('--gb',((t.classList.contains('show')?t.offsetHeight+12:8))+'px')};
- const greet=()=>{greeted=true;g.classList.add('bow');setTimeout(()=>g.classList.remove('bow'),1900);open("I'm mini Om, your guide","Welcome to Om's plant. Scroll down and follow me.",{hi:'नमस्ते!',ms:7000,sticky:true})};
+ const greet=()=>{greeted=true;g.classList.add('bow');setTimeout(()=>g.classList.remove('bow'),1900);open("I'm mini Om, your guide","Welcome to the shop floor. Scroll down and follow me.",{hi:'नमस्ते!',ms:7000,sticky:true})};
  const bye=()=>{state='leaving';clearTimeout(pendT);open('Thanks for visiting','See you at the next shift.',{hi:'अलविदा!',ms:4000,sticky:true});
   setTimeout(()=>{if(state!=='leaving')return;close();g.classList.add('leave');setTimeout(()=>{if(state==='leaving'){state='gone';g.classList.add('gone')}},1900)},2600)};
  const comeBack=()=>{state='here';g.classList.remove('leave','gone');key='';speak('Back again?','The tour continues. Follow me.')};
  const update=(id,station)=>{
+  {const it=document.getElementById('intro');if(it&&!it.hidden)return}
   const vh=innerHeight,show=document.body.classList.contains('visiting')||scrollY>vh*.35;
   g.classList.toggle('show',show);place();if(!show)return;
   if(!greeted){greet();return}
@@ -1789,7 +1827,8 @@ const GUIDE=(()=>{
  $('gx').addEventListener('click',e=>{e.stopPropagation();quiet=true;g.classList.add('quiet');try{localStorage.setItem('og-guide-quiet','1')}catch(_){}close()});
  gon.addEventListener('click',e=>{e.stopPropagation();quiet=false;g.classList.remove('quiet');try{localStorage.setItem('og-guide-quiet','0')}catch(_){}open('Tips are back on','I will pop up at each stop.')});
  addEventListener('resize',place);
- return{update,speak,greet}
+ const reset=()=>{state='here';greeted=false;key='';g.classList.remove('leave','gone');close()};
+ return{update,speak,greet,reset}
 })();
 window.GUIDE_=GUIDE;
 let started=false;
@@ -1808,10 +1847,23 @@ const chaps=[...document.querySelectorAll('.chap')];chaps.forEach(c=>{c._dim=c.q
 const setTops=()=>{const vh=innerHeight;chaps.forEach(c=>{c._h=c.offsetHeight;c.style.top=Math.min(0,vh-c._h)+'px'})};
 setTops();
 {let rq=0;const later=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;setTops();req()})};if('ResizeObserver' in window){const cro=new ResizeObserver(later);chaps.forEach(c=>cro.observe(c))}addEventListener('resize',later);addEventListener('load',later)}
-const cover=vh=>{const tops=chaps.map(c=>c.getBoundingClientRect().top);for(let i=0;i<chaps.length-1;i++){const c=chaps[i],nt=tops[i+1];const t=Math.min(1,Math.max(0,(vh-nt)/vh));const cv=t>=1;
+let leadNow=-1,lastW=0;
+const cover=vh=>{const tops=chaps.map(c=>c.getBoundingClientRect().top);
+ {let lead=0;for(let i=1;i<tops.length;i++)if(tops[i]<vh*.7)lead=i;if(leadNow<0)leadNow=lead;else if(lead!==leadNow){const up=lead<leadNow;leadNow=lead;const n=performance.now();if(n-lastW>550){lastW=n;whoosh(up)}}}
+for(let i=0;i<chaps.length-1;i++){const c=chaps[i],nt=tops[i+1];const t=Math.min(1,Math.max(0,(vh-nt)/vh));const cv=t>=1;
  if(c._cov!==cv){c._cov=cv;c.classList.toggle('cov',cv)}
  if(cv||t<=0){if(c._t){c._t=0;c.style.transform='';c.style.willChange='';c._dim.style.opacity=0}continue}
  c._t=t;c._dim.style.opacity=(t*.5).toFixed(3);if(!RM){c.style.willChange='transform';c.style.transformOrigin='50% '+(c._h-vh/2).toFixed(0)+'px';c.style.transform='scale('+(1-t*.06).toFixed(4)+')'}}};
+/* the end: scrolling on pulls the shutter down, then the tour loops back to raw material */
+const loopz=$('loopz'),esh=$('eshut'),esl=esh.querySelector('.esl'),espL=esh.querySelector('.esp.l'),espR=esh.querySelector('.esp.r');
+let lmode='scrub',lastLp=-1;
+const clunk=()=>{try{if(!actx||!opened||!MUSIC.on())return;const c=actx,t=c.currentTime,k=c.createOscillator(),kg=c.createGain();k.type='sine';k.frequency.setValueAtTime(150,t);k.frequency.exponentialRampToValueAtTime(48,t+.22);kg.gain.setValueAtTime(0,t);kg.gain.linearRampToValueAtTime(.3,t+.01);kg.gain.exponentialRampToValueAtTime(.001,t+.4);k.connect(kg);kg.connect(c.destination);k.start(t);k.stop(t+.42)}catch(e){}};
+const loopNow=()=>{lmode='closed';esl.style.transform='translateY(0)';espL.style.transform=espR.style.transform='translateX(0)';esh.classList.add('vis','closed');clunk();document.documentElement.classList.add('lock');
+ setTimeout(()=>{leadNow=-1;if(window.GUIDE_&&GUIDE_.reset)GUIDE_.reset();scrollTo({top:0,behavior:'instant'});req();showIntro();lmode='intro';
+  setTimeout(()=>{esh.classList.remove('closed','vis');lastLp=-1},150)},RM?1200:2200)};
+const endFrame=vh=>{if(lmode==='intro'){if(!intro.hidden)return;lmode='scrub';lastLp=-1}if(lmode!=='scrub')return;const r=loopz.getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh-r.top)/Math.max(1,r.height)));if(Math.abs(p-lastLp)<.002)return;lastLp=p;
+ esh.classList.toggle('vis',p>0);esl.style.transform='translateY('+((p-1)*101).toFixed(2)+'%)';const q=Math.min(1,p*3);espL.style.transform='translateX('+(-110*(1-q)).toFixed(1)+'%)';espR.style.transform='translateX('+(110*(1-q)).toFixed(1)+'%)';
+ if(p>=.97&&started)loopNow()};
 /* in-page links go to a chapter's place in the flow, not where a stuck sheet is drawn */
 const flowTop=el=>{const sec=el.closest('section')||el,ch=sec.closest('.chap');if(!ch)return el.getBoundingClientRect().top+scrollY;let y=ch.previousElementSibling.offsetTop+sec.offsetTop;if(el!==sec)y+=el.getBoundingClientRect().top-sec.getBoundingClientRect().top;return y};
 const goTo=(el,frac)=>{let y=flowTop(el);if(frac)y+=(el.offsetHeight-innerHeight)*frac+2;scrollTo({top:Math.max(0,Math.round(y)),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
@@ -1823,7 +1875,7 @@ const frame=()=>{tk=false;const vh=innerHeight,vw=innerWidth;
  if(!RM)for(const[e,s]of pxs){const r=e.parentElement.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)continue;e.style.transform='translate3d(0,'+((r.top+r.height/2-vh/2)*s).toFixed(1)+'px,0)'}
  const pr=plant.getBoundingClientRect();const p=Math.min(1,Math.max(0,-pr.top/(pr.height-vh)));
  if(pr.bottom>0&&pr.top<vh){const max=strip.scrollWidth-vw;strip.style.transform='translate3d('+(-p*max).toFixed(1)+'px,0,0)';const tw=car.parentElement.clientWidth-44;car.style.transform='translate3d('+(p*tw).toFixed(1)+'px,0,0)'}
- FL.frame(vh);NT.frame(vh);cover(vh);
+ FL.frame(vh);NT.frame(vh);cover(vh);endFrame(vh);
 };
 const req=()=>{if(!tk){tk=true;requestAnimationFrame(()=>{frame();track()})}};
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();track();
