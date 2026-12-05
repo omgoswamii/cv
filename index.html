@@ -86,7 +86,7 @@ svg{display:block}
 html.lock,html.lock body{overflow:hidden}
 .intro{position:fixed;inset:0;z-index:70;display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:var(--ink)}
 .intro[hidden]{display:none}
-.ifac{position:relative;z-index:4;background:#2c3d63;border-bottom:6px solid var(--ink);padding:clamp(10px,2vh,18px) max(4vw,14px);display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,28px);box-shadow:0 8px 0 #00000040;transition:transform .7s cubic-bezier(.5,0,.3,1)}
+.ifac{position:relative;z-index:4;background:#2c3d63;border-bottom:6px solid var(--ink);padding:clamp(10px,2vh,18px) max(4vw,14px);display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,28px);box-shadow:0 8px 0 #00000040;transition:transform .8s cubic-bezier(.6,0,.2,1);will-change:transform}
 .ifac .sign{text-align:center}
 .ifac .sign b{display:block;font:400 clamp(24px,4.4vw,48px)/1 Bungee,Impact,sans-serif;color:var(--y);text-shadow:3px 3px 0 var(--ink)}
 .ifac .sign small{display:block;margin-top:6px;font:400 clamp(16px,1.8vw,21px)/1.1 VT323,monospace;color:#cfe2ff;letter-spacing:.06em}
@@ -115,17 +115,15 @@ html.lock,html.lock body{overflow:hidden}
 .mtog{margin-top:14px;min-height:40px;padding:6px 14px;border:2px solid #9fb3d6;border-radius:20px;background:transparent;color:#eaf2ff;font:400 19px/1 VT323,monospace;cursor:pointer}
 .mtog[aria-pressed=true]{background:#46e88a22;border-color:#46e88a;color:#bff7d4}
 .mtog:focus-visible{outline:3px solid var(--y);outline-offset:3px}
-.ifloor{position:relative;z-index:4;height:clamp(34px,7vh,64px);background:#93a9b0;border-top:4px solid var(--ink);transition:transform .7s cubic-bezier(.5,0,.3,1)}
+.ifloor{position:relative;z-index:4;height:clamp(34px,7vh,64px);background:#93a9b0;border-top:4px solid var(--ink);transition:transform .8s cubic-bezier(.6,0,.2,1);will-change:transform}
 .ifloor::before{content:"";position:absolute;left:0;right:0;top:10px;height:12px;background:repeating-linear-gradient(-45deg,var(--ink) 0 12px,var(--y) 12px 24px);border-block:2px solid var(--ink)}
-.intro.opening .ifac{animation:rumble .11s linear 2.6s infinite}
-@keyframes rumble{50%{transform:translateY(1px)}}
 .intro.opening .shut{animation:shutup 2.5s cubic-bezier(.6,.02,.35,1) .2s forwards}
 @keyframes shutup{0%{transform:translateY(0)}5%{transform:translateY(6px)}100%{transform:translateY(-104%)}}
 .intro.done{pointer-events:none}
 .intro.done .ifac{transform:translateY(-120%)}
 .intro.done .ifloor{transform:translateY(120%)}
-.intro.done .ibay::before{transform:translateX(-110%);transition:transform .6s}
-.intro.done .ibay::after{transform:translateX(110%);transition:transform .6s}
+.intro.done .ibay::before{transform:translateX(-110%);transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.intro.done .ibay::after{transform:translateX(110%);transition:transform .7s cubic-bezier(.6,0,.2,1)}
 .intro.done .glow{opacity:0}
 @media (prefers-reduced-motion:reduce){.intro.opening .shut{animation:none;opacity:0;transition:opacity .3s}}
 @media (max-height:560px){.kiosk .rules,.kiosk .who{display:none}.kiosk .wel{font-size:26px;margin:8px 0 12px}.kiosk .wel br{display:none}.kiosk .key.go{min-height:48px}.shut .stc{display:none}}
@@ -1727,7 +1725,7 @@ $('startv').addEventListener('click',()=>{if(opening)return;opening=true;const f
  const RMi=matchMedia('(prefers-reduced-motion: reduce)').matches;
  intro.classList.add('opening');
  setTimeout(()=>{intro.classList.add('done');document.documentElement.classList.remove('lock');window.scrollTo({top:0,behavior:'instant'})},RMi?300:2750);
- setTimeout(()=>{intro.hidden=true;opening=false;if(first)startVisit();else{SB.ding();RND.reset();if(window.GUIDE_)GUIDE_.update('top',0)}setTops&&setTops()},RMi?700:3400)});
+ setTimeout(()=>{intro.hidden=true;intro.classList.remove('opening');opening=false;if(first)startVisit();else{SB.ding();RND.reset();if(window.GUIDE_)GUIDE_.update('top',0)}setTops&&setTops()},RMi?700:3650)});
 /* back to the gate after the end of the tour: the shutter stays shut until start is pressed again */
 const showIntro=()=>{if(isAlarm())ack();RND.stop();intro.classList.remove('opening');intro.hidden=false;void intro.offsetWidth;intro.classList.remove('done');document.documentElement.classList.add('lock');setTimeout(()=>{try{$('startv').focus({preventScroll:true})}catch(e){}},700)};
 /* chapter 5: the cabin, built once, driven by scroll */
