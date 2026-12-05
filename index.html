@@ -65,6 +65,10 @@ svg{display:block}
 <body class="no-js">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <pattern id="hz" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="24" height="24" fill="#ffd23f"/><rect width="12" height="24" fill="#1d1a2b"/></pattern>
+ <g id="sack"><path d="M6 10Q0 34 8 40H40Q48 34 42 10Q24 4 6 10Z" fill="#e8d3a8" stroke="#1d1a2b" stroke-width="3" stroke-linejoin="round"/><path d="M14 8l10-7 10 7" fill="none" stroke="#1d1a2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 24h30" stroke="#c2a36b" stroke-width="4"/></g>
+ <g id="btE"><path d="M6 0h8v9q6 4 6 11v22q0 4-4 4H4q-4 0-4-4V20q0-7 6-11Z" fill="#effcff" stroke="#1d1a2b" stroke-width="2.5" stroke-linejoin="round"/></g>
+ <g id="btl"><path d="M6 9q-6 4-6 11v22q0 4 4 4h12q4 0 4-4V20q0-7-6-11Z" fill="#effcff" stroke="#1d1a2b" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 24h16v17q0 3-3 3H5q-3 0-3-3Z" fill="#3fa7ff"/><rect x="5" y="0" width="10" height="9" rx="2" fill="#ff4f7b" stroke="#1d1a2b" stroke-width="2.5"/></g>
+ <g id="btlL"><use href="#btl"/><rect x="1" y="26" width="18" height="10" fill="#fff6c8" stroke="#1d1a2b" stroke-width="1.5"/><path d="M5 31h10" stroke="#ff8a1f" stroke-width="2"/></g>
  <g id="box"><rect width="44" height="34" rx="4" fill="#d99a4e" stroke="#1d1a2b" stroke-width="3"/><path d="M18 0v34M18 0h8v34" fill="#b87a33" stroke="#1d1a2b" stroke-width="2"/><rect x="28" y="18" width="11" height="9" rx="1" fill="#fff6e0"/></g>
 </defs></svg>
 
@@ -202,9 +206,9 @@ svg{display:block}
        <rect class="sla" x="482" y="166" width="24" height="16" rx="4" fill="#ffd23f" stroke="#1d1a2b" stroke-width="3"/>
        <rect class="slg blk" x="482" y="182" width="24" height="16" rx="4" fill="#46e88a" stroke="#1d1a2b" stroke-width="3"/>
       </g>
-      <g class="hs" tabindex="0" role="button" aria-label="Conveyor" data-t="Conveyor" data-tip="Every box can be traced from the line to the ERP: end-to-end traceability with SAP and Infor M3.">
+      <g class="hs" tabindex="0" role="button" aria-label="Conveyor" data-t="Conveyor" data-tip="Raw material comes in here. From the first scan, every batch can be traced through MES to SAP or Infor M3.">
        <rect x="30" y="268" width="450" height="18" rx="9" fill="#3c4a63" stroke="#1d1a2b" stroke-width="3"/>
-       <g clip-path="url(#hc)"><g class="bx ln" style="--bx:110px"><use href="#box" x="-70" y="234"/><use href="#box" x="40" y="234"/><use href="#box" x="150" y="234"/><use href="#box" x="260" y="234"/><use href="#box" x="370" y="234"/><use href="#box" x="480" y="234"/></g></g>
+       <g clip-path="url(#hc)"><g class="bx ln" style="--bx:110px"><use href="#sack" x="-70" y="228"/><use href="#sack" x="40" y="228"/><use href="#sack" x="150" y="228"/><use href="#sack" x="260" y="228"/><use href="#sack" x="370" y="228"/><use href="#sack" x="480" y="228"/></g></g>
        <path d="M60 286v44M200 286v44M330 286v44M460 286v44" stroke="#1d1a2b" stroke-width="6" stroke-linecap="round"/>
       </g>
       <g class="hs" tabindex="0" role="button" aria-label="Robot arm" data-t="Robot arm" data-tip="Robots and drives sit at ISA-95 Level 1. I connect them to SCADA and MES so production data is captured at the source.">
@@ -230,6 +234,31 @@ svg{display:block}
  </div>
  <div class="cue"><i>&darr;</i> scroll to start the shift</div>
 </section>
+
+<style>
+.tag{position:fixed;left:14px;bottom:14px;z-index:25;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;background:var(--paper);border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);font:inherit;color:var(--ink);text-align:left;cursor:pointer;transform:translateY(160%);transition:transform .45s cubic-bezier(.3,1.4,.5,1);width:250px;max-width:calc(100vw - 28px)}
+.tag.show{transform:none}
+.tag:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.tag::after{content:"";position:absolute;right:10px;top:10px;width:8px;height:8px;border-radius:50%;border:2px solid var(--ink);background:var(--y)}
+.tic{width:40px;height:40px;flex:none}
+.tic.pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.tx{display:grid;gap:3px;flex:1}
+.tx small{font:400 17px/1 VT323,monospace;color:#5b5870}
+.tx b{font-size:14.5px;line-height:1.2}
+.pb{height:6px;border:2px solid var(--ink);border-radius:4px;overflow:hidden;background:#e9e4d6}
+.pb i{display:block;height:100%;background:var(--o);transition:width .4s;width:0}
+.gen{position:fixed;left:14px;bottom:92px;z-index:26;width:min(300px,calc(100vw - 28px));max-height:min(60vh,520px);overflow:auto;background:var(--paper);border:3px solid var(--ink);border-radius:12px;box-shadow:0 5px 0 var(--ink);padding:12px 12px 8px}
+.gen p{margin:0 0 8px;font:400 20px/1 VT323,monospace}
+.gen ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.gen button{width:100%;display:flex;align-items:center;gap:10px;min-height:36px;padding:4px 8px;border:0;border-radius:8px;background:none;font:500 14.5px "DM Sans",sans-serif;color:var(--ink);text-align:left;cursor:pointer}
+.gen button:hover,.gen button:focus-visible{background:#ffd23f55;outline:none}
+.gen button i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);flex:none;font-style:normal;display:grid;place-items:center;font-size:11px;line-height:1}
+.gen .done i{background:#46e88a}.gen .now button{background:var(--y);font-weight:700}.gen .now i{background:var(--o)}
+.gen li:not(.done):not(.now) button{color:#8a8698}
+@media(max-width:600px){.tag{left:10px;bottom:10px;width:auto;max-width:72vw;padding:5px 26px 5px 8px;gap:8px}.pb{display:none}.tic{width:32px;height:32px}.tx b{font-size:13px}.tx small{font-size:15px}.gen{left:10px;bottom:76px}}
+</style>
+<button class="tag" id="tag" aria-expanded="false" aria-controls="gen" aria-label="Batch tracker: show batch genealogy"><svg class="tic" id="tic" viewBox="0 0 40 40" aria-hidden="true"></svg><span class="tx"><small>BATCH OG-0001 &middot; <span id="tn">1</span>/13</small><b id="tl">Raw material received</b><span class="pb"><i id="pb"></i></span></span></button>
+<div class="gen" id="gen" hidden><p>Batch OG-0001 genealogy</p><ol id="genl"></ol></div>
 
 <style>
 .spark{background:#1e4fd8;color:#fff;position:relative;overflow:hidden}
@@ -272,6 +301,9 @@ svg{display:block}
     <path class="sine" d="M234 120c12-40 24-40 36 0s24 40 36 0 24-40 36 0 24 40 34 0" stroke="#ffd23f" stroke-width="4"/>
     <path d="M300 180v40M280 220h40"/>
    </g>
+   <g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M60 52h22v16q16 10 16 28v66q0 8-8 8H52q-8 0-8-8V96q0-18 16-28Z"/><path d="M47 118h48" stroke-dasharray="6 5" opacity=".7"/></g>
+   <g stroke="#fff" stroke-width="2" opacity=".75"><path d="M30 52v118M26 52h8M26 170h8"/><path d="M44 186h54M44 182v8M98 182v8"/></g>
+   <text x="24" y="38" fill="#fff" font-family="VT323" font-size="22">fig. 3  product spec</text>
    <g id="leds"></g>
    <text x="232" y="52" fill="#fff" font-family="VT323" font-size="22">fig. 1  oscilloscope</text>
    <text x="152" y="292" fill="#fff" font-family="VT323" font-size="22">fig. 2  breadboard</text>
@@ -338,7 +370,8 @@ svg{display:block}
 .track{margin:0 max(5vw,16px) clamp(14px,3vh,26px);height:34px;position:relative;border:3px solid var(--ink);border-radius:17px;background:#3c4a63}
 .track .stops{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font:400 20px/1 VT323,monospace;color:#cfe2ff}
 .track .car{position:absolute;top:-24px;left:0;width:44px;height:34px;will-change:transform}
-@media(max-width:860px){.stn{grid-template-columns:minmax(0,1fr);align-content:center;gap:12px}.stn .art{max-height:38vh}.cap{padding:12px 14px}.cap p{font-size:14.5px;margin-bottom:8px}.ph p{display:none}.tags li{font-size:13px}}
+@media(min-width:861px){.track{margin-left:calc(max(5vw,16px) + 262px)}}
+@media(max-width:860px){.track{margin-bottom:68px}.stn{grid-template-columns:minmax(0,1fr);align-content:center;gap:12px}.stn .art{max-height:38vh}.cap{padding:12px 14px}.cap p{font-size:14.5px;margin-bottom:8px}.ph p{display:none}.tags li{font-size:13px}}
 @media(max-height:620px) and (max-width:860px){.cap p{display:none}}
 .fork{animation:fork 7s ease-in-out infinite}@keyframes fork{0%,100%{transform:translateX(0)}45%,55%{transform:translateX(-210px)}}
 .tick{animation:tick 3s ease-in-out infinite}@keyframes tick{0%,20%{transform:translateY(0)}60%,100%{transform:translateY(34px)}}
@@ -383,12 +416,30 @@ svg{display:block}
 .tk h3{font-size:17px;margin-bottom:6px}
 .tk p{margin:0;font-size:15px;line-height:1.5}
 .jobs .rv{transform:translateY(-60px) rotate(-4deg)}.jobs .rv.in{transform:none}
+.jh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 28px}
+.ctn{width:190px;flex:none;margin:0 0 30px}
+.drp{animation:drp 4.6s ease-in infinite}@keyframes drp{0%{transform:translateY(-74px);opacity:0}8%{opacity:1}30%,100%{transform:translateY(0);opacity:1}}
+.fl{transform-box:view-box;transform-origin:30px 54px;animation:fl 4.6s ease-in-out infinite}@keyframes fl{0%,38%{transform:rotate(-100deg)}55%,100%{transform:rotate(0)}}
+.fr{transform-box:view-box;transform-origin:150px 54px;animation:fr 4.6s ease-in-out infinite}@keyframes fr{0%,42%{transform:rotate(100deg)}58%,100%{transform:rotate(0)}}
+.tp{transform-box:fill-box;transform-origin:top;animation:tp 4.6s ease-out infinite}@keyframes tp{0%,60%{transform:scaleY(0)}74%,100%{transform:scaleY(1)}}
+@media(max-width:600px){.ctn{width:140px;margin-bottom:22px}}
 </style>
 <section class="jobs band" id="jobs" data-anim>
  <div class="wrap">
+  <div class="jh"><div>
   <span class="kick rv">Chapter 4 &middot; ROIMA Intelligence</span>
   <h2 class="rv">The job sheet</h2>
   <p class="lead rv">Senior Consultant, MES &amp; SCADA and Tech Lead. Here is what lands on my board, week after week.</p>
+  </div>
+  <svg class="ctn rv" viewBox="0 0 180 140" aria-hidden="true">
+   <g class="drp"><use href="#btl" x="48" y="64"/><use href="#btl" x="80" y="64"/><use href="#btl" x="112" y="64"/></g>
+   <rect x="30" y="56" width="120" height="76" rx="4" fill="#d99a4e" stroke="#1d1a2b" stroke-width="3"/>
+   <rect class="fl" x="30" y="50" width="60" height="8" rx="3" fill="#e9b26a" stroke="#1d1a2b" stroke-width="3"/>
+   <rect class="fr" x="90" y="50" width="60" height="8" rx="3" fill="#e9b26a" stroke="#1d1a2b" stroke-width="3"/>
+   <rect class="tp" x="82" y="50" width="16" height="34" fill="#f6e3b4" stroke="#1d1a2b" stroke-width="2"/>
+   <rect x="104" y="98" width="38" height="24" rx="2" fill="#fff6e0" stroke="#1d1a2b" stroke-width="2"/><text x="123" y="116" text-anchor="middle" font-family="VT323" font-size="17" fill="#1d1a2b">OG-01</text>
+   <path d="M44 120v-18M38 108l6-7 6 7M58 120v-18M52 108l6-7 6 7" fill="none" stroke="#1d1a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg></div>
   <div class="board" id="board"></div>
  </div>
 </section>
@@ -450,6 +501,11 @@ svg{display:block}
 .stm{animation:stm 2.6s ease-in-out infinite;opacity:.7}@keyframes stm{0%{transform:translateY(6px);opacity:0}50%{opacity:.7}100%{transform:translateY(-14px);opacity:0}}
 .tw{animation:bl 2.2s ease-in-out infinite}
 .sunmoon{transition:transform .5s}
+.night{padding-bottom:calc(clamp(56px,8vw,120px) + 44px)}
+.hw{position:absolute;left:0;right:0;bottom:0;height:34px;background:#0a1028;border-top:3px solid var(--ink);overflow:visible}
+.hw::before{content:"";position:absolute;left:0;right:0;top:15px;border-top:3px dashed #ffffff30}
+.trk{position:absolute;bottom:4px;left:-150px;width:120px;height:48px;overflow:visible;animation:drive 20s linear infinite}
+@keyframes drive{to{transform:translateX(calc(100vw + 300px))}}
 @media(max-width:860px){.night .wrap{grid-template-columns:minmax(0,1fr)}.desk{max-height:320px;order:-1}}
 </style>
 <section class="night band" id="night" data-anim>
@@ -482,6 +538,7 @@ svg{display:block}
    <path class="stm" d="M410 310q-6-10 0-20M422 310q-6-10 0-20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
   </svg>
  </div>
+ <div class="hw" aria-hidden="true"><svg class="trk" viewBox="0 0 120 48"><path d="M104 22L170 10V42Z" fill="#ffe9a8" opacity=".22"/><rect x="2" y="6" width="74" height="30" rx="3" fill="#e0484f" stroke="#1d1a2b" stroke-width="3"/><path d="M14 9v24M26 9v24M38 9v24M50 9v24M62 9v24" stroke="#a52f35" stroke-width="2"/><text x="39" y="26" text-anchor="middle" font-family="VT323" font-size="15" fill="#fff">OG-01</text><path d="M76 16h16l12 10v10H76Z" fill="#ffd23f" stroke="#1d1a2b" stroke-width="3" stroke-linejoin="round"/><path d="M84 19h8l7 6h-15Z" fill="#9fd8ff"/><circle cx="20" cy="38" r="6" fill="#56657f" stroke="#1d1a2b" stroke-width="3"/><circle cx="58" cy="38" r="6" fill="#56657f" stroke="#1d1a2b" stroke-width="3"/><circle cx="92" cy="38" r="6" fill="#56657f" stroke="#1d1a2b" stroke-width="3"/></svg></div>
 </section>
 
 <style>
@@ -525,7 +582,7 @@ svg{display:block}
 .award h2{color:var(--y);text-shadow:4px 4px 0 var(--ink)}
 .award .kick{color:#fff}
 .award p{max-width:44ch;margin:16px auto 0;color:#e7defe;font-size:18px}
-.tro{width:min(260px,60vw);margin:10px auto 22px}
+.tro{width:min(440px,88vw);margin:10px auto 22px}
 .cf{position:absolute;top:-20px;width:10px;height:16px;border:2px solid var(--ink);animation:cf linear infinite}
 @keyframes cf{to{transform:translateY(900px) rotate(720deg)}}
 </style>
@@ -533,7 +590,7 @@ svg{display:block}
  <div id="conf" aria-hidden="true"></div>
  <div class="wrap" style="position:relative">
   <span class="kick rv">Chapter 8 &middot; April 2025</span>
-  <svg class="tro rv bob" viewBox="0 0 200 220" aria-hidden="true"><path d="M50 20h100v50a50 50 0 0 1-100 0Z" fill="#ffd23f" stroke="#1d1a2b" stroke-width="5"/><path d="M50 34H20v14a30 30 0 0 0 34 30M150 34h30v14a30 30 0 0 1-34 30" fill="none" stroke="#1d1a2b" stroke-width="5"/><path d="M86 118h28v34H86Z" fill="#ff8a1f" stroke="#1d1a2b" stroke-width="5"/><rect x="56" y="152" width="88" height="34" rx="6" fill="#2c3d63" stroke="#1d1a2b" stroke-width="5"/><path d="M80 40l8 18 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2Z" fill="#fff" stroke="#1d1a2b" stroke-width="3" transform="translate(12 -2) scale(.9)"/><path d="M66 34q-6 30 10 48" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg>
+  <svg class="tro rv" viewBox="0 0 440 244" aria-hidden="true"><path d="M8 232H432" stroke="#1d1a2b" stroke-width="14" stroke-linecap="round"/><path d="M8 232H432" stroke="#a06c3a" stroke-width="8" stroke-linecap="round"/><g transform="translate(120 40)"><g class="bob"><path d="M50 20h100v50a50 50 0 0 1-100 0Z" fill="#ffd23f" stroke="#1d1a2b" stroke-width="5"/><path d="M50 34H20v14a30 30 0 0 0 34 30M150 34h30v14a30 30 0 0 1-34 30" fill="none" stroke="#1d1a2b" stroke-width="5"/><path d="M86 118h28v34H86Z" fill="#ff8a1f" stroke="#1d1a2b" stroke-width="5"/><rect x="56" y="152" width="88" height="34" rx="6" fill="#2c3d63" stroke="#1d1a2b" stroke-width="5"/><path d="M80 40l8 18 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2Z" fill="#fff" stroke="#1d1a2b" stroke-width="3" transform="translate(12 -2) scale(.9)"/><path d="M66 34q-6 30 10 48" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></g></g><g id="shelf"></g></svg>
   <h2 class="rv">Employee of the Month</h2>
   <p class="rv">ROIMA Intelligence, April 2025.</p>
  </div>
@@ -578,7 +635,7 @@ svg{display:block}
    </div>
   </div>
  </div>
- <div class="wrap foot"><span>&copy; Om Goswami</span><span>All lines running</span></div>
+ <div class="wrap foot"><span>&copy; Om Goswami</span><span>Batch OG-0001 closed. All lines running.</span></div>
 </section>
 
 <script>
@@ -637,16 +694,17 @@ let cnt=0;const bits=$('bits');const countStep=()=>{cnt=(cnt+1)&0xffff;const b=c
 put('sA','<rect y="300" width="600" height="80" fill="#e0c77a"/><rect y="300" width="600" height="8" fill="url(#hz)"/>'+
  '<g fill="#fff6d6" stroke="'+INK+'" stroke-width="3"><rect x="30" y="30" width="110" height="70" rx="6"/><rect x="170" y="30" width="110" height="70" rx="6"/></g>'+
  '<rect x="40" y="232" width="330" height="16" rx="8" fill="#3c4a63" stroke="'+INK+'" stroke-width="3"/><path d="M70 248v52M200 248v52M340 248v52" stroke="'+INK+'" stroke-width="6" stroke-linecap="round"/>'+
- '<g clip-path="url(#cA)"><g class="bx" style="--bx:100px"><use href="#box" x="-60" y="198"/><use href="#box" x="40" y="198"/><use href="#box" x="140" y="198"/><use href="#box" x="240" y="198"/><use href="#box" x="340" y="198"/></g></g>'+
- robot(150,290,'#ff8a1f',4.2)+
+ '<g clip-path="url(#cAe)"><g class="bx" style="--bx:60px">'+[-40,20,80,140,200,260,320,380].map(x=>'<use href="#btE" x="'+x+'" y="186"/>').join('')+'</g></g><g clip-path="url(#cAf)"><g class="bx" style="--bx:60px">'+[-40,20,80,140,200,260,320,380].map(x=>'<use href="#btl" x="'+x+'" y="186"/>').join('')+'</g></g>'+
+ '<path d="M210 100v22" stroke="'+INK+'" stroke-width="7"/><rect x="196" y="120" width="28" height="44" rx="5" fill="#56657f" stroke="'+INK+'" stroke-width="3"/><path d="M204 164h12l-3 10h-6Z" fill="#56657f" stroke="'+INK+'" stroke-width="2.5"/><circle cx="210" cy="180" r="3.5" fill="#3fa7ff" class="blk"/>'+
+ robot(300,290,'#ff8a1f',4.2)+
  '<rect x="470" y="150" width="90" height="150" rx="8" fill="#4c5d82" stroke="'+INK+'" stroke-width="3"/><text x="515" y="140" text-anchor="middle" font-family="Bungee" font-size="18" fill="'+INK+'">PLC</text>'+leds(482,170,4,4)+
  W(452,348,{v:'#ff8a1f',sk:'#8d5a3b',arm:'wr',tool:'wrench'})+
- '<g class="fork"><g transform="translate(400 330)"><rect x="0" y="-46" width="70" height="36" rx="8" fill="#ffd23f" stroke="'+INK+'" stroke-width="3"/><path d="M-6 -76V-4M-6 -12H-40" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><use href="#box" x="-44" y="-50" transform="scale(.8)"/><circle cx="14" cy="-8" r="10" fill="#56657f" stroke="'+INK+'" stroke-width="3"/><circle cx="56" cy="-8" r="10" fill="#56657f" stroke="'+INK+'" stroke-width="3"/><path d="M20 -46v-30h30v30" fill="none" stroke="'+INK+'" stroke-width="4"/>'+W(36,-34,{s:.6,v:'#3fa7ff'})+'</g></g>'+
- '<defs><clipPath id="cA"><rect x="40" y="160" width="330" height="80"/></clipPath></defs>');
+ '<g class="fork"><g transform="translate(400 330)"><rect x="0" y="-46" width="70" height="36" rx="8" fill="#ffd23f" stroke="'+INK+'" stroke-width="3"/><path d="M-6 -76V-4M-6 -12H-40" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><use href="#sack" x="-50" y="-58" transform="scale(.8)"/><circle cx="14" cy="-8" r="10" fill="#56657f" stroke="'+INK+'" stroke-width="3"/><circle cx="56" cy="-8" r="10" fill="#56657f" stroke="'+INK+'" stroke-width="3"/><path d="M20 -46v-30h30v30" fill="none" stroke="'+INK+'" stroke-width="4"/>'+W(36,-34,{s:.6,v:'#3fa7ff'})+'</g></g>'+
+ '<defs><clipPath id="cAe"><rect x="40" y="160" width="170" height="80"/></clipPath><clipPath id="cAf"><rect x="210" y="160" width="160" height="80"/></clipPath></defs>');
 put('sB','<rect y="300" width="600" height="80" fill="#9fbfe0"/>'+
  '<g stroke="'+INK+'" stroke-width="4"><rect x="40" y="40" width="160" height="110" rx="10" fill="#13203a"/><rect x="220" y="40" width="160" height="110" rx="10" fill="#13203a"/><rect x="400" y="40" width="160" height="110" rx="10" fill="#13203a"/></g>'+
  '<polyline class="trend" points="54,130 80,110 104,118 130,88 156,98 184,70" fill="none" stroke="#46e88a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+
- '<rect x="250" y="60" width="34" height="74" rx="4" fill="none" stroke="#9fd8ff" stroke-width="3"/><rect class="lvl" x="253" y="86" width="28" height="45" fill="#3fa7ff"/><path d="M284 110h40v-30h40" stroke="#9fd8ff" stroke-width="4" fill="none"/><path d="M320 72l12 16v-16l-12 16Z" fill="#46e88a"/>'+
+ '<text x="292" y="64" font-family="VT323" font-size="18" fill="#9fd8ff">MIX TANK</text><rect x="250" y="60" width="34" height="74" rx="4" fill="none" stroke="#9fd8ff" stroke-width="3"/><rect class="lvl" x="253" y="86" width="28" height="45" fill="#3fa7ff"/><path d="M284 110h40v-30h40" stroke="#9fd8ff" stroke-width="4" fill="none"/><path d="M320 72l12 16v-16l-12 16Z" fill="#46e88a"/>'+
  '<g><rect x="414" y="56" width="132" height="14" fill="#46e88a"/><rect x="414" y="78" width="132" height="14" fill="#ffd23f" class="blk"/><rect x="414" y="100" width="132" height="14" fill="#46e88a"/><rect x="414" y="122" width="132" height="14" fill="#46e88a"/></g>'+
  '<rect x="120" y="250" width="360" height="18" rx="6" fill="#6a4a8c" stroke="'+INK+'" stroke-width="3"/><path d="M150 268v32M450 268v32" stroke="'+INK+'" stroke-width="8" stroke-linecap="round"/>'+
  '<path d="M220 250l14-46h110l-14 46Z" fill="#2c3d63" stroke="'+INK+'" stroke-width="3"/><path d="M236 214h96l-8 28h-96Z" fill="#46e88a" opacity=".5"/>'+
@@ -658,8 +716,8 @@ put('sC','<rect y="300" width="600" height="80" fill="#e2a988"/>'+
  '<rect x="290" y="170" width="110" height="70" rx="8" fill="#eef2f7" stroke="'+INK+'" stroke-width="3"/><rect x="304" y="180" width="82" height="10" rx="3" fill="'+INK+'"/>'+
  '<g class="tick"><rect x="312" y="186" width="66" height="44" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><path d="M320 198h50M320 208h40M320 218h30" stroke="'+INK+'" stroke-width="2"/></g>'+
  '<rect x="290" y="226" width="110" height="20" fill="#eef2f7" stroke="'+INK+'" stroke-width="3"/><path d="M300 246v54M390 246v54" stroke="'+INK+'" stroke-width="6" stroke-linecap="round"/>'+
- '<rect x="440" y="262" width="110" height="14" fill="#a06c3a" stroke="'+INK+'" stroke-width="3"/><use href="#box" x="452" y="228"/><use href="#box" x="498" y="228"/><use href="#box" x="475" y="194"/>'+
- '<path d="M454 210 L486 214" stroke="#ff4f7b" stroke-width="3" class="blk"/>'+W(430,320,{v:'#46e88a',sk:'#c98d5f',tool:'tab'}));
+ '<rect x="440" y="262" width="110" height="14" fill="#a06c3a" stroke="'+INK+'" stroke-width="3"/><use href="#btlL" x="448" y="216"/><use href="#btlL" x="472" y="216"/><use href="#btlL" x="496" y="216"/><use href="#btlL" x="520" y="216"/>'+
+ '<path d="M460 284 L486 244" stroke="#ff4f7b" stroke-width="3" stroke-dasharray="4 4" class="blk"/><g class="bob"><circle cx="540" cy="190" r="15" fill="#46e88a" stroke="'+INK+'" stroke-width="3"/><path d="M533 190l5 5 9-10" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="540" y="168" text-anchor="middle" font-family="VT323" font-size="18" fill="'+INK+'">QC PASS</text></g>'+W(430,320,{v:'#46e88a',sk:'#c98d5f',tool:'tab'}));
 put('sD','<rect y="300" width="600" height="80" fill="#bba5ee"/>'+
  '<rect x="60" y="40" width="250" height="160" rx="10" fill="#fff" stroke="'+INK+'" stroke-width="4"/><text x="80" y="74" font-family="Bungee" font-size="18" fill="'+INK+'">OUTPUT VS PLAN</text>'+
  [0,1,2,3,4,5].map(i=>'<rect class="bar" style="animation-delay:'+(i*.2)+'s" x="'+(84+i*36)+'" y="'+(180-[50,70,60,90,80,100][i])+'" width="24" height="'+[50,70,60,90,80,100][i]+'" rx="3" fill="'+(i%2?'#6c3cf0':'#ff8a1f')+'" stroke="'+INK+'" stroke-width="2"/>').join('')+
@@ -699,6 +757,37 @@ $('rack').addEventListener('click',e=>{const s=e.target.closest('.sw');if(!s)ret
 /* chapter 8 confetti */
 put('conf',Array.from({length:26},(_,i)=>'<i class="cf" style="left:'+((i*37)%100)+'%;background:'+['#ffd23f','#46e88a','#ff8a1f','#3fa7ff','#ff4f7b'][i%5]+';animation-duration:'+(4+(i%5))+'s;animation-delay:-'+(i%7)*.7+'s"></i>').join(''));
 
+/* chapter 8 shelf: finished goods */
+put('shelf',[22,56,90,322,356,390].map(x=>'<use href="#btlL" transform="translate('+x+' 164) scale(1.4)"/>').join(''));
+
+/* batch tracker: raw material to finished goods */
+const IC=[
+ '<path d="M9 13Q4 31 10 35H30Q36 31 31 13Q20 9 9 13Z" fill="#e8d3a8" stroke="#1d1a2b" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 11l6-6 6 6" fill="none" stroke="#1d1a2b" stroke-width="2.5" stroke-linecap="round"/><path d="M11 23h18" stroke="#c2a36b" stroke-width="3"/>',
+ '<rect x="7" y="4" width="26" height="32" rx="3" fill="#1e4fd8" stroke="#1d1a2b" stroke-width="2.5"/><path d="M18 9h4v4q4 3 4 7v10q0 2-2 2h-8q-2 0-2-2V20q0-4 4-7Z" fill="none" stroke="#fff" stroke-width="2"/>',
+ '<rect x="8" y="8" width="24" height="26" rx="5" fill="#effcff" stroke="#1d1a2b" stroke-width="2.5"/><path d="M10 20q5-3 10 0t10 0v10q0 2-2 2H12q-2 0-2-2Z" fill="#3fa7ff"/><path d="M20 3v20M14 23h12" stroke="#1d1a2b" stroke-width="2.5" stroke-linecap="round"/>',
+ '<g transform="translate(12 2) scale(.78)"><use href="#btl"/></g>',
+ '<rect x="4" y="7" width="32" height="22" rx="3" fill="#13203a" stroke="#1d1a2b" stroke-width="2.5"/><path d="M8 24l6-6 5 3 6-8 7 5" fill="none" stroke="#46e88a" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 29v5M14 35h12" stroke="#1d1a2b" stroke-width="2.5" stroke-linecap="round"/>',
+ '<g transform="translate(5 3) scale(.76)"><use href="#btlL"/></g><circle cx="29" cy="12" r="8" fill="#46e88a" stroke="#1d1a2b" stroke-width="2.5"/><path d="M25 12l3 3 5-6" fill="none" stroke="#1d1a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
+ '<rect x="5" y="6" width="30" height="28" rx="3" fill="#fff" stroke="#1d1a2b" stroke-width="2.5"/><path d="M11 28v-6M17 28v-10M23 28v-8M29 28v-14" stroke="#6c3cf0" stroke-width="4"/>',
+ '<rect x="6" y="12" width="28" height="22" rx="2" fill="#d99a4e" stroke="#1d1a2b" stroke-width="2.5"/><path d="M6 12l4-6h20l4 6" fill="#e9b26a" stroke="#1d1a2b" stroke-width="2.5" stroke-linejoin="round"/><rect x="17" y="12" width="6" height="10" fill="#f6e3b4" stroke="#1d1a2b" stroke-width="1.5"/>',
+ '<rect x="3" y="11" width="34" height="20" rx="2" fill="#e0484f" stroke="#1d1a2b" stroke-width="2.5"/><path d="M9 13v16M15 13v16M21 13v16M27 13v16" stroke="#a52f35" stroke-width="2"/><path d="M2 35h36" stroke="#3fa7ff" stroke-width="3" stroke-linecap="round"/>',
+ '<circle cx="31" cy="8" r="5" fill="#ffe9a8" stroke="#1d1a2b" stroke-width="2"/><rect x="3" y="14" width="22" height="15" rx="2" fill="#e0484f" stroke="#1d1a2b" stroke-width="2.5"/><rect x="25" y="19" width="11" height="10" rx="2" fill="#ffd23f" stroke="#1d1a2b" stroke-width="2.5"/><circle cx="10" cy="31" r="3.5" fill="#56657f" stroke="#1d1a2b" stroke-width="2"/><circle cx="30" cy="31" r="3.5" fill="#56657f" stroke="#1d1a2b" stroke-width="2"/>',
+ '<rect x="5" y="31" width="30" height="5" fill="#a06c3a" stroke="#1d1a2b" stroke-width="2"/><rect x="6" y="19" width="13" height="12" fill="#d99a4e" stroke="#1d1a2b" stroke-width="2"/><rect x="21" y="19" width="13" height="12" fill="#d99a4e" stroke="#1d1a2b" stroke-width="2"/><rect x="13" y="7" width="13" height="12" fill="#d99a4e" stroke="#1d1a2b" stroke-width="2"/>',
+ '<path d="M3 34h34" stroke="#a06c3a" stroke-width="4" stroke-linecap="round"/><g transform="translate(4 5) scale(.6)"><use href="#btlL"/></g><g transform="translate(14 5) scale(.6)"><use href="#btlL"/></g><g transform="translate(24 5) scale(.6)"><use href="#btlL"/></g>',
+ '<circle cx="20" cy="20" r="15" fill="#46e88a" stroke="#1d1a2b" stroke-width="2.5"/><path d="M13 20l5 5 9-10" fill="none" stroke="#1d1a2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'];
+const STEPS=[['top','Raw material received'],['spark','Recipe and spec'],['firstcode','Batched and mixed'],['plant','Filled and capped',0],['plant','Process monitored',1],['plant','Labelled, QC passed',2],['plant','Booked in the ERP',3],['jobs','Packed into cartons'],['road','Shipped'],['night','In transit, tracked 24/7'],['tools','Received at the customer'],['award','On the shelf'],['contact','Batch closed']];
+const SECBASE={top:0,spark:1,firstcode:2,plant:3,jobs:7,road:8,night:9,tools:10,award:11,contact:12};
+const secs=[...document.querySelectorAll('[data-anim]')];
+const tag=$('tag'),gen=$('gen'),tic=$('tic');let cur=-1;
+const drawGen=()=>{$('genl').innerHTML=STEPS.map((x,i)=>'<li class="'+(i<cur?'done':i===cur?'now':'')+'"><button data-i="'+i+'"><i>'+(i<cur?'&#10003;':'')+'</i>'+x[1]+'</button></li>').join('')};
+const setStep=i=>{if(i===cur)return;cur=i;tic.innerHTML=IC[i];tic.classList.remove('pop');void tic.getBBox;requestAnimationFrame(()=>tic.classList.add('pop'));$('tn').textContent=i+1;$('tl').textContent=STEPS[i][1];$('pb').style.width=((i+1)/STEPS.length*100)+'%';if(!gen.hidden)drawGen()};
+const plantP=()=>{const r=plant.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
+const track=()=>{const vh=innerHeight;let si=0;for(let i=0;i<secs.length;i++)if(secs[i].getBoundingClientRect().top<vh*.5)si=i;const id=secs[si].id;let st=SECBASE[id]||0;if(id==='plant')st+=Math.round(plantP()*3);setStep(st);tag.classList.toggle('show',scrollY>vh*.35)};
+tag.addEventListener('click',e=>{e.stopPropagation();const open=gen.hidden;gen.hidden=!open;tag.setAttribute('aria-expanded',open);if(open)drawGen()});
+gen.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const st=STEPS[+b.dataset.i],el=$(st[0]);let y=el.getBoundingClientRect().top+scrollY;if(st[2]!==undefined)y+=(el.offsetHeight-innerHeight)*(st[2]/3)+2;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});gen.hidden=true;tag.setAttribute('aria-expanded','false')});
+document.addEventListener('click',e=>{if(!gen.hidden&&!gen.contains(e.target)){gen.hidden=true;tag.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!gen.hidden){gen.hidden=true;tag.setAttribute('aria-expanded','false');tag.focus()}});
+
 /* contact */
 $('punch').onclick=async()=>{$('card2').classList.add('punched');let ok=false;try{await navigator.clipboard.writeText('goswamiom000@gmail.com');ok=true}catch(e){}$('punch').textContent=ok?'Punched! Email copied':'goswamiom000@gmail.com';setTimeout(()=>$('card2').classList.remove('punched'),900)};
 
@@ -714,8 +803,8 @@ const frame=()=>{tk=false;const vh=innerHeight,vw=innerWidth;
  if(pr.bottom>0&&pr.top<vh){const max=strip.scrollWidth-vw;strip.style.transform='translate3d('+(-p*max).toFixed(1)+'px,0,0)';const tw=car.parentElement.clientWidth-44;car.style.transform='translate3d('+(p*tw).toFixed(1)+'px,0,0)'}
  const rr=sky.getBoundingClientRect();if(rr.bottom>0&&rr.top<vh){const q=Math.min(1,Math.max(0,(vh*.95-rr.top)/(vh*.7)));const L=q*arcLen,a=arc.getPointAtLength(L),b=arc.getPointAtLength(Math.min(arcLen,L+2));const ang=Math.atan2(b.y-a.y,b.x-a.x)*57.3;plane.setAttribute('transform','translate('+a.x.toFixed(1)+' '+a.y.toFixed(1)+') rotate('+ang.toFixed(1)+')')}
 };
-const req=()=>{if(!tk){tk=true;requestAnimationFrame(frame)}};
-addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
+const req=()=>{if(!tk){tk=true;requestAnimationFrame(()=>{frame();track()})}};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();track();
 
 /* pause offscreen animation, run timers only when visible, reveals, chapter rail */
 const timers={};
