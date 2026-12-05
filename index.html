@@ -76,6 +76,7 @@ svg{display:block}
  <pattern id="hz" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="24" height="24" fill="#ffd23f"/><rect width="12" height="24" fill="#1d1a2b"/></pattern>
  <g id="sack"><path d="M6 10Q0 34 8 40H40Q48 34 42 10Q24 4 6 10Z" fill="#e8d3a8" stroke="#1d1a2b" stroke-width="3" stroke-linejoin="round"/><path d="M14 8l10-7 10 7" fill="none" stroke="#1d1a2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 24h30" stroke="#c2a36b" stroke-width="4"/></g>
  <g id="btE"><path d="M6 0h8v9q6 4 6 11v22q0 4-4 4H4q-4 0-4-4V20q0-7 6-11Z" fill="#effcff" stroke="#1d1a2b" stroke-width="2.5" stroke-linejoin="round"/></g>
+ <g id="btF"><path d="M6 0h8v9q6 4 6 11v22q0 4-4 4H4q-4 0-4-4V20q0-7 6-11Z" fill="#effcff" stroke="#1d1a2b" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 24h16v17q0 3-3 3H5q-3 0-3-3Z" fill="#3fa7ff"/></g>
  <g id="btl"><path d="M6 9q-6 4-6 11v22q0 4 4 4h12q4 0 4-4V20q0-7-6-11Z" fill="#effcff" stroke="#1d1a2b" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 24h16v17q0 3-3 3H5q-3 0-3-3Z" fill="#3fa7ff"/><rect x="5" y="0" width="10" height="9" rx="2" fill="#ff4f7b" stroke="#1d1a2b" stroke-width="2.5"/></g>
  <g id="btlL"><use href="#btl"/><rect x="1" y="26" width="18" height="10" fill="#fff6c8" stroke="#1d1a2b" stroke-width="1.5"/><path d="M5 31h10" stroke="#ff8a1f" stroke-width="2"/></g>
  <g id="box"><rect width="44" height="34" rx="4" fill="#d99a4e" stroke="#1d1a2b" stroke-width="3"/><path d="M18 0v34M18 0h8v34" fill="#b87a33" stroke="#1d1a2b" stroke-width="2"/><rect x="28" y="18" width="11" height="9" rx="1" fill="#fff6e0"/></g>
@@ -176,10 +177,11 @@ html.lock,html.lock body{overflow:hidden}
  <a href="#spark"><span>1 The spark</span><i></i></a>
  <a href="#firstcode"><span>2 First code</span><i></i></a>
  <a href="#plant"><span>3 The plant</span><i></i></a>
- <a href="#jobs"><span>4 Job sheet</span><i></i></a>
- <a href="#road"><span>5 On site</span><i></i></a>
- <a href="#night"><span>6 Night shift</span><i></i></a>
- <a href="#tools"><span>7 Toolbox</span><i></i></a>
+ <a href="#mes"><span>4 Control room</span><i></i></a>
+ <a href="#jobs"><span>5 Job sheet</span><i></i></a>
+ <a href="#road"><span>6 On site</span><i></i></a>
+ <a href="#night"><span>7 Night shift</span><i></i></a>
+ <a href="#tools"><span>8 Toolbox</span><i></i></a>
   <a href="#gifts"><span>Gift shop</span><i></i></a>
  <a href="#contact"><span>Clock in</span><i></i></a>
 </nav>
@@ -264,6 +266,33 @@ body{background:#1d1a2b}
 .cdim{position:absolute;left:0;right:0;bottom:0;height:100vh;height:100svh;background:#0b1020;opacity:0;pointer-events:none;z-index:60}
 .chap.cov{visibility:hidden}.chap.cov *{animation-play-state:paused!important}
 </style>
+<style>
+.hbelt{animation:hbelt 3s infinite}
+@keyframes hbelt{0%,78%{transform:translateX(0);animation-timing-function:ease-in-out}98%,100%{transform:translateX(110px)}}
+.hslot{animation:hslot 3s step-end infinite}@keyframes hslot{0%{opacity:0}64%{opacity:1}}
+.hpal{animation:hpal 3s step-end infinite}@keyframes hpal{0%{opacity:1}17%{opacity:0}99%{opacity:1}}
+.sbelt{animation:sbelt 3s infinite}
+@keyframes sbelt{0%,78%{transform:translateX(0);animation-timing-function:ease-in-out}98%,100%{transform:translateX(60px)}}
+.sslot{animation:hslot 3s step-end infinite}
+.scap{animation:hpal 3s step-end infinite}
+.fam{position:absolute;bottom:-3px;left:83.33%;width:min(29%,230px);transform:translateX(-50%);pointer-events:none;z-index:1}
+.fam svg{display:block;width:100%;height:auto;overflow:visible}
+.fam .mbr{opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.fam.on .mbr{opacity:1;transform:none}
+.fam .clp{transform-box:view-box;transform-origin:8px -47px;animation:clp .34s ease-in-out infinite}@keyframes clp{50%{transform:rotate(-18deg)}}
+.fam .spk{opacity:0;animation:spk .34s step-end infinite}@keyframes spk{0%{opacity:1}35%{opacity:0}}
+.fam .chU{transform-box:view-box;transform-origin:0 -47px;animation:chU .5s ease-in-out infinite alternate}@keyframes chU{to{transform:rotate(12deg)}}
+.fam .jmp{animation:jmp .55s ease-in-out infinite alternate}@keyframes jmp{to{transform:translateY(-7px)}}
+.fam .sway{transform-box:view-box;transform-origin:0 0;animation:swy 1s ease-in-out infinite alternate}@keyframes swy{to{transform:rotate(3deg)}}
+.fam .cfp{opacity:0;transform-box:fill-box;transform-origin:center}
+.fam.on .cfp{animation:cfall 1.8s linear infinite}@keyframes cfall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(124px) rotate(300deg)}}
+.fam:not(.on) *{animation-play-state:paused}
+.fam .fw{display:none}.fam.on .fw{display:inline}
+.fam .fw .tr{animation:fwtr 1.8s ease-out infinite;animation-delay:var(--d)}
+@keyframes fwtr{0%{opacity:1;transform:translateY(40px)}30%{opacity:1;transform:translateY(0)}34%,100%{opacity:0;transform:translateY(0)}}
+.fam .fw .rays{transform-box:view-box;transform-origin:0 0;opacity:0;animation:fwb 1.8s ease-out infinite;animation-delay:var(--d)}
+@keyframes fwb{0%,29%{transform:scale(0);opacity:0}32%{opacity:1}72%{transform:scale(1);opacity:1}100%{transform:scale(1.2);opacity:0}}
+</style>
 <div class="mk" aria-hidden="true"></div><div class="chap" data-c="top" style="--z:1;--c:#ffd23f"><i class="cdim" aria-hidden="true"></i>
 <section class="hero" id="top" data-anim>
  <div class="mon">
@@ -314,16 +343,10 @@ body{background:#1d1a2b}
       </g>
       <g class="hs" tabindex="0" role="button" aria-label="Conveyor" data-t="Conveyor" data-tip="Raw material comes in here. From the first scan, every batch can be traced through MES to SAP or Infor M3.">
        <rect x="30" y="268" width="450" height="18" rx="9" fill="#3c4a63" stroke="#1d1a2b" stroke-width="3"/>
-       <g clip-path="url(#hc)"><g class="bx ln" style="--bx:110px"><use href="#sack" x="-70" y="228"/><use href="#sack" x="40" y="228"/><use href="#sack" x="150" y="228"/><use href="#sack" x="260" y="228"/><use href="#sack" x="370" y="228"/><use href="#sack" x="480" y="228"/></g></g>
+       <g clip-path="url(#hc)"><g class="ln hbelt"><use href="#sack" class="ln hslot" x="260" y="228"/><use href="#sack" x="370" y="228"/><use href="#sack" x="480" y="228"/></g></g>
        <path d="M60 286v44M200 286v44M330 286v44M460 286v44" stroke="#1d1a2b" stroke-width="6" stroke-linecap="round"/>
       </g>
-      <g class="hs" tabindex="0" role="button" aria-label="Robot arm" data-t="Robot arm" data-tip="Robots and drives sit at ISA-95 Level 1. I connect them to SCADA and MES so production data is captured at the source.">
-       <rect x="218" y="312" width="64" height="22" rx="8" fill="#56657f" stroke="#1d1a2b" stroke-width="3"/>
-       <g class="ra1 ln"><rect x="238" y="222" width="24" height="96" rx="12" fill="#ff8a1f" stroke="#1d1a2b" stroke-width="3"/>
-        <g class="ra2 ln"><rect x="240" y="156" width="20" height="82" rx="10" fill="#ff8a1f" stroke="#1d1a2b" stroke-width="3"/><path d="M243 160v-16M257 160v-16" stroke="#1d1a2b" stroke-width="5" stroke-linecap="round"/><circle cx="250" cy="160" r="8" fill="#56657f" stroke="#1d1a2b" stroke-width="3"/></g>
-        <circle cx="250" cy="232" r="11" fill="#56657f" stroke="#1d1a2b" stroke-width="3"/></g>
-       <circle cx="250" cy="312" r="13" fill="#56657f" stroke="#1d1a2b" stroke-width="3"/>
-      </g>
+      <g class="hs" tabindex="0" role="button" aria-label="Robot arm" data-t="Robot arm" data-tip="Loads raw material sacks from the pallet onto line 1, one every three seconds, while the belt steps forward. I connect robots like this to SCADA and MES so every load is counted at the source."><g id="hrob"></g></g>
       <g id="hwk"></g>
      </svg>
      <div class="bub" role="status" aria-live="polite"></div>
@@ -437,6 +460,7 @@ body{background:#1d1a2b}
     <g class="ln"><path d="M10 168H190M18 160H182M26 152H174"/><path d="M28 84H172V74H28Z"/><path d="M22 74L100 32L178 74Z" fill="#ffffff14"/><path d="M42 152V86M70 152V86M100 152V86M130 152V86M158 152V86"/></g>
     <text x="100" y="66" font-size="16" text-anchor="middle">PDEU</text>
    </svg></div>
+   <div class="fam" id="fam" aria-hidden="true"><svg viewBox="-115 -124 230 128" id="famsvg"></svg></div>
    <div id="kid" class="still" aria-hidden="true"><svg viewBox="-30 -104 64 108" id="kidsvg"></svg></div>
   </div>
   <ol class="jcards" id="jcards">
@@ -547,6 +571,151 @@ body{background:#1d1a2b}
 </div>
 
 <style>
+.mes{background:#ffe3cc;position:relative}
+.mes.band{padding-bottom:calc(clamp(56px,8vw,120px) + 16vh)}
+.mes .lead{max-width:66ch;margin:12px 0 0}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.85fr);gap:clamp(14px,2vw,26px);align-items:start;margin-top:clamp(22px,3vw,34px)}
+.stack{position:relative;display:grid;gap:12px}
+.lyr{position:relative;background:#fff4ea;border:3px solid var(--ink);border-radius:14px;padding:28px 12px 12px;box-shadow:0 4px 0 var(--ink)}
+.lyr .lt{position:absolute;left:12px;top:-15px;background:var(--o);color:#fff;font:700 14px/1 "DM Sans",sans-serif;padding:6px 10px;border:3px solid var(--ink);border-radius:8px}
+.lyr .lv{position:absolute;right:10px;top:5px;font:400 17px/1 VT323,monospace;color:#9a5a2a}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tl{background:#13203a;color:#fff;border:2px solid var(--ink);border-radius:8px;padding:7px 8px;min-height:60px;transition:box-shadow .25s,transform .25s}
+.tl b{display:block;font-size:13.5px;line-height:1.15}
+.tl small{display:block;margin-top:5px;font:400 16px/1.05 VT323,monospace;color:var(--y)}
+.brg{position:relative;margin:0 7%;background:#13203a;color:#eaf2ff;border:3px solid var(--ink);border-radius:10px;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;transition:background .3s}
+.brg>b{font-size:14px;color:#fff}
+.brg ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.brg li{font:400 16px/1 VT323,monospace;border:1.5px solid #9fb3d6;border-radius:12px;padding:3px 8px;color:#cfe2ff;transition:background .25s,color .25s,border-color .25s}
+.brg li.lit{background:var(--y);color:var(--ink);border-color:var(--y)}
+.brg::before,.brg::after{content:"";position:absolute;top:50%;margin-top:-9px;border-left:11px solid transparent;border-right:11px solid transparent}
+.brg::before{left:-38px;border-bottom:18px solid var(--o)}
+.brg::after{right:-38px;border-top:18px solid var(--o)}
+.brg.err{background:#6a1428}
+#ei-q{font-style:normal;background:#ff4f7b;color:#fff;border-radius:8px;padding:0 6px;margin-left:4px}#ei-q:empty{display:none}
+.l3row{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:8px}
+.mods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.md{position:relative;display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px;transition:box-shadow .25s,transform .25s}
+.md b{display:block;font-size:14px}
+.md ul{margin:5px 0 0;padding-left:14px;font-size:12.5px;line-height:1.3}
+.md .live{margin-top:auto;padding-top:6px;font:400 16px/1.05 VT323,monospace;color:#1d5fd0;overflow-wrap:anywhere}
+.oth{display:flex;flex-direction:column;gap:5px;background:var(--ink);color:#fff;border-radius:10px;padding:8px;transition:box-shadow .25s}
+.oth b{font-size:13px}.oth span{font:400 15px/1.05 VT323,monospace;color:#cfe2ff;border:1.5px solid #9fb3d6;border-radius:8px;padding:3px 6px}
+.hot{box-shadow:0 0 0 4px var(--y),0 4px 0 var(--ink)!important;transform:translateY(-2px)}
+.bad{box-shadow:0 0 0 4px #ff4f7b,0 4px 0 var(--ink)!important}
+.l1{padding-bottom:6px}
+.l1 svg{display:block;width:100%;height:auto}
+.toks{position:absolute;inset:0;pointer-events:none;z-index:6}
+.tok{position:absolute;left:0;top:0;background:var(--y);border:2px solid var(--ink);border-radius:14px;padding:3px 10px;font:700 13px/1.1 "DM Sans",sans-serif;white-space:nowrap;box-shadow:0 3px 0 var(--ink)}
+.tok.up{background:#46e88a}.tok.al{background:#ff4f7b;color:#fff}
+.mst{position:absolute;right:28px;top:16px;width:1px;height:1px;pointer-events:none}
+.mtask{position:sticky;top:76px;background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:0 6px 0 var(--ink);overflow:hidden}
+.mt-h{display:flex;justify-content:space-between;gap:10px;background:#13203a;color:var(--y);font:400 19px/1 VT323,monospace;padding:9px 12px}
+#mt-body{padding:12px 14px 14px}
+#mt-body h3{margin:0 0 6px;font-size:18px;line-height:1.2}
+#mt-body p{margin:0 0 8px;font-size:15px;line-height:1.45}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.ch .key{min-height:42px;padding:6px 12px;font-size:14px}
+.ch .key[disabled]{opacity:.45;cursor:default;transform:none;box-shadow:0 2px 0 var(--ink)}
+.ch .key.y{background:var(--y)}
+.fb{margin-top:10px;padding:8px 10px;border-radius:8px;font-size:14px;line-height:1.4;background:#e8fbef;border:2px solid #2fbf6b}
+.fb.no{background:#ffe8ee;border-color:#ff4f7b}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px dashed #1d1a2b40;background:#fff8ef}
+.kpis div{padding:7px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}.kpis small{display:block;font:400 15px/1 VT323,monospace;color:#5b5870}.kpis b{font:400 22px/1 VT323,monospace;color:var(--ink);white-space:nowrap}
+.spc{display:block;width:100%;height:auto;margin:6px 0 2px;background:#13203a;border:2px solid var(--ink);border-radius:8px}
+.gen2{margin:6px 0 0;padding:8px 10px;border:2px dashed #1d1a2b60;border-radius:8px;font:400 17px/1.25 VT323,monospace}
+.plabel{margin:10px 0 0;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.35;box-shadow:0 3px 0 var(--ink);animation:lblin .5s cubic-bezier(.3,1.4,.5,1)}
+.plabel .pl-h{font:400 15px/1 Bungee,Impact,sans-serif;margin-bottom:4px}
+.plabel .bc{height:34px;margin-top:6px;background:repeating-linear-gradient(90deg,#1d1a2b 0 2px,transparent 2px 4px,#1d1a2b 4px 7px,transparent 7px 8px,#1d1a2b 8px 9px,transparent 9px 12px)}
+@keyframes lblin{from{transform:translateY(-14px);opacity:0}}
+.stack.run .spin{animation:spin .5s linear infinite}
+.stack.run .bots{animation:botix 2.4s infinite}
+.stack.run .pslot{animation:pslot 2.4s step-end infinite}
+@keyframes botix{0%,70%{transform:translateX(0);animation-timing-function:ease-in-out}95%,100%{transform:translateX(60px)}}
+@keyframes pslot{0%{opacity:1}19%{opacity:0}}
+.stack.run .noz{animation:nozz 1.1s ease-in-out infinite}
+.stack.run .ndl{animation:ndl 1.4s ease-in-out infinite}
+.stack.run .ping{animation:ping 1.4s ease-out infinite}
+.l1 .spin,.l1 .ndl,.l1 .rarm{transform-box:fill-box;transform-origin:center}
+.l1 .ndl{transform-origin:50% 100%}.l1 .rarm{transform-box:view-box;transform-origin:750px 162px}
+.l1 .led{animation:bl 1.1s steps(2) infinite}
+.st-g{fill:#1f5a35}.st-a{fill:#6a5214}.st-r{fill:#5a1222}
+.stack.run .st-g{fill:#46e88a}
+.stack:not(.run):not(.down) .st-a{fill:#ffb020}
+.stack.down .st-r{fill:#ff2b4a;animation:bl .5s steps(2) infinite}
+.l1 #atag{display:none}.stack.down .l1 #atag{display:inline}
+@keyframes botmv{to{transform:translateX(60px)}}
+@keyframes nozz{0%,100%{transform:translateY(0)}40%,60%{transform:translateY(10px)}}
+@keyframes ndl{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(30deg)}}
+@keyframes rarm{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
+@keyframes ping{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+@media (max-width:1100px) and (min-width:861px){.mods{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){
+ .mgrid{grid-template-columns:minmax(0,1fr)}
+ .mtask{order:-1;top:6px;max-height:50vh;max-height:50svh;overflow:auto;z-index:7}
+ .mt-h{padding:8px 58px 8px 10px;font-size:17px}.l1n{display:none}
+ #mt-body{padding:8px 10px 10px}#mt-body h3{font-size:16px;margin-bottom:4px}#mt-body p{margin-bottom:4px}
+ .ch{margin-top:6px;gap:6px}.ch .key{min-height:40px;font-size:13.5px;padding:5px 10px}
+ .fb{margin-top:6px;padding:6px 8px;font-size:13px}
+ .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis div{display:block;padding:5px 8px}.kpis b{font-size:17px}
+ .spc{max-height:96px}
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mods{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .l3row{grid-template-columns:minmax(0,1fr)}
+ .oth{flex-direction:row;flex-wrap:wrap;align-items:center}
+ .brg{margin:0}.brg::before,.brg::after{display:none}
+ .md ul{font-size:12px}
+ #mt-body p{font-size:14px}
+}
+@media (max-width:420px){.tl b{font-size:12.5px}.md{padding:7px}}
+</style>
+<div class="mk" aria-hidden="true"></div><div class="chap" data-c="mes" style="--z:5;--c:#ffe3cc"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#ffe3cc"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
+<section class="mes band" id="mes" data-anim aria-label="Chapter 4: run a work order through the ERP, MES and automation layers">
+ <div class="wrap">
+  <span class="kick rv">Chapter 4 &middot; The control room</span>
+  <h2 class="rv">Run line 1 yourself</h2>
+  <p class="lead rv">This is the stack I design, build and support: the ERP on top, AVEVA MES in the middle and the machines at the bottom, with Enterprise Integrator and System Platform carrying data between them. Take one work order from the ERP to the shop floor and back, and make the calls the MES makes every shift.</p>
+  <div class="mgrid">
+   <div class="stack" id="stack">
+    <div class="lyr l4"><span class="lt">Enterprise layer &middot; ERP</span><span class="lv">Level 4</span>
+     <div class="tiles">
+      <div class="tl" id="e-md"><b>Master data</b><small id="e-md-s">Products, BOMs, routes</small></div>
+      <div class="tl" id="e-wo"><b>Work order schedule</b><small id="e-wo-s">WO-1042 planned</small></div>
+      <div class="tl" id="e-inv"><b>Inventory</b><small id="e-inv-s">Syrup 9,600 L, FG 0</small></div>
+      <div class="tl" id="e-prod"><b>Production</b><small id="e-prod-s">0 bottles</small></div>
+      <div class="tl" id="e-cons"><b>Consumption</b><small id="e-cons-s">Nothing posted</small></div>
+     </div>
+    </div>
+    <div class="brg" id="ei"><b>AVEVA Enterprise Integrator</b><ul><li data-k="rw">Read and write transaction data</li><li data-k="tx">Message transformation</li><li data-k="sf">Store and forward<i id="ei-q"></i></li><li data-k="ed">Error diagnosis</li></ul></div>
+    <div class="lyr l3"><span class="lt">AVEVA MES &middot; Work Tasks &middot; CMES</span><span class="lv">Level 3</span>
+     <div class="l3row">
+      <div class="mods">
+       <div class="md" id="m-inv"><b>Inventory</b><ul><li>Raw material, WIP, FG</li><li>Lot, status, expiry</li><li>Transfer, adjust, merge</li></ul><span class="live" id="m-inv-s">SY-14, SY-15, SY-16</span></div>
+       <div class="md" id="m-ops"><b>Operations</b><ul><li>Work order, job, line</li><li>BOM, job execution</li></ul><span class="live" id="m-ops-s">No job</span></div>
+       <div class="md" id="m-trc"><b>Traceability</b><ul><li>Consumption, production</li><li>Lot, sub lot, labels</li></ul><span class="live" id="m-trc-s">No lots yet</span></div>
+       <div class="md" id="m-qa"><b>Quality</b><ul><li>Quality master data</li><li>Sampling, tests, results</li><li>SPC, control limits</li></ul><span class="live" id="m-qa-s">No samples</span></div>
+       <div class="md" id="m-perf"><b>Performance</b><ul><li>Utilization events, reasons</li><li>OEE, downtime</li></ul><span class="live" id="m-perf-s">Line 1 idle</span></div>
+      </div>
+      <div class="oth" id="m-oth"><b>Other systems</b><span>Label management</span><span>Quality</span><span>Reports</span></div>
+     </div>
+    </div>
+    <div class="brg" id="sp"><b>AVEVA System Platform &middot; real-time data</b><ul><li data-k="wr">Write BOM, parameters, specs</li><li data-k="rp">Read production, consumption</li><li data-k="ra">Read alarms, events</li></ul></div>
+    <div class="lyr l1 hsw" id="auto"><div class="bub" role="status" aria-live="polite"></div><span class="lt">Automation layer</span><span class="lv">Level 1-2</span>
+     <svg id="autosvg" viewBox="0 0 1000 210" aria-label="Line 1: motor, IoT sensor, filler, control panel, palletizing robot, PLC and the bottling conveyor"></svg>
+    </div>
+    <div class="toks" id="toks" aria-hidden="true"></div>
+   </div>
+   <aside class="mtask" id="mtask" aria-label="Shift log: your next decision">
+    <div class="mt-h"><span>Shift log<span class="l1n"> &middot; line 1</span></span><span id="mt-n">Step 1 of 7</span></div>
+    <div id="mt-body" aria-live="polite"></div>
+    <div class="kpis"><div><small>Good</small><b id="k-good">0</b></div><div><small>OEE</small><b id="k-oee">--</b></div><div><small>Downtime</small><b id="k-dt">0 min</b></div><div><small>Lot</small><b id="k-lot">--</b></div></div>
+    <i class="mst" aria-hidden="true" aria-label="Control room: work order released"></i><i class="mst" aria-hidden="true" aria-label="Control room: right lot staged"></i><i class="mst" aria-hidden="true" aria-label="Control room: job started"></i><i class="mst" aria-hidden="true" aria-label="Control room: downtime reason"></i><i class="mst" aria-hidden="true" aria-label="Control room: quality hold"></i><i class="mst" aria-hidden="true" aria-label="Control room: lot labelled"></i><i class="mst" aria-hidden="true" aria-label="Control room: reported to ERP"></i>
+   </aside>
+  </div>
+ </div>
+</section>
+</div>
+<style>
 .jobs{background:#c99566;background-image:radial-gradient(#00000018 1.5px,transparent 2px),radial-gradient(#ffffff14 1.5px,transparent 2px);background-size:14px 14px,22px 22px;background-position:0 0,7px 9px;border-bottom:6px solid #7a5230}
 .jobs h2{color:var(--paper);text-shadow:4px 4px 0 var(--ink)}
 .jobs .kick{color:var(--paper)}
@@ -570,11 +739,11 @@ body{background:#1d1a2b}
 .tp{transform-box:fill-box;transform-origin:top;animation:tp 4.6s ease-out infinite}@keyframes tp{0%,60%{transform:scaleY(0)}74%,100%{transform:scaleY(1)}}
 @media(max-width:600px){.ctn{width:140px;margin-bottom:22px}}
 </style>
-<div class="mk" aria-hidden="true"></div><div class="chap" data-c="jobs" style="--z:5;--c:#7a5230"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#7a5230"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
+<div class="mk" aria-hidden="true"></div><div class="chap" data-c="jobs" style="--z:6;--c:#7a5230"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#7a5230"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
 <section class="jobs band" id="jobs" data-anim>
  <div class="wrap">
   <div class="jh"><div>
-  <span class="kick rv">Chapter 4 &middot; ROIMA Intelligence</span>
+  <span class="kick rv">Chapter 5 &middot; ROIMA Intelligence</span>
   <h2 class="rv">The job sheet</h2>
   <p class="lead rv">Senior Consultant, MES &amp; SCADA and Tech Lead. Here is what lands on my board, week after week.</p>
   </div>
@@ -631,8 +800,8 @@ body{background:#1d1a2b}
 @media (max-width:600px) and (orientation:portrait){.bp-r{display:none}.bp-h{padding:6px 12px;font-size:18px}.bp-b p{font-size:13px;line-height:1.42}.bp-b .cli{gap:4px}.bp-b .cli b{display:block;width:100%;font-size:13px}.bp-b .cli span{font-size:12px;padding:0 7px}}
 @media (max-height:560px){.fpin{--cw:44vw}.bpass{top:10px;translate:none;max-height:calc(100% - 20px)}.bp-f{display:none}.bp-r{display:none}.bp-b p{font-size:13px}.bp-b .cli{display:none}}
 </style>
-<div class="mk" aria-hidden="true"></div><div class="chap" data-c="road" style="--z:6;--c:#dfe5ee"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#dfe5ee"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
-<section class="road" id="road" data-anim aria-label="Chapter 5: from Ahmedabad to the world, seen from a plane seat">
+<div class="mk" aria-hidden="true"></div><div class="chap" data-c="road" style="--z:7;--c:#dfe5ee"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#dfe5ee"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
+<section class="road" id="road" data-anim aria-label="Chapter 6: from Ahmedabad to the world, seen from a plane seat">
  <div class="fpin">
   <div class="cab hsw" id="cab" data-short="1"><div class="bub" role="status" aria-live="polite"></div>
    <svg id="cabsvg" viewBox="0 0 1000 900" preserveAspectRatio="xMidYMid slice" aria-label="Inside an aircraft cabin: a window with sky and clouds, a seatback screen with the flight map, and Om waving from the next seat"></svg>
@@ -641,7 +810,7 @@ body{background:#1d1a2b}
    <div class="bp-h"><b>Boarding pass</b><span>FLIGHT OG 2024</span></div>
    <div class="bp-r"><div><span>From</span><b>AMD</b></div><div><span>To</span><b>The world</b></div><div><span>Seat</span><b>1A, you</b></div><div><span>1B</span><b>Om</b></div></div>
    <div class="bp-b">
-    <span class="kick">Chapter 5 &middot; International delivery</span>
+    <span class="kick">Chapter 6 &middot; International delivery</span>
     <h2>From Ahmedabad to the world</h2>
     <p>I work with international teams and customers, and I flew to Germany to support Henkel on site: leading requirements workshops with plant stakeholders and key users, and supporting the MES deployment and go-live.</p>
     <p class="cli"><b>Key client projects, manufacturing and FMCG:</b> <span>Mondi</span><span>Snellman</span><span>Henkel</span><span>NKT Cables</span><span>Erasteel</span><span>Quintus</span><span>Suntory</span><span>Swisspearl</span><span>Ovako</span></p>
@@ -726,12 +895,12 @@ body{background:#1d1a2b}
 }
 @media (max-height:560px){.npin{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);padding:10px 14px 66px}.night .lead,.nchips{display:none}#nsv{max-height:calc(100svh - 130px)}}
 </style>
-<div class="mk" aria-hidden="true"></div><div class="chap" data-c="night" style="--z:7;--c:#0f1838"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#0f1838"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
-<section class="night" id="night" data-anim aria-label="Chapter 6: a night on call, from 22:00 to sunrise">
+<div class="mk" aria-hidden="true"></div><div class="chap" data-c="night" style="--z:8;--c:#0f1838"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#0f1838"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
+<section class="night" id="night" data-anim aria-label="Chapter 7: a night on call, from 22:00 to sunrise">
  <div class="npin">
   <svg class="stars" aria-hidden="true" width="100%" height="100%"><g id="stars" fill="#fff"></g></svg>
   <div class="ntx">
-   <span class="kick rv">Chapter 6 &middot; Team Lead</span>
+   <span class="kick rv">Chapter 7 &middot; Team Lead</span>
    <h2 class="rv">The night shift never ends</h2>
    <p class="lead rv">Plants do not stop at 6 pm, so neither does support. I lead the setup and operation of a 24x7 Global Support Team: building the organization, planning skill-based resource allocation, managing shift schedules, and keeping delivery seamless across technologies and regions.</p>
    <div class="nchips rv"><span>Team build-out</span><span>Skill-based allocation</span><span>Shift scheduling</span><span>Operational excellence</span><span>Multi-technology</span></div>
@@ -832,10 +1001,10 @@ body{background:#1d1a2b}
 @media(max-width:980px){.rack{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.rack{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="mk" aria-hidden="true"></div><div class="chap" data-c="tools" style="--z:8;--c:#d6dde6"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#d6dde6"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
+<div class="mk" aria-hidden="true"></div><div class="chap" data-c="tools" style="--z:9;--c:#d6dde6"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#d6dde6"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
 <section class="tools band" id="tools" data-anim>
  <div class="wrap">
-  <span class="kick rv">Chapter 7 &middot; Skills</span>
+  <span class="kick rv">Chapter 8 &middot; Skills</span>
   <h2 class="rv">The toolbox</h2>
   <p class="lead rv">Every module is powered on. Flip a switch to isolate one, the way you would on a real I/O rack. Bold channels are the ones I use every day.</p>
   <div class="rack" id="rack"></div>
@@ -863,7 +1032,7 @@ body{background:#1d1a2b}
 @keyframes cf{to{transform:translateY(560px) rotate(720deg)}}
 @media(max-width:860px){.award .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="mk" aria-hidden="true"></div><div class="chap" data-c="award" style="--z:9;--c:#6c3cf0"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#6c3cf0"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
+<div class="mk" aria-hidden="true"></div><div class="chap" data-c="award" style="--z:10;--c:#6c3cf0"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#6c3cf0"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
 <section class="award" id="award" data-anim aria-label="Achievement: Employee of the Month">
  <div id="conf" aria-hidden="true"></div>
  <div class="wrap">
@@ -918,7 +1087,7 @@ body{background:#1d1a2b}
 .gcard .key{min-height:40px;padding:6px 12px;font-size:14px}
 @media(max-width:860px){.hampers{grid-template-columns:minmax(0,1fr)}.gopen svg{width:180px}}
 </style>
-<div class="mk" aria-hidden="true"></div><div class="chap" data-c="gifts" style="--z:10;--c:#ffd9e6"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#ffd9e6"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
+<div class="mk" aria-hidden="true"></div><div class="chap" data-c="gifts" style="--z:11;--c:#ffd9e6"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#ffd9e6"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
 <section class="gifts band" id="gifts" data-anim>
  <div class="wrap">
   <span class="kick rv">Gift shop &middot; exit this way</span>
@@ -1000,7 +1169,7 @@ body{background:#1d1a2b}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:48px;padding-top:16px;border-top:3px solid var(--ink);font:400 20px VT323,monospace}
 @media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="mk" aria-hidden="true"></div><div class="chap" data-c="contact" style="--z:11;--c:#ffd23f"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#ffd23f"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
+<div class="mk" aria-hidden="true"></div><div class="chap" data-c="contact" style="--z:12;--c:#ffd23f"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#ffd23f"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
 <section class="contact band" id="contact" data-anim>
  <div class="wrap">
   <div>
@@ -1284,6 +1453,29 @@ const W=(x,y,o={})=>{const s=o.s||1,v=o.v||'#ff8a1f',sk=o.sk||'#c98d5f',pn=o.p||
  const head='<g'+(o.look?' class="look"':o.lookup?' class="lookup"':'')+'><circle cy="-63" r="10" fill="'+sk+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="4" cy="-64" r="1.7" fill="'+INK+'"/><path d="M3 -59q3 2 6 0" fill="none" stroke="'+INK+'" stroke-width="1.8" stroke-linecap="round"/>'+top+'<text class="exc" x="-5" y="-80" font-family="Bungee,Impact,sans-serif" font-size="17" fill="#ff2b4a" stroke="'+INK+'" stroke-width="1.2">!</text><path class="swt" d="M-13 -71q3 5 0 7q-3-2 0-7Z" fill="#9fd8ff" stroke="'+INK+'" stroke-width="1"/></g>';
  return '<g transform="translate('+x+' '+y+') scale('+s+')"><g'+f+'>'+legs+'<g class="ub">'+back+(o.behind||'')+body+arm+head+'</g></g></g>'};
 const H=(t,tip,inner)=>'<g class="hs" tabindex="0" role="button" aria-label="'+t+'" data-t="'+t+'" data-tip="'+tip+'">'+inner+'</g>';
+/* robot arms that do a job: two-link arms posed by inverse kinematics, keyframes built once */
+const ARMCSS=[];
+const ik=(S,L1,L2,T)=>{const dx=T[0]-S[0],dy=T[1]-S[1],d=Math.min(L1+L2-.01,Math.max(Math.abs(L1-L2)+.01,Math.hypot(dx,dy))),th=Math.atan2(dx,-dy),a=Math.acos((L1*L1+d*d-L2*L2)/(2*L1*d));let b=null;
+ for(const sg of[1,-1]){const p1=th-sg*a,ex=S[0]+L1*Math.sin(p1),ey=S[1]-L1*Math.cos(p1),ps=Math.atan2(T[0]-ex,-(T[1]-ey));if(!b||ey<b[2])b=[p1,ps,ey]}
+ const D=180/Math.PI;return[b[0]*D,(b[1]-b[0])*D,b[1]*D]};
+/* o: id, S [x,y], L1, L2, c colour, T period (s), poses [[pct,[x,y]]], carry svg (top at the fingertip), on [[pct,0|1]], pre selector that must match for it to run */
+const arm=o=>{const[x,y]=o.S,e=y-o.L1,t=e-o.L2,n=o.id,pre=o.pre||'';let prev=null;const K=[[],[],[]];
+ o.poses.forEach(([pc,T])=>{let r=ik(o.S,o.L1,o.L2,T);if(prev)r=r.map((v,i)=>{while(v-prev[i]>180)v-=360;while(v-prev[i]<-180)v+=360;return v});prev=r;
+  K[0].push(pc+'%{transform:rotate('+r[0].toFixed(2)+'deg)}');K[1].push(pc+'%{transform:rotate('+r[1].toFixed(2)+'deg)}');K[2].push(pc+'%{transform:rotate('+(-(r[0]+r[1])).toFixed(2)+'deg)}')});
+ const an=(k,ox,oy,tf)=>pre+'.'+n+k+'{transform-box:view-box;transform-origin:'+ox+'px '+oy+'px;animation:'+n+k+' '+o.T+'s '+(tf||'ease-in-out')+' infinite}';
+ ARMCSS.push('@keyframes '+n+'a{'+K[0].join('')+'}@keyframes '+n+'b{'+K[1].join('')+'}@keyframes '+n+'c{'+K[2].join('')+'}@keyframes '+n+'o{'+(o.on||[[0,1]]).map(([p,v])=>p+'%{opacity:'+v+'}').join('')+'}',
+  an('a',x,y),an('b',x,e),an('c',x,t),pre+'.'+n+'o{animation:'+n+'o '+o.T+'s step-end infinite}','.'+n+'o{opacity:0}');
+ const S='stroke="'+INK+'" stroke-width="3"';
+ return '<rect x="'+(x-30)+'" y="'+(y-4)+'" width="60" height="'+(o.bh||20)+'" rx="8" fill="#56657f" '+S+'/>'+
+  '<g class="ln '+n+'a"><rect x="'+(x-12)+'" y="'+(e-6)+'" width="24" height="'+(o.L1+12)+'" rx="12" fill="'+o.c+'" '+S+'/>'+
+  '<g class="ln '+n+'b"><rect x="'+(x-10)+'" y="'+(t+12)+'" width="20" height="'+(o.L2-6)+'" rx="10" fill="'+o.c+'" '+S+'/>'+
+  '<g class="ln '+n+'o"><g class="ln '+n+'c">'+(o.carry||'')+'</g></g>'+
+  '<path d="M'+(x-6)+' '+(t+14)+'V'+t+'M'+(x+6)+' '+(t+14)+'V'+t+'" stroke="'+INK+'" stroke-width="4.5" stroke-linecap="round"/><circle cx="'+x+'" cy="'+(t+14)+'" r="7" fill="#56657f" '+S+'/></g>'+
+  '<circle cx="'+x+'" cy="'+e+'" r="10" fill="#56657f" '+S+'/></g><circle cx="'+x+'" cy="'+y+'" r="12" fill="#56657f" '+S+'/>'};
+/* hero: load raw material sacks from the pallet onto line 1, one every 3 s while the belt indexes */
+put('hrob','<g transform="translate(40 330)"><rect x="0" y="0" width="80" height="8" rx="2" fill="#a06c3a" stroke="'+INK+'" stroke-width="2.5"/><path d="M6 8v6M40 8v6M74 8v6" stroke="'+INK+'" stroke-width="4"/></g><use href="#sack" x="56" y="290"/><use href="#sack" class="ln hpal" x="56" y="250"/>'+
+ arm({id:'hra',S:[250,312],L1:130,L2:94,c:'#ff8a1f',T:3,carry:'<use href="#sack" x="226" y="88"/>',
+  poses:[[0,[80,196]],[10,[80,250]],[18,[80,250]],[30,[80,196]],[48,[284,176]],[58,[284,228]],[66,[284,228]],[76,[284,176]],[100,[80,196]]],on:[[0,0],[17,1],[64,0],[100,0]]}));
 const SUP={h:'#f5f7fb',v:'#d7f542',sk:'#8d5a3b'};
 const walker=(x,y,dx,t,o)=>'<g class="walk" style="--dx:'+dx+'px;--t:'+t+'s"><g class="flp" style="--t:'+t+'s">'+W(x,y,Object.assign({walk:1},o))+'</g></g>';
 const robot=(bx,by,c,d)=>'<g><rect x="'+(bx-32)+'" y="'+by+'" width="64" height="20" rx="8" fill="#56657f" stroke="'+INK+'" stroke-width="3"/><g style="transform-box:view-box;transform-origin:'+bx+'px '+by+'px;animation:ra1 '+d+'s ease-in-out infinite"><rect x="'+(bx-12)+'" y="'+(by-90)+'" width="24" height="96" rx="12" fill="'+c+'" stroke="'+INK+'" stroke-width="3"/><g style="transform-box:view-box;transform-origin:'+bx+'px '+(by-80)+'px;animation:ra2 '+d+'s ease-in-out infinite"><rect x="'+(bx-10)+'" y="'+(by-156)+'" width="20" height="82" rx="10" fill="'+c+'" stroke="'+INK+'" stroke-width="3"/><path d="M'+(bx-7)+' '+(by-152)+'v-16M'+(bx+7)+' '+(by-152)+'v-16" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><circle cx="'+bx+'" cy="'+(by-152)+'" r="8" fill="#56657f" stroke="'+INK+'" stroke-width="3"/></g><circle cx="'+bx+'" cy="'+(by-80)+'" r="11" fill="#56657f" stroke="'+INK+'" stroke-width="3"/></g><circle cx="'+bx+'" cy="'+by+'" r="13" fill="#56657f" stroke="'+INK+'" stroke-width="3"/></g>';
@@ -1336,7 +1528,7 @@ $('alack').onclick=ack;
 window.RND_=null;
 /* random alarms during the tour: up to three per visit, never on the gate, in the game or in an open job card */
 const RND=(()=>{let t=0,n=0;
- const busy=()=>{const it=$('intro'),gr=$('game').getBoundingClientRect(),vh=innerHeight;return !started||document.hidden||isAlarm()||(it&&!it.hidden)||!zm.hidden||document.body.classList.contains('panic')||(gr.top<vh*.6&&gr.bottom>vh*.4)};
+ const busy=()=>{const it=$('intro'),gr=$('game').getBoundingClientRect(),vh=innerHeight,mr=$('mes').getBoundingClientRect();return (mr.top<vh*.5&&mr.bottom>vh*.5)||!started||document.hidden||isAlarm()||(it&&!it.hidden)||!zm.hidden||document.body.classList.contains('panic')||(gr.top<vh*.6&&gr.bottom>vh*.4)};
  const fire=()=>{t=0;if(busy()){t=setTimeout(fire,7000);return}n++;const c=CAUSES[1+Math.floor(Math.random()*(CAUSES.length-1))];
   raiseAlarm(c,!window.MUSIC_||MUSIC_.on());if(window.GUIDE_)GUIDE_.speak('Alarm: '+c[1].charAt(0).toLowerCase()+c[1].slice(1)+'!','Press ACK in the red banner to calm the floor.',9000,{force:true})};
  const next=(a,b)=>{clearTimeout(t);t=0;if(n>=3)return;t=setTimeout(fire,(a+Math.random()*(b-a))*1000)};
@@ -1350,9 +1542,43 @@ const clk=()=>{$('clk').textContent='IST '+tz({hour:'2-digit',minute:'2-digit'})
 const GRADCAP='<path d="M-10 -64a10 10 0 0 1 20 -2q-5-3-9 0q-6-4-11 2Z" fill="#2b2233" stroke="'+INK+'" stroke-width="2"/><path d="M-16 -72L0 -78L16 -72L0 -66Z" fill="#1d1a2b" stroke="#fff" stroke-width="1.5"/><path d="M12 -72v10" stroke="#ffd23f" stroke-width="2.5"/><circle cx="12" cy="-61" r="2.5" fill="#ffd23f"/>';
 put('kidsvg','<g class="v on">'+W(0,0,{walk:1,s:.74,v:'#3fa7ff',hair:1,behind:'<rect x="-21" y="-53" width="12" height="24" rx="5" fill="#ff4f7b" stroke="'+INK+'" stroke-width="2.5"/>'})+'</g><g class="v">'+W(0,0,{walk:1,s:.88,v:'#46e88a',hair:1,tool:'book'})+'</g><g class="v">'+W(0,0,{walk:1,s:1,v:'#2c3d63',hair:1,tool:'scroll',topx:GRADCAP})+'</g><circle class="poof" cx="0" cy="-40" r="34" fill="none" stroke="#ffd23f" stroke-width="4" style="transform-box:fill-box;transform-origin:center"/>');
 const jsc=$('jscene'),kid=$('kid'),kidV=[...kid.querySelectorAll('.v')],jcs=[...document.querySelectorAll('.jc')],blds=[...document.querySelectorAll('.bld')];let kv=-1,kx=-1,kT=0;
-const kidFrame=vh=>{const r=jsc.getBoundingClientRect();if(r.bottom<-80||r.top>vh+80)return;const q=Math.min(1,Math.max(0,(vh*.82-r.top)/(vh*.6)));const x=r.width*(1/6+q*4/6)-kid.offsetWidth/2;
+const kidFrame=vh=>{const r=jsc.getBoundingClientRect();if(r.bottom<-80||r.top>vh+80)return;const q=Math.min(1,Math.max(0,(vh*.92-r.top)/(vh*.5)));const x=r.width*(1/6+q*4/6)-kid.offsetWidth/2;
  if(Math.abs(x-kx)>.5){kx=x;kid.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';kid.classList.remove('still');clearTimeout(kT);kT=setTimeout(()=>kid.classList.add('still'),160)}
- const v=q<.47?0:q<.97?1:2;if(v!==kv){if(kv>=0){kid.classList.remove('pf');void kid.offsetWidth;kid.classList.add('pf')}kv=v;kidV.forEach((g,i)=>g.classList.toggle('on',i===v));jcs.forEach((c,i)=>c.classList.toggle('on',i===v));blds.forEach((b,i)=>b.classList.toggle('on',i===v))}};
+ const v=q<.47?0:q<.97?1:2;if(v!==kv){if(kv>=0){kid.classList.remove('pf');void kid.offsetWidth;kid.classList.add('pf')}kv=v;kidV.forEach((g,i)=>g.classList.toggle('on',i===v));jcs.forEach((c,i)=>c.classList.toggle('on',i===v));blds.forEach((b,i)=>b.classList.toggle('on',i===v));famSet(v===2)}};
+/* chapter 1: the family turns up for graduation */
+{const P=(o)=>{const sk=o.sk||'#c98d5f',v=o.v,S='stroke="'+INK+'"';
+ const legs='<path d="M-4 -26 L-5 0" stroke="'+(o.p||'#2f4b8f')+'" stroke-width="7" stroke-linecap="round"/><path d="M4 -26 L5 0" stroke="'+(o.p||'#2f4b8f')+'" stroke-width="7" stroke-linecap="round"/>';
+ const body=o.dress?'<path d="M-11 -50q11-6 22 0l6 30h-34Z" fill="'+v+'" '+S+' stroke-width="2.5" stroke-linejoin="round"/>':'<rect x="-11" y="-53" width="22" height="30" rx="9" fill="'+v+'" '+S+' stroke-width="2.5"/>';
+ const drape=o.drape?'<path d="M-9 -50L10 -28" stroke="'+o.drape+'" stroke-width="5" stroke-linecap="round"/>':'';
+ const arms=o.act==='clap'?'<path d="M-8 -46 L10 -42" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><circle cx="11" cy="-42" r="4" fill="'+sk+'" '+S+' stroke-width="1.5"/><g class="clp"><path d="M8 -47 L16 -44" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><circle cx="17" cy="-44" r="4" fill="'+sk+'" '+S+' stroke-width="1.5"/></g><g class="spk"><path d="M22 -52l4-4M24 -44h6M22 -37l4 4" stroke="#ffd23f" stroke-width="2.5" stroke-linecap="round"/></g>'
+  :'<g class="chU"><path d="M-8 -46 L-15 -70" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><circle cx="-16" cy="-72" r="4" fill="'+sk+'" '+S+' stroke-width="1.5"/></g><g class="chU" style="animation-delay:-.25s"><path d="M8 -47 L15 -71" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><circle cx="16" cy="-73" r="4" fill="'+sk+'" '+S+' stroke-width="1.5"/></g>';
+ const hair=o.hair==='long'?'<path d="M-11 -62a11 11 0 0 1 22 -3v4q-3-6-10-6q-8 0-12 9Z" fill="#2b2233" '+S+' stroke-width="2"/><path d="M-11 -62q-3 10 1 16" fill="none" stroke="#2b2233" stroke-width="5" stroke-linecap="round"/>'
+  :o.hair==='grey'?'<path d="M-10 -64a10 10 0 0 1 20 -2q-6-4-10-1q-6-3-10 3Z" fill="#cfd6e2" '+S+' stroke-width="2"/><circle cx="-10" cy="-68" r="5" fill="#cfd6e2" '+S+' stroke-width="2"/><circle cx="5" cy="-64" r="3.2" fill="none" '+S+' stroke-width="1.5"/>'
+  :o.hair==='tails'?'<path d="M-10 -64a10 10 0 0 1 20 -2q-5-3-9 0q-6-4-11 2Z" fill="#2b2233" '+S+' stroke-width="2"/><path d="M-11 -64q-6 2-6 8M10 -66q6 2 7 7" fill="none" stroke="#2b2233" stroke-width="4" stroke-linecap="round"/>'
+  :'<path d="M-10 -64a10 10 0 0 1 20 -2q-5-3-9 0q-6-4-11 2Z" fill="#2b2233" '+S+' stroke-width="2"/><path d="M2 -60q4 2 8 0" stroke="#2b2233" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+ const head='<circle cy="-63" r="10" fill="'+sk+'" '+S+' stroke-width="2.5"/><circle cx="4" cy="-64" r="1.7" fill="'+INK+'"/><path d="M2 -58q4 4 8 0" fill="#fff" '+S+' stroke-width="1.6"/>'+hair;
+ return '<g transform="translate('+o.x+' 0) scale('+(o.flip?-o.s:o.s)+' '+o.s+')"><g class="mbr" style="transition-delay:'+o.d+'s"><g class="'+(o.jump?'jmp':'sway')+'" style="animation-delay:'+(o.d*-1)+'s">'+legs+body+drape+arms+head+'</g></g></g>'};
+ let cf='';const col=['#ffd23f','#ff4f7b','#46e88a','#3fa7ff','#ff8a1f','#fff'];for(let i=0;i<18;i++)cf+='<rect class="cfp" x="'+(-104+i*12.2).toFixed(1)+'" y="-120" width="5" height="8" rx="1" fill="'+col[i%6]+'" style="animation-delay:'+((i*37)%17/10).toFixed(1)+'s;animation-duration:'+(1.6+(i%5)*.25).toFixed(2)+'s"/>';
+ put('famsvg','<g class="cfw">'+cf+'</g>'+
+  P({x:-86,s:.82,v:'#ff4f7b',p:'#ff4f7b',dress:1,drape:'#ffd23f',hair:'long',act:'clap',d:0})+
+  P({x:-55,s:.9,v:'#3fa7ff',hair:'short',act:'cheer',jump:1,d:.15})+
+  P({x:54,s:.62,v:'#ffd23f',p:'#ff8a1f',dress:1,hair:'tails',act:'cheer',jump:1,flip:1,d:.3})+
+  P({x:86,s:.78,v:'#46e88a',p:'#46e88a',dress:1,drape:'#fff6c8',hair:'grey',sk:'#b77c50',act:'clap',flip:1,d:.45})+
+  (()=>{const C=['#ffd23f','#ff4f7b','#46e88a','#3fa7ff','#ff8a1f','#fff'];return [[-96,-200,0],[16,-252,.45],[104,-186,.9],[-28,-168,1.3]].map(([x,y,d],k)=>{let r='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180;r+='<path d="M'+(Math.sin(a)*9).toFixed(1)+' '+(-Math.cos(a)*9).toFixed(1)+'L'+(Math.sin(a)*40).toFixed(1)+' '+(-Math.cos(a)*40).toFixed(1)+'" stroke="'+C[(i+k)%6]+'" stroke-width="4" stroke-linecap="round"/><circle cx="'+(Math.sin(a+.26)*49).toFixed(1)+'" cy="'+(-Math.cos(a+.26)*49).toFixed(1)+'" r="2.8" fill="'+C[(i+k+2)%6]+'"/>'}
+   return '<g class="fw" transform="translate('+x+' '+y+')" style="--d:'+d+'s"><path class="tr" d="M0 '+(-y-20)+'V0" stroke="#fff6c8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 7" pathLength="100"/><g class="rays">'+r+'</g></g>'}).join('')})());}
+const fam=$('fam');let famOn=false,famT=0;
+const celebrate=()=>{try{if(!actx||!opened||!MUSIC.on()||document.hidden)return;const c=actx;if(c.state==='suspended')c.resume();const t0=c.currentTime+.05,out=c.createDynamicsCompressor();out.threshold.value=-18;out.connect(c.destination);
+ const noise=(sec,shape)=>{const len=Math.floor(c.sampleRate*sec),b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(shape?Math.pow(1-i/len,shape):1);return b};
+ const clap=noise(.06,5),bed=noise(3.2,0),boomB=noise(.9,2.2);
+ const src=(buf,t,f,q,gain,type)=>{const n=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();n.buffer=buf;fl.type=type||'bandpass';fl.frequency.value=f;fl.Q.value=q;g.gain.value=gain;n.connect(fl);fl.connect(g);g.connect(out);n.start(t);return g};
+ for(let k=0;k<90;k++){const t=t0+Math.random()*3,fade=Math.max(.15,1-(t-t0)/3.4);src(clap,t,900+Math.random()*1800,1.1,(.18+Math.random()*.22)*fade)}
+ {const g=src(bed,t0,1300,.7,0);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.16,t0+.5);g.gain.linearRampToValueAtTime(.1,t0+2.2);g.gain.linearRampToValueAtTime(0,t0+3.1)}
+ for(let k=0;k<7;k++){const t=t0+.1+Math.random()*1.4,f=210+Math.random()*170,o=c.createOscillator(),v=c.createOscillator(),vg=c.createGain(),f1=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*1.45,t+.35);o.frequency.linearRampToValueAtTime(f*1.3,t+1);v.frequency.value=6;vg.gain.value=f*.03;v.connect(vg);vg.connect(o.frequency);
+  f1.type='bandpass';f1.frequency.value=900+Math.random()*500;f1.Q.value=3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.12);g.gain.linearRampToValueAtTime(.035,t+.7);g.gain.linearRampToValueAtTime(0,t+1.1);o.connect(f1);f1.connect(g);g.connect(out);o.start(t);v.start(t);o.stop(t+1.15);v.stop(t+1.15)}
+ [0,.45,.9,1.3,1.8,2.25].forEach(d=>{const t=t0+d,w=c.createOscillator(),wg=c.createGain();w.type='sine';w.frequency.setValueAtTime(700,t);w.frequency.exponentialRampToValueAtTime(1900,t+.5);wg.gain.setValueAtTime(0,t);wg.gain.linearRampToValueAtTime(.025,t+.08);wg.gain.linearRampToValueAtTime(0,t+.52);w.connect(wg);wg.connect(out);w.start(t);w.stop(t+.55);
+  const g=src(boomB,t+.54,240,.8,.55,'lowpass');g.gain.setValueAtTime(.55,t+.54);g.gain.exponentialRampToValueAtTime(.001,t+1.4);
+  for(let k=0;k<9;k++)src(clap,t+.62+Math.random()*.45,3000+Math.random()*2500,2,.07)})}catch(e){}};
+const famSet=on=>{if(on===famOn)return;famOn=on;fam.classList.toggle('on',on);if(on&&Date.now()-famT>6000){famT=Date.now();celebrate()}};
 
 /* chapter 2 typing + counter */
 const code=[['k','def '],['','recommend(song):\n'],['c','  # decision tree, 2022\n'],['','  return model.predict(song)\n\n'],['k','module '],['','counter16(clk, q);\n'],['','  always @(posedge clk)\n'],['','    q <= q + 1;\n'],['k','endmodule']];
@@ -1364,9 +1590,10 @@ let cnt=0;const bits=$('bits');const countStep=()=>{cnt=(cnt+1)&0xffff;const b=c
 put('sA','<rect y="300" width="600" height="80" fill="#e0c77a"/><rect y="300" width="600" height="8" fill="url(#hz)"/>'+
  '<g fill="#fff6d6" stroke="'+INK+'" stroke-width="3"><rect x="30" y="30" width="110" height="70" rx="6"/><rect x="170" y="30" width="110" height="70" rx="6"/></g>'+
  '<rect x="40" y="232" width="330" height="16" rx="8" fill="#3c4a63" stroke="'+INK+'" stroke-width="3"/><path d="M70 248v52M200 248v52M340 248v52" stroke="'+INK+'" stroke-width="6" stroke-linecap="round"/>'+
- '<g clip-path="url(#cAe)"><g class="bx" style="--bx:60px">'+[-40,20,80,140,200,260,320,380].map(x=>'<use href="#btE" x="'+x+'" y="186"/>').join('')+'</g></g><g clip-path="url(#cAf)"><g class="bx" style="--bx:60px">'+[-40,20,80,140,200,260,320,380].map(x=>'<use href="#btl" x="'+x+'" y="186"/>').join('')+'</g></g>'+
+ '<g clip-path="url(#cAe)"><g class="ln sbelt">'+[-60,0,60,120,180,240,300,360].map(x=>'<use href="#btE" x="'+x+'" y="186"/>').join('')+'</g></g><g clip-path="url(#cAf)"><g class="ln sbelt">'+[-60,0,60,120,180,240,300,360].map(x=>'<use href="#btF" x="'+x+'" y="186"/>').join('')+'</g><g class="ln sbelt">'+[300,360,420].map((x,i)=>'<rect'+(i?'':' class="ln sslot"')+' x="'+(x+5)+'" y="186" width="10" height="9" rx="2" fill="#ff4f7b" stroke="'+INK+'" stroke-width="2.5"/>').join('')+'</g></g>'+
  '<path d="M210 100v22" stroke="'+INK+'" stroke-width="7"/>'+H('Filler','Fills every empty bottle that passes underneath. The drip tray is the most photographed part of the line.','<rect x="196" y="120" width="28" height="44" rx="5" fill="#56657f" stroke="'+INK+'" stroke-width="3"/><path d="M204 164h12l-3 10h-6Z" fill="#56657f" stroke="'+INK+'" stroke-width="2.5"/><circle cx="210" cy="180" r="3.5" fill="#3fa7ff" class="blk"/>')+
- H('Capping robot','Caps every bottle the filler hands over. Never takes a break, never asks for overtime, occasionally needs a firmware update.',robot(300,290,'#ff8a1f',4.2))+
+ H('Capping robot','Picks a cap from the feeder and puts it on every filled bottle while the belt pauses. Never takes a break, occasionally needs a firmware update.','<path d="M405 167V300" stroke="'+INK+'" stroke-width="4"/><rect x="397" y="86" width="16" height="66" rx="3" fill="#ffffff90" stroke="'+INK+'" stroke-width="2.5"/>'+[96,106,116,126,136].map(y=>'<rect x="400" y="'+y+'" width="10" height="9" rx="2" fill="#ff4f7b" stroke="'+INK+'" stroke-width="2"/>').join('')+'<rect class="ln scap" x="400" y="150" width="10" height="9" rx="2" fill="#ff4f7b" stroke="'+INK+'" stroke-width="2"/><rect x="390" y="159" width="30" height="8" rx="2" fill="#56657f" stroke="'+INK+'" stroke-width="2.5"/><text x="405" y="80" text-anchor="middle" font-family="VT323,monospace" font-size="15" fill="'+INK+'">CAPS</text>'+
+  arm({id:'sca',S:[345,292],L1:96,L2:84,c:'#ff8a1f',T:3,carry:'<rect x="340" y="112" width="10" height="9" rx="2" fill="#ff4f7b" stroke="'+INK+'" stroke-width="2"/>',poses:[[0,[405,128]],[10,[405,150]],[18,[405,150]],[30,[405,128]],[48,[310,150]],[58,[310,186]],[66,[310,186]],[76,[310,150]],[100,[405,128]]],on:[[0,0],[17,1],[64,0],[100,0]]}))+
  '<rect x="470" y="150" width="90" height="150" rx="8" fill="#4c5d82" stroke="'+INK+'" stroke-width="3"/><text x="515" y="140" text-anchor="middle" font-family="Bungee" font-size="18" fill="'+INK+'">PLC</text>'+leds(482,170,4,4)+
  H('Maintenance technician','Swapping an I/O card. He labelled every wire first, because future him deserves nice things.',W(452,348,{v:'#ff8a1f',sk:'#8d5a3b',arm:'wr',tool:'wrench'}))+
  H('Supervisor','Points at the walkway. Asks who left a pallet there, every single shift.',W(372,374,Object.assign({point:1},SUP)))+
@@ -1668,7 +1895,7 @@ const IC=[
  '<path d="M5 17h30l-4 18H9Z" fill="#c98a4e" stroke="#1d1a2b" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 17q10-14 20 0" fill="none" stroke="#1d1a2b" stroke-width="2.5"/><path d="M20 10q-7-6-7 0t7 0q7-6 7 0t-7 0Z" fill="#ff4f7b" stroke="#1d1a2b" stroke-width="1.5"/><path d="M8 24h24M9 30h22" stroke="#a06c3a" stroke-width="2"/>',
  '<circle cx="20" cy="20" r="15" fill="#46e88a" stroke="#1d1a2b" stroke-width="2.5"/><path d="M13 20l5 5 9-10" fill="none" stroke="#1d1a2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'];
 const STEPS=[['top','Raw material received'],['spark','Recipe and spec'],['firstcode','Batched and mixed'],['plant','Filled and capped',0],['plant','Process monitored',1],['plant','Labelled, QC passed',2],['plant','Booked in the ERP',3],['jobs','Packed into cartons'],['road','Shipped'],['night','In transit, tracked 24/7'],['tools','Received at the customer'],['award','On the shelf'],['gifts','Packed as gift hampers'],['contact','Batch closed']];
-const SECBASE={top:0,spark:1,firstcode:2,plant:3,jobs:7,road:8,night:9,tools:10,award:11,gifts:12,contact:13};
+const SECBASE={top:0,spark:1,firstcode:2,plant:3,mes:6,jobs:7,road:8,night:9,tools:10,award:11,gifts:12,contact:13};
 const secs=[...document.querySelectorAll('[data-anim]')];
 const tag=$('tag'),gen=$('gen'),tic=$('tic');let cur=-1;
 const drawGen=()=>{$('genl').innerHTML=STEPS.map((x,i)=>'<li class="'+(i<cur?'done':i===cur?'now':'')+'"><button data-i="'+i+'"><i>'+(i<cur?'&#10003;':'')+'</i>'+x[1]+'</button></li>').join('')};
@@ -1759,9 +1986,106 @@ const game=(()=>{
 })();
 
 /* story score: find every story, catch falling boxes */
+/* chapter 4: the control room. One work order runs through ERP, Enterprise Integrator, MES, System Platform and the machines */
+{let b='';for(let i=0;i<11;i++)b+='<use href="#btl"'+(i===10?' class="pslot"':'')+' x="'+(196+i*60)+'" y="114"/>';
+put('autosvg','<defs><clipPath id="beltc"><rect x="252" y="90" width="734" height="72"/></clipPath></defs>'+
+ '<rect x="0" y="192" width="1000" height="18" fill="#f2c9a5"/><path d="M0 192H1000" stroke="'+INK+'" stroke-width="3"/>'+
+ H('Bottling line','Bottles in, finished goods out. Every one of them ends up in a lot.','<path d="M300 178v14M600 178v14M900 178v14" stroke="'+INK+'" stroke-width="5"/><rect x="250" y="160" width="740" height="18" rx="9" fill="#56657f" stroke="'+INK+'" stroke-width="3"/><g clip-path="url(#beltc)"><g class="bots">'+b+'</g></g><g class="spin"><circle cx="262" cy="169" r="7" fill="#cfd6e2" stroke="'+INK+'" stroke-width="2"/><path d="M256 169h12" stroke="'+INK+'" stroke-width="2"/></g>')+
+ H('Main drive motor','A 7.5 kW motor. Its current draw tells the MES more than the shift log does.','<rect x="40" y="122" width="112" height="58" rx="10" fill="#3fa7ff" stroke="'+INK+'" stroke-width="3"/><path d="M58 126v50M72 126v50M86 126v50M100 126v50M114 126v50M128 126v50" stroke="#2a7fd0" stroke-width="4"/><rect x="152" y="134" width="20" height="34" rx="4" fill="#cfd6e2" stroke="'+INK+'" stroke-width="3"/><path d="M172 151L256 169" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><rect x="46" y="180" width="100" height="10" rx="3" fill="#2c3d63" stroke="'+INK+'" stroke-width="2.5"/><g class="spin"><circle cx="96" cy="108" r="13" fill="#ffd23f" stroke="'+INK+'" stroke-width="3"/><path d="M86 108h20M96 98v20" stroke="'+INK+'" stroke-width="2.5"/></g><path d="M96 121v1" stroke="'+INK+'" stroke-width="3"/>')+
+ H('IoT vibration sensor','Streams vibration data, so maintenance hears about a worn bearing before the bearing does.','<path d="M318 160V78h16" fill="none" stroke="'+INK+'" stroke-width="4"/><rect x="330" y="62" width="50" height="28" rx="7" fill="#fff" stroke="'+INK+'" stroke-width="3"/><text x="355" y="81" text-anchor="middle" font-family="VT323,monospace" font-size="17" fill="'+INK+'">IOT</text><g class="ping" fill="none" stroke="#1d5fd0" stroke-width="3" stroke-linecap="round"><path d="M342 52q13-12 26 0"/><path d="M335 42q20-18 40 0"/></g>')+
+ H('Filler','Fills 500 ml bottles. The spec is 500 plus or minus 5 ml, and Quality watches it with SPC.','<path d="M410 100v60M546 100v60" stroke="'+INK+'" stroke-width="5"/><rect x="402" y="28" width="152" height="74" rx="9" fill="#e9edf3" stroke="'+INK+'" stroke-width="3"/><rect x="420" y="40" width="70" height="26" rx="5" fill="#ffd23f" stroke="'+INK+'" stroke-width="2.5"/><text x="455" y="59" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="13" fill="'+INK+'">FILLER</text><g class="noz"><rect x="432" y="102" width="12" height="20" rx="3" fill="#8592a8" stroke="'+INK+'" stroke-width="2.5"/><rect x="472" y="102" width="12" height="20" rx="3" fill="#8592a8" stroke="'+INK+'" stroke-width="2.5"/><rect x="512" y="102" width="12" height="20" rx="3" fill="#8592a8" stroke="'+INK+'" stroke-width="2.5"/></g>'+
+  '<rect x="560" y="18" width="14" height="44" rx="4" fill="#2c3d63" stroke="'+INK+'" stroke-width="2.5"/><circle class="st-r" cx="567" cy="27" r="5"/><circle class="st-a" cx="567" cy="40" r="5"/><circle class="st-g" cx="567" cy="53" r="5"/>'+
+  '<g id="atag"><rect x="402" y="4" width="152" height="20" rx="5" fill="#ff2b4a" stroke="'+INK+'" stroke-width="2.5"/><text x="478" y="19" text-anchor="middle" font-family="VT323,monospace" font-size="16" fill="#fff">CAP FEEDER EMPTY</text></g>')+
+ H('Local control panel','Gauges and buttons for the operator. Nobody has read the manual taped to its side.','<rect x="612" y="160" width="20" height="32" fill="#2c3d63" stroke="'+INK+'" stroke-width="2.5"/><rect x="584" y="58" width="76" height="102" rx="8" fill="#2c3d63" stroke="'+INK+'" stroke-width="3"/><circle cx="605" cy="84" r="13" fill="#fffdf6" stroke="'+INK+'" stroke-width="2.5"/><circle cx="640" cy="84" r="13" fill="#fffdf6" stroke="'+INK+'" stroke-width="2.5"/><path class="ndl" d="M605 84V74" stroke="#e0484f" stroke-width="3" stroke-linecap="round"/><path class="ndl" d="M640 84V74" stroke="#e0484f" stroke-width="3" stroke-linecap="round" style="animation-delay:-.6s"/><path d="M598 112v36M622 112v36M646 112v36" stroke="#9fb3d6" stroke-width="3"/><rect x="592" y="124" width="12" height="8" rx="2" fill="#ffd23f" stroke="'+INK+'" stroke-width="2"/><rect x="616" y="134" width="12" height="8" rx="2" fill="#46e88a" stroke="'+INK+'" stroke-width="2"/><rect x="640" y="118" width="12" height="8" rx="2" fill="#ff8a1f" stroke="'+INK+'" stroke-width="2"/>')+
+ H('Packing robot','Picks every bottle off the line and packs it into a case for the pallet. Never asks for a break, sometimes asks for a reboot.',arm({id:'pra',S:[750,178],L1:80,L2:70,c:'#ff8a1f',T:2.4,pre:'.stack.run ',bh:16,carry:'<use href="#btl" x="740" y="28"/>',poses:[[0,[806,84]],[12,[806,114]],[20,[806,114]],[34,[806,84]],[52,[880,118]],[62,[880,150]],[70,[880,150]],[82,[880,118]],[100,[806,84]]],on:[[0,0],[19,1],[68,0],[100,0]]})+'<rect x="848" y="158" width="64" height="34" rx="4" fill="#d99a4e" stroke="'+INK+'" stroke-width="3"/><path d="M848 170h64M848 181h64" stroke="#b87a33" stroke-width="2"/><text x="880" y="189" text-anchor="middle" font-family="VT323,monospace" font-size="13" fill="'+INK+'">CASE</text>')+
+ H('PLC','The PLC knows every count and every alarm. System Platform reads it, the MES makes sense of it.','<rect x="866" y="22" width="110" height="104" rx="7" fill="#c8d3f5" stroke="'+INK+'" stroke-width="3"/><rect x="876" y="32" width="90" height="22" rx="4" fill="#13203a"/><text x="921" y="49" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="14" fill="#ffd23f">PLC</text><g stroke="'+INK+'" stroke-width="2"><rect x="878" y="62" width="18" height="52" rx="2" fill="#fff"/><rect x="900" y="62" width="18" height="52" rx="2" fill="#fff"/><rect x="922" y="62" width="18" height="52" rx="2" fill="#fff"/><rect x="944" y="62" width="18" height="52" rx="2" fill="#fff"/></g><circle class="led" cx="887" cy="70" r="3" fill="#46e88a"/><circle class="led" cx="909" cy="70" r="3" fill="#46e88a" style="animation-delay:-.3s"/><circle class="led" cx="931" cy="70" r="3" fill="#ffb020" style="animation-delay:-.6s"/><circle class="led" cx="953" cy="70" r="3" fill="#46e88a" style="animation-delay:-.9s"/><path d="M921 126v34" stroke="'+INK+'" stroke-width="3" stroke-dasharray="5 4"/>'));}
+const MS=(()=>{
+ const st=$('stack'),toks=$('toks'),body=$('mt-body'),stepN=$('mt-n'),task=$('mtask'),marks=[...document.querySelectorAll('.mst')];
+ const el=id=>$(id),plc=document.querySelector('#autosvg .hs[aria-label="PLC"]'),filler=document.querySelector('#autosvg .hs[aria-label="Filler"]');
+ const RMm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const init={};document.querySelectorAll('#stack small[id],#stack .live').forEach(e=>init[e.id]=e.textContent);
+ let busy=false,good=0,cnt=0,cntT=0,runT=0,dtMin=0,wrong=0;
+ const sleep=ms=>new Promise(r=>setTimeout(r,RMm()?Math.min(ms,150):ms));
+ const txt=(id,t)=>{const e=el(id);if(e)e.textContent=t};
+ const kp=(id,t)=>txt('k-'+id,t);
+ const flash=(e,c='hot',ms=1700)=>{if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),ms)};
+ const lit=(b,k)=>{const e=el(b).querySelector('[data-k="'+k+'"]');flash(e,'lit',2400)};
+ const ctr=e=>{const a=e.getBoundingClientRect(),b=st.getBoundingClientRect();return[a.left-b.left+a.width/2,a.top-b.top+a.height/2]};
+ const ensure=e=>{const r=e.getBoundingClientRect(),vh=innerHeight,tr=task.getBoundingClientRect(),top=innerWidth<=860&&tr.top<vh*.3?Math.max(70,tr.bottom+8):70,bot=vh-70;
+  if(r.top<top)scrollBy({top:r.top-top-8,behavior:RMm()?'auto':'smooth'});else if(r.bottom>bot)scrollBy({top:Math.min(r.bottom-bot+8,r.top-top),behavior:RMm()?'auto':'smooth'})};
+ const fly=async(a,b,label,cls)=>{ensure(b);if(RMm()){flash(b);return}await sleep(120);const t=document.createElement('span');t.className='tok'+(cls?' '+cls:'');t.textContent=label;toks.append(t);
+  const [x1,y1]=ctr(a),[x2,y2]=ctr(b);const an=t.animate([{transform:'translate('+x1+'px,'+y1+'px) translate(-50%,-50%) scale(.6)',opacity:0},{transform:'translate('+x1+'px,'+y1+'px) translate(-50%,-50%)',opacity:1,offset:.15},{transform:'translate('+x2+'px,'+y2+'px) translate(-50%,-50%)',opacity:1,offset:.85},{transform:'translate('+x2+'px,'+y2+'px) translate(-50%,-50%) scale(.6)',opacity:0}],{duration:1100,easing:'ease-in-out'});
+  try{await an.finished}catch(e){}t.remove();flash(b)};
+ const award=i=>{if(marks[i])SB.award(marks[i])};
+ const card=(n,t,p,btns,extra)=>{stepN.textContent=n;body.innerHTML='<h3>'+t+'</h3><p>'+p+'</p>'+(extra||'')+'<div class="ch"></div><div class="fb" hidden></div>';btnsSet(btns)};
+ const btnsSet=btns=>{const ch=body.querySelector('.ch');ch.innerHTML='';(btns||[]).forEach(([l,fn,c])=>{const b=document.createElement('button');b.type='button';b.className='key '+(c||'');b.textContent=l;b.addEventListener('click',async()=>{if(busy)return;busy=true;try{await fn(b)}finally{busy=false}});ch.append(b)})};
+ const fb=(t,ok)=>{const f=body.querySelector('.fb');f.hidden=false;f.className='fb'+(ok?'':' no');f.textContent=t};
+ const fmt=n=>n.toLocaleString('en-US');
+ const run=on=>{st.classList.toggle('run',on);clearInterval(cntT);if(on)cntT=setInterval(()=>{good+=60;kp('good',fmt(good))},160)};
+ const oee=()=>{const a=(60-dtMin)/60,p=.95,q=.99;return Math.round(a*p*q*100)};
+ /* step 1: the order */
+ const s1=()=>card('Step 1 of 7','A new order from the ERP','WO-1042 is planned: 12,000 bottles of lemon soda, 500 ml, on line 1. Release it and watch Enterprise Integrator carry it down to the MES.',[['Release WO-1042',async b=>{b.disabled=true;
+  txt('e-wo-s','WO-1042 released');flash(el('e-wo'));await fly(el('e-wo'),el('ei'),'ERP order WO-1042');lit('ei','rw');await sleep(350);lit('ei','tx');await sleep(450);
+  await fly(el('ei'),el('m-ops'),'MES job WO-1042');txt('m-ops-s','Job WO-1042, line 1');award(0);
+  fb('Enterprise Integrator read the ERP transaction, transformed it into an MES job and wrote it to Operations, with the BOM from master data: preforms, caps, syrup, labels.',true);btnsSet([['Next: stage materials',s2,'y']])},'y']]);
+ /* step 2: inventory */
+ const s2=()=>{card('Step 2 of 7','Stage the right lot','The BOM needs 1,800 L of syrup. The MES knows every lot, its status and its expiry. Pick the one to transfer to line 1.',[
+  ['SY-14 · expires 02 Dec',async()=>{flash(el('m-inv'),'bad');fb('Blocked. SY-14 expired on 02 Dec, so the MES will not let it near the line.',false)}],
+  ['SY-15 · released · exp 20 Jan',async b=>{body.querySelectorAll('.ch .key').forEach(k=>k.disabled=true);txt('m-inv-s','SY-15 to line 1, WIP');await fly(el('m-inv'),filler,'SY-15, 1,800 L');award(1);
+   fb('Transferred. SY-15 is now work in progress on line 1, and the ERP stock still matches the shop floor.',true);btnsSet([['Next: start the job',s3,'y']])}],
+  ['SY-16 · quarantine',async()=>{flash(el('m-inv'),'bad');fb('Blocked. SY-16 is in quarantine until Quality releases it.',false)}]])};
+ /* step 3: execution */
+ const s3=()=>card('Step 3 of 7','Start the job','System Platform writes the BOM, parameters and specs to the PLC. Then it reads production and consumption back while the line runs.',[['Start job',async b=>{b.disabled=true;
+  await fly(el('m-ops'),el('sp'),'BOM, parameters, specs');lit('sp','wr');await fly(el('sp'),plc,'Setpoints');txt('m-ops-s','WO-1042 running');txt('m-trc-s','LT-1042-01 open');kp('lot','Open');run(true);award(2);
+  fb('Line 1 is running. Counts flow up through System Platform into Traceability and Inventory.',true);btnsSet([]);
+  await sleep(900);await fly(plc,el('sp'),'+600 bottles','up');lit('sp','rp');await fly(el('sp'),el('m-trc'),'Production count','up');txt('m-trc-s','LT-1042-01: 600 so far');
+  await sleep(1400);s4()},'y']]);
+ /* step 4: downtime */
+ const s4=async()=>{run(false);st.classList.add('down');txt('m-ops-s','WO-1042 stopped');busy=true;
+  card('Step 4 of 7','Downtime','Line 1 just stopped.',[]);
+  await fly(plc,el('sp'),'Alarm: cap feeder empty','al');lit('sp','ra');await fly(el('sp'),el('m-perf'),'Utilization event','al');txt('m-perf-s','Line 1 down, 14:32');busy=false;
+  const R=[['Mechanical failure','maintenance'],['Material shortage',''],['Changeover','the planners'],['Quality hold','Quality'],['Planned break','nobody']];
+  card('Step 4 of 7','Downtime: pick the reason','Line 1 stopped at 14:32 and the MES opened a utilization event. The PLC alarm says CAP FEEDER EMPTY. Which reason do you log?',R.map(([r,who])=>[r,async b=>{
+   if(who){wrong++;flash(el('m-perf'),'bad');txt('m-perf-s','Logged: '+r.toLowerCase());fb('Logged as '+r.toLowerCase()+'. But the PLC said the cap feeder was empty, so the OEE report now sends '+who+' after the wrong problem. Reclassify it.',false);return}
+   body.querySelectorAll('.ch .key').forEach(k=>k.disabled=true);dtMin=7;kp('dt','7 min');kp('oee',oee()+'%');txt('m-perf-s','Material shortage, 7 min');award(3);
+   fb('Logged: material shortage, 7 minutes. The report will point at cap supply, and OEE drops to '+oee()+'% because availability took the hit.',true);
+   btnsSet([['Refill caps and restart',async()=>{st.classList.remove('down');run(true);txt('m-ops-s','WO-1042 running');txt('m-perf-s','OEE '+oee()+'%, 7 min down');fb('Running again.',true);btnsSet([]);await sleep(1800);s5()},'y']])}]))};
+ /* step 5: quality */
+ const pts=[499.2,501.1,498.7,500.6,502.2,499.8];
+ const spc=(extra)=>{const y=v=>(60-(v-500)*8).toFixed(1);let s='<svg class="spc" viewBox="0 0 300 120" aria-label="SPC chart of fill volume with control limits 495 and 505 ml"><path d="M30 20H292M30 100H292" stroke="#ff4f7b" stroke-width="2" stroke-dasharray="6 5"/><path d="M30 60H292" stroke="#9fb3d6" stroke-width="1.5"/><text x="4" y="24" font-family="VT323,monospace" font-size="13" fill="#ff8fa8">505</text><text x="4" y="64" font-family="VT323,monospace" font-size="13" fill="#cfe2ff">500</text><text x="4" y="104" font-family="VT323,monospace" font-size="13" fill="#ff8fa8">495</text>';
+  const all=pts.concat(extra||[]);s+='<polyline points="'+all.map((v,i)=>(40+i*34)+','+y(v)).join(' ')+'" fill="none" stroke="#46e88a" stroke-width="2.5"/>';
+  all.forEach((v,i)=>{const bad=v>505||v<495;s+='<circle cx="'+(40+i*34)+'" cy="'+y(v)+'" r="'+(bad?7:5)+'" fill="'+(bad?'#ff2b4a':'#46e88a')+'" stroke="#13203a" stroke-width="2"/>'});return s+'</svg>'};
+ const s5=()=>{card('Step 5 of 7','Quality: sample due','Fill volume check. Spec is 500 ml, the control limits are 495 to 505 ml.',[['Take sample',async b=>{b.disabled=true;await fly(filler,el('m-qa'),'Sample: 506.2 ml','al');txt('m-qa-s','506.2 ml, out of limits');
+   body.querySelector('.spc').outerHTML=spc([506.2]);
+   btnsSet([['Release the lot anyway',async()=>{flash(el('m-qa'),'bad');fb('The MES flags it: outside the control limits means overfilled bottles, about 72 L of soda given away per lot. Hold it.',false)}],
+    ['Hold the lot and adjust the filler',async b2=>{body.querySelectorAll('.ch .key').forEach(k=>k.disabled=true);run(false);kp('lot','On hold');txt('m-qa-s','Lot on hold');fb('Lot on hold. The filler gets a 6 ml correction, then a new sample.',true);
+     await sleep(1000);await fly(el('m-qa'),filler,'Adjust fill -6 ml');await sleep(300);await fly(filler,el('m-qa'),'Sample: 500.4 ml','up');
+     body.querySelector('.spc').outerHTML=spc([506.2,500.4]);txt('m-qa-s','500.4 ml, in control');kp('lot','Released');run(true);award(4);
+     fb('Back in control. The lot is released and the SPC chart shows why.',true);btnsSet([['Next: finish the pallet',s6,'y']])}]])},'y']],spc())};
+ /* step 6: traceability and labels */
+ const s6=()=>card('Step 6 of 7','Traceability and labels','The first pallet is full. The MES creates the lot, links every material lot it consumed, then asks Label Management for the pallet label.',[['Complete pallet',async b=>{b.disabled=true;
+  await fly(el('m-ops'),el('m-trc'),'Pallet 1 complete');txt('m-trc-s','LT-1042-01, sub lots A and B');kp('lot','Labelled');
+  body.querySelector('h3').insertAdjacentHTML('afterend','<div class="gen2">LT-1042-01<br>&nbsp; consumed SY-15 syrup<br>&nbsp; consumed PF-221 preforms<br>&nbsp; consumed CP-87 caps</div>');
+  await fly(el('m-trc'),el('m-oth'),'Print label');award(5);
+  body.querySelector('.ch').insertAdjacentHTML('beforebegin','<div class="plabel"><div class="pl-h">Pallet label</div>Lemon soda 500 ml<br>Lot LT-1042-01 &middot; 1,200 bottles<br>Best before 06/2027<div class="bc"></div></div>');
+  fb('If a customer ever calls about this pallet, one scan of the label leads back to the syrup, the caps and the shift that made it.',true);btnsSet([['Next: report to the ERP',s7,'y']])},'y']]);
+ /* step 7: back to the ERP, with store and forward */
+ const s7=()=>card('Step 7 of 7','Back to the ERP','Close the job. Production and consumption go up through Enterprise Integrator to the ERP.',[['Close job and report',async b=>{b.disabled=true;run(false);good=12000;kp('good',fmt(good));txt('m-ops-s','WO-1042 closed');kp('lot','Closed');
+  await fly(el('m-trc'),el('ei'),'Production 12,000','up');el('ei').classList.add('err');txt('ei-q','3 queued');lit('ei','sf');await sleep(300);lit('ei','ed');
+  fb('The ERP is not answering (HTTP 503). Enterprise Integrator stores the three messages and will forward them later, so nothing is lost. Error diagnosis shows why.',false);
+  btnsSet([['Retry now',async b2=>{b2.disabled=true;el('ei').classList.remove('err');txt('ei-q','');lit('ei','rw');
+   await fly(el('ei'),el('e-prod'),'Production 12,000','up');txt('e-prod-s','12,000 bottles');
+   await fly(el('ei'),el('e-cons'),'Consumption','up');txt('e-cons-s','Syrup 1,800 L, caps 12,000');
+   await fly(el('ei'),el('e-inv'),'Goods receipt','up');txt('e-inv-s','Syrup 7,800 L, FG 12,000');txt('e-wo-s','WO-1042 complete');award(6);
+   card('Shift complete','WO-1042 is done','12,000 good bottles, OEE '+oee()+'%, 7 minutes of downtime with the right reason, one lot held and released on evidence, and the ERP in sync.'+(wrong?' You reclassified a reason on the way, which is exactly why reasons matter.':'')+' This loop, ERP to machine and back, is what I design, build and support for manufacturing and FMCG plants.',[['Run it again',async()=>reset(),'y']])},'y']])},'y']]);
+ const reset=()=>{run(false);st.classList.remove('down');el('ei').classList.remove('err');Object.keys(init).forEach(k=>txt(k,init[k]));txt('ei-q','');good=0;dtMin=0;wrong=0;kp('good','0');kp('oee','--');kp('dt','0 min');kp('lot','--');s1()};
+ s1();
+ return{reset}
+})();
+document.head.insertAdjacentHTML('beforeend','<style>'+ARMCSS.join('')+'</style>');
 const SB=(()=>{
  const sb=$('sb'),sbn=$('sbn'),sbs=$('sbs'),sbp=$('sbp');
- const items=[...document.querySelectorAll('.hs,#op,.tk,.gopen')];const seen={};
+ const items=[...document.querySelectorAll('.hs,#op,.tk,.gopen,.mst')];const seen={};
  items.forEach(el=>{const k=(el.getAttribute('aria-label')||'story').replace(/\s+/g,' ');seen[k]=(seen[k]||0)+1;el.dataset.sid=k+'#'+seen[k]});
  const total=items.length;let found=new Set(),boxes=0,lastPt=null,lastT=0;
  try{const d=JSON.parse(localStorage.getItem('og-story-score')||'{}');(d.f||[]).forEach(id=>{if(items.some(e=>e.dataset.sid===id))found.add(id)});boxes=+d.b||0}catch(e){}
@@ -1808,10 +2132,11 @@ const GUIDE=(()=>{
   plant1:['Level 2, control room','Mind the supervisor reading over your shoulder.'],
   plant2:['Level 3, MES','My home turf. That printer only jams during audits.'],
   plant3:['Level 4, ERP','Where the plan finally meets reality.'],
-  jobs:['Chapter 4','My job sheet. Tap any note to zoom in.'],
-  road:['Chapter 5','Take your seat, 1A. That is me in 1B, waving. Scroll to fly.'],
-  night:['Chapter 6','A night on call, 22:00 to sunrise. Scroll the clock. Catch the falling boxes too.'],
-  tools:['Chapter 7','The toolbox. Flip a switch to isolate a module.'],
+  mes:['Chapter 4','The control room. Run one work order through the whole stack and make the calls.'],
+  jobs:['Chapter 5','My job sheet. Tap any note to zoom in.'],
+  road:['Chapter 6','Take your seat, 1A. That is me in 1B, waving. Scroll to fly.'],
+  night:['Chapter 7','A night on call, 22:00 to sunrise. Scroll the clock. Catch the falling boxes too.'],
+  tools:['Chapter 8','The toolbox. Flip a switch to isolate a module.'],
   award:['Achievement','April 2025. Yes, there was a party.'],
   gifts:['Gift shop','Before you leave, grab a hamper. Packed gently this time, I promise.'],
   contact:['End of the tour','Clock in and say hello before you go.']};
