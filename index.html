@@ -58,6 +58,7 @@ svg{display:block}
 .arm.sip{transform-origin:0 0;animation:sip 6s ease-in-out infinite}
 @keyframes sip{0%,68%,100%{transform:rotate(0)}76%,90%{transform:rotate(-72deg)}}
 .tap{animation:tapk .32s steps(2) infinite}@keyframes tapk{50%{transform:translateY(-2px)}}
+.arm.wv{transform-origin:0 100%;animation:wave .45s ease-in-out infinite alternate}@keyframes wave{from{transform:rotate(-20deg)}to{transform:rotate(24deg)}}
 .lookup{transform-box:fill-box;transform-origin:50% 100%;animation:lookup 5s ease-in-out infinite}@keyframes lookup{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(-10deg)}}
 .spin{animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .look{transform-box:fill-box;transform-origin:50% 100%;animation:look 6s ease-in-out infinite}@keyframes look{0%,40%,100%{transform:rotate(0)}50%,85%{transform:rotate(-9deg)}}
@@ -521,14 +522,14 @@ svg{display:block}
   <span class="kick rv">Chapter 5 &middot; International delivery</span>
   <h2 class="rv">From Ahmedabad to the world</h2>
   <p class="lead rv">I work with international teams and customers, and I flew to Germany to support Henkel on site: leading requirements workshops with plant stakeholders and key users, and supporting the MES deployment and go-live.</p>
-  <div class="sky" aria-hidden="true">
-   <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet">
+  <div class="sky hsw"><div class="bub" role="status" aria-live="polite"></div>
+   <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" aria-label="Om waves from a plane flying from Ahmedabad to the world">
     <g fill="#fff" stroke="#1d1a2b" stroke-width="3"><g class="cl"><path d="M60 70a24 24 0 0 1 44-14 20 20 0 0 1 34 18H60Z"/></g><g class="cl" style="animation-delay:-14s"><path d="M300 40a24 24 0 0 1 44-14 20 20 0 0 1 34 18h-78Z"/></g></g>
     <path id="arc" d="M90 250 C 360 20, 840 20, 1086 182" fill="none" stroke="#1d1a2b" stroke-width="3" stroke-dasharray="10 10"/>
     <g><circle cx="90" cy="250" r="12" fill="#ff8a1f" stroke="#1d1a2b" stroke-width="3"/><text x="90" y="290" text-anchor="middle" font-family="Bungee" font-size="20" fill="#1d1a2b">Ahmedabad</text></g>
     <g><circle cx="1110" cy="196" r="30" fill="#3fa7ff" stroke="#1d1a2b" stroke-width="3"/><path d="M1094 178q12-6 18 4t-4 16-14-4ZM1116 200q12-4 16 6t-8 14-10-8Z" fill="#46e88a" stroke="#1d1a2b" stroke-width="2.5"/><path d="M1080 196h60M1110 166c-14 18-14 42 0 60M1110 166c14 18 14 42 0 60" fill="none" stroke="#1d1a2b" stroke-width="1.5" opacity=".45"/><text x="1110" y="256" text-anchor="middle" font-family="Bungee" font-size="20" fill="#1d1a2b">The world</text></g>
     <path d="M250 292q15-7 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0" fill="none" stroke="#1d1a2b" stroke-width="2.5" opacity=".45"/><g class="sail"><path d="M262 278h124l-16 18h-94Z" fill="#e0484f" stroke="#1d1a2b" stroke-width="3" stroke-linejoin="round"/><rect x="278" y="258" width="28" height="20" fill="#2f7fd1" stroke="#1d1a2b" stroke-width="2.5"/><rect x="306" y="258" width="28" height="20" fill="#ffd23f" stroke="#1d1a2b" stroke-width="2.5"/><rect x="292" y="238" width="28" height="20" fill="#46e88a" stroke="#1d1a2b" stroke-width="2.5"/><path d="M352 278v-26h14v26" fill="#fff" stroke="#1d1a2b" stroke-width="2.5"/></g>
-    <g id="plane"><g transform="rotate(0)"><path d="M-34 0 L26 -6 Q40 0 26 6 Z" fill="#fff" stroke="#1d1a2b" stroke-width="3" stroke-linejoin="round"/><path d="M0 -4 L-12 -30 L-2 -30 L14 -4 Z M0 4 L-12 30 L-2 30 L14 4Z M-30 -2 L-38 -16 L-32 -16 L-22 -2Z" fill="#ff8a1f" stroke="#1d1a2b" stroke-width="3" stroke-linejoin="round"/></g></g>
+    <g id="plane"><g id="planeart"></g></g>
    </svg>
   </div>
   <p class="cli rv"><b>Key client projects, manufacturing and FMCG:</b> <span>Mondi</span><span>Snellman</span><span>Henkel</span><span>NKT Cables</span><span>Erasteel</span><span>Quintus</span><span>Suntory</span><span>Swisspearl</span><span>Ovako</span></p>
@@ -572,11 +573,16 @@ svg{display:block}
 .stm{animation:stm 2.6s ease-in-out infinite;opacity:.7}@keyframes stm{0%{transform:translateY(6px);opacity:0}50%{opacity:.7}100%{transform:translateY(-14px);opacity:0}}
 .tw{animation:bl 2.2s ease-in-out infinite}
 .sunmoon{transition:transform .5s}
-.night{padding-bottom:calc(clamp(56px,8vw,120px) + 44px)}
-.hw{position:absolute;left:0;right:0;bottom:0;height:34px;background:#0a1028;border-top:3px solid var(--ink);overflow:visible}
+.night{padding-bottom:calc(clamp(56px,8vw,120px) + clamp(96px,11vw,150px))}
+.hw{position:absolute;left:0;right:0;bottom:0;height:40px;z-index:2;background:#0a1028;border-top:3px solid var(--ink);overflow:visible}
 .hw::before{content:"";position:absolute;left:0;right:0;top:15px;border-top:3px dashed #ffffff30}
-.trk{position:absolute;bottom:4px;left:-150px;width:120px;height:48px;overflow:visible;animation:drive 20s linear infinite}
-@keyframes drive{to{transform:translateX(calc(100vw + 300px))}}
+.trk{position:absolute;bottom:4px;left:0;width:clamp(230px,27vw,370px);height:auto;overflow:visible;animation:drive 20s linear infinite;will-change:transform}
+.whl{transform-box:fill-box;transform-origin:center;animation:spin .7s linear infinite}
+.door{transform-box:view-box;transform-origin:4px 79px;animation:door 4s ease-in-out infinite}@keyframes door{0%,38%,66%,100%{transform:rotate(0)}46%,58%{transform:rotate(-55deg)}}
+.drop{position:absolute;left:0;bottom:8px;width:clamp(28px,3vw,42px);aspect-ratio:1.15;background:#d99a4e;border:3px solid var(--ink);border-radius:3px;opacity:0;box-shadow:inset 0 -6px 0 #b87a33;animation:drop 20s linear infinite}
+.drop::after{content:"OG";position:absolute;inset:0;display:grid;place-items:center;font:400 13px/1 VT323,monospace;color:var(--ink)}
+@keyframes drop{0%,29.9%{opacity:0;transform:translate(var(--dx),-50px)}30%{opacity:1;transform:translate(var(--dx),-50px)}32.5%{transform:translate(calc(var(--dx) - 14px),0) rotate(-16deg)}34%{transform:translate(calc(var(--dx) - 20px),-12px) rotate(-6deg)}35.5%{transform:translate(calc(var(--dx) - 24px),0) rotate(0)}72%{opacity:1;transform:translate(calc(var(--dx) - 24px),0)}80%,100%{opacity:0;transform:translate(calc(var(--dx) - 24px),0)}}
+@keyframes drive{from{transform:translateX(-320px)}to{transform:translateX(calc(100vw + 80px))}}
 @media(max-width:860px){.night .wrap{grid-template-columns:minmax(0,1fr)}.desk{max-height:320px}#nwrap{order:-1}}
 </style>
 <section class="night band" id="night" data-anim>
@@ -629,7 +635,29 @@ svg{display:block}
    <path class="stm" d="M410 310q-6-10 0-20M422 310q-6-10 0-20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
   </svg><div class="bub" role="status" aria-live="polite"></div></div>
  </div>
- <div class="hw" aria-hidden="true"><svg class="trk" viewBox="0 0 120 48"><path d="M104 22L170 10V42Z" fill="#ffe9a8" opacity=".22"/><rect x="2" y="6" width="74" height="30" rx="3" fill="#e0484f" stroke="#1d1a2b" stroke-width="3"/><path d="M14 9v24M26 9v24M38 9v24M50 9v24M62 9v24" stroke="#a52f35" stroke-width="2"/><text x="39" y="26" text-anchor="middle" font-family="VT323" font-size="15" fill="#fff">OG-01</text><path d="M76 16h16l12 10v10H76Z" fill="#ffd23f" stroke="#1d1a2b" stroke-width="3" stroke-linejoin="round"/><path d="M84 19h8l7 6h-15Z" fill="#9fd8ff"/><circle cx="20" cy="38" r="6" fill="#56657f" stroke="#1d1a2b" stroke-width="3"/><circle cx="58" cy="38" r="6" fill="#56657f" stroke="#1d1a2b" stroke-width="3"/><circle cx="92" cy="38" r="6" fill="#56657f" stroke="#1d1a2b" stroke-width="3"/></svg></div>
+ <div class="hw hsw"><div class="bub" role="status" aria-live="polite"></div>
+  <i class="drop" style="--dx:calc(-316px + (100vw + 400px) * .3)"></i><i class="drop" style="--dx:calc(-316px + (100vw + 400px) * .3);animation-delay:4s;--dx:calc(-316px + (100vw + 400px) * .5)"></i><i class="drop" style="animation-delay:8s;--dx:calc(-316px + (100vw + 400px) * .7)"></i>
+  <svg class="trk" viewBox="0 0 270 104">
+   <g class="hs" tabindex="0" role="button" aria-label="OG Packing and Co. truck" data-t="OG Packing and Co." data-tip="Overnight delivery, tracked 24/7. Every box arrives. Most of them inside the truck.">
+    <path d="M254 60L370 36V92Z" fill="#fff3a8" opacity=".35"/>
+    <rect x="6" y="6" width="176" height="74" rx="5" fill="#e0484f" stroke="#1d1a2b" stroke-width="3.5"/>
+    <path d="M20 10v66M34 10v66M48 10v66M62 10v66M76 10v66M90 10v66M104 10v66M118 10v66M132 10v66M146 10v66M160 10v66M172 10v66" stroke="#b8333a" stroke-width="2.5"/>
+    <rect x="28" y="18" width="134" height="42" rx="6" fill="#fff6e0" stroke="#1d1a2b" stroke-width="2.5"/>
+    <text x="95" y="38" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="15" fill="#1d1a2b">OG PACKING</text>
+    <text x="95" y="55" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="12" fill="#e0484f">AND CO.</text>
+    <text x="95" y="74" text-anchor="middle" font-family="VT323,monospace" font-size="14" fill="#fff">packed with care</text>
+    <g class="door"><rect x="-1" y="9" width="10" height="70" rx="2" fill="#c43a41" stroke="#1d1a2b" stroke-width="2.5"/></g>
+    <path d="M182 30H226Q240 30 246 46L256 60V80H182Z" fill="#ffd23f" stroke="#1d1a2b" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M192 38H222Q232 38 237 52H192Z" fill="#9fd8ff" stroke="#1d1a2b" stroke-width="2"/>
+    <circle cx="211" cy="50" r="6" fill="#8d5a3b" stroke="#1d1a2b" stroke-width="1.5"/><path d="M205 47a6 6 0 0 1 12 0Z" fill="#3fa7ff" stroke="#1d1a2b" stroke-width="1.2"/>
+    <rect x="248" y="63" width="9" height="8" rx="2" fill="#fff6c8" stroke="#1d1a2b" stroke-width="2"/>
+    <rect x="4" y="80" width="256" height="9" rx="2" fill="#2c3d63" stroke="#1d1a2b" stroke-width="2.5"/>
+    <g class="whl"><circle cx="44" cy="91" r="13" fill="#56657f" stroke="#1d1a2b" stroke-width="3"/><path d="M36 91h16M44 83v16" stroke="#cfd6e2" stroke-width="2.5"/></g>
+    <g class="whl"><circle cx="140" cy="91" r="13" fill="#56657f" stroke="#1d1a2b" stroke-width="3"/><path d="M132 91h16M140 83v16" stroke="#cfd6e2" stroke-width="2.5"/></g>
+    <g class="whl"><circle cx="222" cy="91" r="13" fill="#56657f" stroke="#1d1a2b" stroke-width="3"/><path d="M214 91h16M222 83v16" stroke="#cfd6e2" stroke-width="2.5"/></g>
+   </g>
+  </svg>
+ </div>
 </section>
 
 <style>
@@ -708,8 +736,18 @@ svg{display:block}
 </section>
 
 <style>
-.contact{background:var(--y);position:relative;padding-bottom:70px}
-.contact::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(-45deg,var(--ink) 0 18px,var(--y) 18px 36px);border-top:3px solid var(--ink)}
+.contact{background:var(--y);position:relative;padding-bottom:0;overflow:hidden}
+.endz{position:relative;height:clamp(210px,24vw,300px);margin:36px calc(-1 * max(5vw,16px)) 0;overflow:hidden;border-top:3px solid var(--ink);background:repeating-linear-gradient(-45deg,#f2bf12 0 2px,transparent 2px 16px) var(--y)}
+.tape{position:absolute;left:-10%;width:120%;height:clamp(38px,4vw,50px);background:#ffd23f;border-block:4px solid var(--ink);box-shadow:0 6px 0 #00000035;transform:rotate(var(--r));display:flex;align-items:center;overflow:hidden}
+.tape.blk{background:var(--ink);border-color:#ffd23f}
+.tape span{display:inline-block;white-space:nowrap;font:400 clamp(15px,1.7vw,21px)/1 Bungee,Impact,sans-serif;color:var(--ink);animation:tape var(--sp,30s) linear infinite}
+.tape.blk span{color:#ffd23f}
+.tape.rev span{animation-direction:reverse}
+@keyframes tape{to{transform:translateX(-50%)}}
+.mark{position:absolute;right:clamp(16px,10vw,140px);bottom:22px;width:56px;height:46px;background:#ffd23f;border:3px solid var(--ink);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);display:grid;place-items:center;font:400 26px/1 Bungee,Impact,sans-serif}
+.mark{border:0;filter:drop-shadow(0 3px 0 var(--ink))}
+.exh{position:absolute;right:clamp(16px,10vw,140px);bottom:6px;transform:translateX(30%);font:400 17px/1 VT323,monospace;background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:2px 8px;white-space:nowrap}
+@media(max-width:600px){.exh{transform:none;right:12px}.mark{right:40px;bottom:28px}}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 .contact .lead{max-width:44ch;margin:16px 0 22px;font-size:18px}
 .clock{background:#2c3d63;border:4px solid var(--ink);border-radius:20px;padding:18px;box-shadow:0 8px 0 var(--ink);color:#fff}
@@ -747,6 +785,12 @@ svg{display:block}
   </div>
  </div>
  <div class="wrap foot"><span>&copy; Om Goswami</span><span>Batch OG-0001 closed. All lines running.</span></div>
+ <div class="endz" aria-hidden="true">
+  <div class="tape" style="--r:-9deg;top:14%"><span></span></div>
+  <div class="tape blk" style="--r:7deg;top:36%;--sp:36s"><span></span></div>
+  <div class="tape rev" style="--r:-2deg;top:63%;--sp:42s"><span></span></div>
+  <div class="mark"><b>1</b></div><span class="exh">exhibit 1: you reached the end of the site</span>
+ </div>
 </section>
 
 <style>
@@ -811,9 +855,9 @@ const INK='#1d1a2b';
 const W=(x,y,o={})=>{const s=o.s||1,v=o.v||'#ff8a1f',sk=o.sk||'#c98d5f',pn=o.p||'#2f4b8f',hat=o.h||'#ffd23f',f=o.walk?' class="pp wk"':' class="pp"';
  const tool=o.tool==='wrench'?'<path d="M17 -30l9 6" stroke="#8592a8" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="-23" r="4" fill="none" stroke="#8592a8" stroke-width="3"/>':o.tool==='tab'?'<rect x="14" y="-40" width="16" height="22" rx="3" fill="#2c3d63" stroke="'+INK+'" stroke-width="2.5"/><rect x="17" y="-37" width="10" height="12" fill="#46e88a"/>':o.tool==='clip'?'<rect x="13" y="-36" width="14" height="18" rx="2" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/>':o.tool==='mug'?'<rect x="15" y="-38" width="9" height="10" rx="2" fill="#fff" stroke="'+INK+'" stroke-width="2"/>':o.tool==='book'?'<rect x="12" y="-40" width="15" height="19" rx="2" fill="#46e88a" stroke="'+INK+'" stroke-width="2.5"/><path d="M15 -35h9" stroke="#fff" stroke-width="2"/>':o.tool==='scroll'?'<rect x="13" y="-36" width="18" height="7" rx="3.5" fill="#fff" stroke="'+INK+'" stroke-width="2"/><path d="M22 -36v7" stroke="#ff4f7b" stroke-width="2"/>':'';
  const legs=o.sit?'<path d="M-4 -26 L14 -24 L14 -4" fill="none" stroke="'+pn+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>':'<path class="lg1" d="M-4 -26 L-5 0" stroke="'+pn+'" stroke-width="7" stroke-linecap="round"/><path class="lg2" d="M4 -26 L5 0" stroke="'+pn+'" stroke-width="7" stroke-linecap="round"/>';
- const back=o.cross||o.point||o.trophy||o.cheer2?'':'<path d="M-8 -46 L-14 -30" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>';
+ const back=o.cross||o.point||o.trophy?'':'<path d="M-8 -46 L-14 -30" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>';
  const body='<rect x="-11" y="-53" width="22" height="30" rx="9" fill="'+v+'" stroke="'+INK+'" stroke-width="2.5"/>'+(o.tie?'<path d="M0 -52l-3 4 3 14 3-14Z" fill="#e0484f" stroke="'+INK+'" stroke-width="1.5"/>':'<path d="M-10 -39H10" stroke="#fff6c8" stroke-width="3"/>');
- const arm=o.trophy?'<path d="M-8 -46 L-11 -76M8 -47 L11 -76" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><g class="bob"><path d="M-12 -102h24v8a12 12 0 0 1-24 0Z" fill="#ffd23f" stroke="'+INK+'" stroke-width="2.5"/><path d="M-3 -86h6v4h-6Z" fill="#ff8a1f" stroke="'+INK+'" stroke-width="2"/><rect x="-8" y="-82" width="16" height="5" rx="1.5" fill="#2c3d63" stroke="'+INK+'" stroke-width="2"/></g>':o.cheer?'<g class="arm chr" style="animation-delay:'+(o.cd||0)+'s"><path d="M8 -47 L15 -70" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><rect x="9" y="-87" width="14" height="17" rx="3" fill="#ffb020" stroke="'+INK+'" stroke-width="2"/><path d="M9 -84q3-6 7-2q4-5 7 1v1h-14Z" fill="#fff" stroke="'+INK+'" stroke-width="1.5"/><path d="M23 -83q6 0 6 6t-6 5" fill="none" stroke="'+INK+'" stroke-width="2"/></g>':o.cross?'<path d="M-12 -42 L12 -37M-12 -37 L12 -42" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>':o.point?'<path d="M-8 -46 L-14 -30" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><path d="M8 -47 L26 -61" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>':'<g class="arm '+(o.arm||'')+'"><path d="M8 -47 L17 -31" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>'+tool+(o.tap?'<circle class="tap" cx="18" cy="-30" r="3.5" fill="'+sk+'" stroke="'+INK+'" stroke-width="1.5"/>':'')+'</g>';
+ const arm=o.wave?'<g class="arm wv"><path d="M8 -47 L20 -68" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><circle cx="21" cy="-71" r="4.5" fill="'+sk+'" stroke="'+INK+'" stroke-width="1.5"/></g>':o.trophy?'<path d="M-8 -46 L-11 -76M8 -47 L11 -76" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><g class="bob"><path d="M-12 -102h24v8a12 12 0 0 1-24 0Z" fill="#ffd23f" stroke="'+INK+'" stroke-width="2.5"/><path d="M-3 -86h6v4h-6Z" fill="#ff8a1f" stroke="'+INK+'" stroke-width="2"/><rect x="-8" y="-82" width="16" height="5" rx="1.5" fill="#2c3d63" stroke="'+INK+'" stroke-width="2"/></g>':o.cheer?'<g class="arm chr" style="animation-delay:'+(o.cd||0)+'s"><path d="M8 -47 L15 -70" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><rect x="9" y="-87" width="14" height="17" rx="3" fill="#ffb020" stroke="'+INK+'" stroke-width="2"/><path d="M9 -84q3-6 7-2q4-5 7 1v1h-14Z" fill="#fff" stroke="'+INK+'" stroke-width="1.5"/><path d="M23 -83q6 0 6 6t-6 5" fill="none" stroke="'+INK+'" stroke-width="2"/></g>':o.cross?'<path d="M-12 -42 L12 -37M-12 -37 L12 -42" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>':o.point?'<path d="M-8 -46 L-14 -30" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><path d="M8 -47 L26 -61" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>':'<g class="arm '+(o.arm||'')+'"><path d="M8 -47 L17 -31" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>'+tool+(o.tap?'<circle class="tap" cx="18" cy="-30" r="3.5" fill="'+sk+'" stroke="'+INK+'" stroke-width="1.5"/>':'')+'</g>';
  const top=o.topx?o.topx:o.head?'<path d="M-13 -62a13 13 0 0 1 26 0" fill="none" stroke="'+INK+'" stroke-width="3"/><rect x="9" y="-66" width="7" height="10" rx="3" fill="#ff4f7b" stroke="'+INK+'" stroke-width="2"/><path d="M14 -58q6 6 0 10" fill="none" stroke="'+INK+'" stroke-width="2"/>':o.hair?'<path d="M-10 -64a10 10 0 0 1 20 -2q-5-3-9 0q-6-4-11 2Z" fill="#2b2233" stroke="'+INK+'" stroke-width="2"/>':'<path d="M-11 -65a11 11 0 0 1 22 0Z" fill="'+hat+'" stroke="'+INK+'" stroke-width="2.5"/><rect x="-12" y="-67" width="28" height="4" rx="2" fill="'+hat+'" stroke="'+INK+'" stroke-width="2"/>';
  const head='<g'+(o.look?' class="look"':o.lookup?' class="lookup"':'')+'><circle cy="-63" r="10" fill="'+sk+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="4" cy="-64" r="1.7" fill="'+INK+'"/><path d="M3 -59q3 2 6 0" fill="none" stroke="'+INK+'" stroke-width="1.8" stroke-linecap="round"/>'+top+'<text class="exc" x="-5" y="-80" font-family="Bungee,Impact,sans-serif" font-size="17" fill="#ff2b4a" stroke="'+INK+'" stroke-width="1.2">!</text><path class="swt" d="M-13 -71q3 5 0 7q-3-2 0-7Z" fill="#9fd8ff" stroke="'+INK+'" stroke-width="1"/></g>';
  return '<g transform="translate('+x+' '+y+') scale('+s+')"><g'+f+'>'+legs+back+(o.behind||'')+body+arm+head+'</g></g>'};
@@ -959,6 +1003,13 @@ $('board').addEventListener('keydown',e=>{const t=e.target.closest('.tk');if(t&&
 $('zx').onclick=closeZ;$('zbg').onclick=closeZ;$('zprev').onclick=()=>stepZ(-1);$('znext').onclick=()=>stepZ(1);
 document.addEventListener('keydown',e=>{if(zm.hidden)return;if(e.key==='Escape')closeZ();else if(e.key==='ArrowRight')stepZ(1);else if(e.key==='ArrowLeft')stepZ(-1);else if(e.key==='Tab'){const f=[...zcard.querySelectorAll('button')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
 
+/* chapter 5: Om on the plane, waving */
+put('planeart','<g transform="scale(1.7)"><path d="M-40 -9L-51 -28H-38L-26 -9Z" fill="#ff8a1f" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>'+
+ H('Om','Off to an on-site go-live. Carry-on: one laptop, three power adapters and the whole MES design in my head.',W(-4,-9,{s:.68,sit:1,hair:1,v:'#ff8a1f',sk:'#c98d5f',wave:1}))+
+ '<path d="M-48 0Q-48 -10 -32 -10H28Q46 -10 52 0Q46 9 28 9H-32Q-48 9 -48 0Z" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><path d="M34 -8Q44 -6 48 -1H34Z" fill="#9fd8ff" stroke="'+INK+'" stroke-width="1.5"/><path d="M-38 3H40" stroke="#ff8a1f" stroke-width="3"/>'+
+ [-24,-14,8,18].map(x=>'<circle cx="'+x+'" cy="-3" r="2.4" fill="#9fd8ff" stroke="'+INK+'" stroke-width="1.2"/>').join('')+
+ '<path d="M-6 3L-20 25H-7L13 3Z" fill="#ff8a1f" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/></g>');
+
 /* chapter 6 night */
 let stars='';let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
 for(let i=0;i<(innerWidth<700?36:70);i++)stars+='<circle cx="'+(rnd()*100).toFixed(1)+'%" cy="'+(rnd()*100).toFixed(1)+'%" r="'+(rnd()*1.6+.6).toFixed(1)+'"'+(i%4?'':' class="tw" style="animation-delay:-'+(rnd()*2).toFixed(1)+'s"')+'/>';
@@ -1016,6 +1067,9 @@ tag.addEventListener('click',e=>{e.stopPropagation();const open=gen.hidden;gen.h
 gen.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const st=STEPS[+b.dataset.i],el=$(st[0]);let y=el.getBoundingClientRect().top+scrollY;if(st[2]!==undefined)y+=(el.offsetHeight-innerHeight)*(st[2]/3)+2;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});gen.hidden=true;tag.setAttribute('aria-expanded','false')});
 document.addEventListener('click',e=>{if(!gen.hidden&&!gen.contains(e.target)){gen.hidden=true;tag.setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!gen.hidden){gen.hidden=true;tag.setAttribute('aria-expanded','false');tag.focus()}});
+
+/* end of site tapes */
+{const u='END OF SITE  /  DO NOT CROSS  /  ';const t=u.repeat(8);document.querySelectorAll('.tape span').forEach(e=>e.textContent=t+t)}
 
 /* contact */
 $('punch').onclick=async()=>{$('card2').classList.add('punched');let ok=false;try{await navigator.clipboard.writeText('goswamiom000@gmail.com');ok=true}catch(e){}$('punch').textContent=ok?'Punched! Email copied':'goswamiom000@gmail.com';setTimeout(()=>$('card2').classList.remove('punched'),900)};
