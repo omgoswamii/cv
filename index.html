@@ -178,7 +178,7 @@ html.lock,html.lock body{overflow:hidden}
  <a href="#mes"><span>4 Control room</span><i></i></a>
  <a href="#jobs"><span>5 Job sheet</span><i></i></a>
  <a href="#road"><span>6 On site</span><i></i></a>
- <a href="#night"><span>7 Night shift</span><i></i></a>
+ <a href="#night"><span>7 Work never ends</span><i></i></a>
  <a href="#tools"><span>8 Toolbox</span><i></i></a>
   <a href="#gifts"><span>Gift shop</span><i></i></a>
  <a href="#contact"><span>Clock in</span><i></i></a>
@@ -273,6 +273,7 @@ body{background:#1d1a2b}
 @keyframes sbelt{0%,78%{transform:translateX(0);animation-timing-function:ease-in-out}98%,100%{transform:translateX(60px)}}
 .sslot{animation:hslot 3s step-end infinite}
 .scap{animation:hpal 3s step-end infinite}
+.pws{position:absolute;right:-2%;bottom:-3px;width:clamp(40px,6vw,84px);opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s cubic-bezier(.3,1.5,.5,1);z-index:1;pointer-events:none}.pws.on{opacity:1;transform:none}.pws svg{display:block;width:100%;height:auto}
 .fam{position:absolute;bottom:-3px;left:83.33%;width:min(29%,230px);transform:translateX(-50%);pointer-events:none;z-index:1}
 .fam svg{display:block;width:100%;height:auto;overflow:visible}
 .fam .mbr{opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.6,.5,1)}
@@ -285,6 +286,7 @@ body{background:#1d1a2b}
 .fam .cfp{opacity:0;transform-box:fill-box;transform-origin:center}
 .fam.on .cfp{animation:cfall 1.8s linear infinite}@keyframes cfall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(124px) rotate(300deg)}}
 .fam:not(.on) *{animation-play-state:paused}
+.fam .gfw{display:none}.fam.left .gfw{display:inline}
 #kid .gf,#kid .gfa{display:none}
 #kid.hug .gf,#kid.hug .gfa{display:inline}
 #kid.hug .gf,#kid.hug .gfa{animation:gfin .5s cubic-bezier(.3,1.5,.5,1)}
@@ -471,6 +473,7 @@ body{background:#1d1a2b}
     <g class="ln"><path d="M10 168H190M18 160H182M26 152H174"/><path d="M28 84H172V74H28Z"/><path d="M22 74L100 32L178 74Z" fill="#ffffff14"/><path d="M42 152V86M70 152V86M100 152V86M130 152V86M158 152V86"/></g>
     <text x="100" y="66" font-size="16" text-anchor="middle">PDEU</text>
    </svg></div>
+   <div class="pws" id="pws" aria-hidden="true"><svg viewBox="0 0 96 112"><path d="M22 112V18" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M6 24h68l14 15-14 15H6Z" fill="#ffd23f" stroke="#1d1a2b" stroke-width="3" stroke-linejoin="round"/><text x="42" y="44" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="15" fill="#1d1a2b">WORK</text></svg></div>
    <div class="fam" id="fam" aria-hidden="true"><svg viewBox="-115 -124 230 128" id="famsvg"></svg></div>
    <div id="kid" class="still" aria-hidden="true"><svg viewBox="-30 -104 64 108" id="kidsvg"></svg></div>
   </div>
@@ -685,7 +688,7 @@ body{background:#1d1a2b}
  <div class="wrap">
   <span class="kick rv">Chapter 4 &middot; The control room</span>
   <h2 class="rv">Run line 1 yourself</h2>
-  <p class="lead rv">This is the stack I design, build and support: the ERP on top, AVEVA MES in the middle and the machines at the bottom, with Enterprise Integrator and System Platform carrying data between them. Take one work order from the ERP to the shop floor and back, and make the calls the MES makes every shift.</p>
+  <p class="lead rv">This is the stack I design, build and support: the ERP on top, the MES in the middle and the machines at the bottom, with an integration layer and a real-time SCADA platform carrying data between them. Take one work order from the ERP to the shop floor and back, and make the calls the MES makes every shift.</p>
   <div class="mgrid">
    <div class="stack" id="stack">
     <div class="lyr l4"><span class="lt">Enterprise layer &middot; ERP</span><span class="lv">Level 4</span>
@@ -697,8 +700,8 @@ body{background:#1d1a2b}
       <div class="tl" id="e-cons"><b>Consumption</b><small id="e-cons-s">Nothing posted</small></div>
      </div>
     </div>
-    <div class="brg" id="ei"><b>AVEVA Enterprise Integrator</b><ul><li data-k="rw">Read and write transaction data</li><li data-k="tx">Message transformation</li><li data-k="sf">Store and forward<i id="ei-q"></i></li><li data-k="ed">Error diagnosis</li></ul></div>
-    <div class="lyr l3"><span class="lt">AVEVA MES &middot; Work Tasks &middot; CMES</span><span class="lv">Level 3</span>
+    <div class="brg" id="ei"><b>Enterprise integration layer</b><ul><li data-k="rw">Read and write transaction data</li><li data-k="tx">Message transformation</li><li data-k="sf">Store and forward<i id="ei-q"></i></li><li data-k="ed">Error diagnosis</li></ul></div>
+    <div class="lyr l3"><span class="lt">MES &middot; Work tasks &middot; Composable MES</span><span class="lv">Level 3</span>
      <div class="l3row">
       <div class="mods">
        <div class="md" id="m-inv"><b>Inventory</b><ul><li>Raw material, WIP, FG</li><li>Lot, status, expiry</li><li>Transfer, adjust, merge</li></ul><span class="live" id="m-inv-s">SY-14, SY-15, SY-16</span></div>
@@ -710,17 +713,17 @@ body{background:#1d1a2b}
       <div class="oth" id="m-oth"><b>Other systems</b><span>Label management</span><span>Quality</span><span>Reports</span></div>
      </div>
     </div>
-    <div class="brg" id="sp"><b>AVEVA System Platform &middot; real-time data</b><ul><li data-k="wr">Write BOM, parameters, specs</li><li data-k="rp">Read production, consumption</li><li data-k="ra">Read alarms, events</li></ul></div>
+    <div class="brg" id="sp"><b>SCADA platform &middot; real-time data</b><ul><li data-k="wr">Write BOM, parameters, specs</li><li data-k="rp">Read production, consumption</li><li data-k="ra">Read alarms, events</li></ul></div>
     <div class="lyr l1 hsw" id="auto"><div class="bub" role="status" aria-live="polite"></div><span class="lt">Automation layer</span><span class="lv">Level 1-2</span>
      <svg id="autosvg" viewBox="0 0 1000 210" aria-label="Line 1: motor, IoT sensor, filler, control panel, palletizing robot, PLC and the bottling conveyor"></svg>
     </div>
     <div class="toks" id="toks" aria-hidden="true"></div>
    </div>
    <aside class="mtask" id="mtask" aria-label="Shift log: your next decision">
-    <div class="mt-h"><span>Shift log<span class="l1n"> &middot; line 1</span></span><span id="mt-n">Step 1 of 7</span></div>
+    <div class="mt-h"><span>Shift log<span class="l1n"> &middot; line 1</span></span><span id="mt-n">Step 1 of 8</span></div>
     <div id="mt-body" aria-live="polite"></div>
     <div class="kpis"><div><small>Good</small><b id="k-good">0</b></div><div><small>OEE</small><b id="k-oee">--</b></div><div><small>Downtime</small><b id="k-dt">0 min</b></div><div><small>Lot</small><b id="k-lot">--</b></div></div>
-    <i class="mst" aria-hidden="true" aria-label="Control room: work order released"></i><i class="mst" aria-hidden="true" aria-label="Control room: right lot staged"></i><i class="mst" aria-hidden="true" aria-label="Control room: job started"></i><i class="mst" aria-hidden="true" aria-label="Control room: downtime reason"></i><i class="mst" aria-hidden="true" aria-label="Control room: quality hold"></i><i class="mst" aria-hidden="true" aria-label="Control room: lot labelled"></i><i class="mst" aria-hidden="true" aria-label="Control room: reported to ERP"></i>
+    <i class="mst" aria-hidden="true" aria-label="Control room: work order released"></i><i class="mst" aria-hidden="true" aria-label="Control room: right lot staged"></i><i class="mst" aria-hidden="true" aria-label="Control room: job started"></i><i class="mst" aria-hidden="true" aria-label="Control room: downtime reason"></i><i class="mst" aria-hidden="true" aria-label="Control room: quality hold"></i><i class="mst" aria-hidden="true" aria-label="Control room: lot labelled"></i><i class="mst" aria-hidden="true" aria-label="Control room: reported to ERP"></i><i class="mst" aria-hidden="true" aria-label="Control room: pallet shipped"></i>
    </aside>
   </div>
  </div>
@@ -871,8 +874,8 @@ body{background:#1d1a2b}
 .blk{animation:bl 3.4s steps(2) infinite}
 .night .trk{width:clamp(180px,18vw,270px)}
 .night .hw{height:34px}
-.night{position:relative;height:320vh;height:320svh;background:#0f1838;color:#eaf0ff}
-.npin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.3fr);gap:clamp(16px,3vw,44px);align-items:center;padding:clamp(56px,8vh,90px) max(4vw,16px) clamp(70px,10vh,100px)}
+.night{position:relative;height:320vh;height:320svh;background:#bcdcf5;color:#eaf0ff;transition:color .5s}
+.npin{background:#bcdcf5;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.3fr);gap:clamp(16px,3vw,44px);align-items:center;padding:clamp(56px,8vh,90px) max(4vw,16px) clamp(70px,10vh,100px)}
 .npin .stars{position:absolute;inset:0;pointer-events:none}
 .ntx{position:relative}
 .night h2{color:#fff}.night .kick{color:var(--y)}
@@ -884,12 +887,18 @@ body{background:#1d1a2b}
 #nsv{display:block;width:100%;height:auto;max-height:calc(100vh - 230px);max-height:calc(100svh - 230px)}
 .ntl{position:relative}
 .ntrack{position:relative;height:12px;border-radius:6px;background:#22306a;border:2px solid #3a4c8f}
-.ntrack .fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#3a63d8,#7b5ad8 60%,#ff9a5c);width:0}
+.ntrack .fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#5fb3ff,#ffd23f 25%,#ff9a5c 46%,#3a63d8 60%,#7b5ad8 90%,#ff9a5c);width:0}
 .ntrack i{position:absolute;top:-6px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--y);border:3px solid var(--ink);left:0}
 .ntrack em{position:absolute;top:-4px;width:6px;height:16px;margin-left:-3px;border-radius:3px;background:#ff4f7b;font-style:normal}
 .nlab{display:flex;justify-content:space-between;margin-top:6px;font:400 17px/1 VT323,monospace;color:#8fa0d6}
 .ncap{font:400 16px/1 VT323,monospace;color:#8fa0d6;margin-top:2px}
 .nnow{font:400 22px/1 VT323,monospace;color:var(--y);margin-bottom:6px}
+.night.day{color:var(--ink)}.night.day h2{color:var(--ink)}.night.day .kick{color:var(--ink)}.night.day .lead{color:#2c3d63}.night.day .nchips span{border-color:#2c3d63}.night.day .nnow{color:#8a3b00}.night.day .nlab,.night.day .ncap{color:#2c3d63}
+.night h2,.night .lead,.night .kick,.night .nnow,.night .nlab,.night .ncap{transition:color .5s}
+.stars{transition:opacity .4s}
+.pty-only{opacity:0;transition:opacity .4s}.night.pty .pty-only{opacity:1}
+.crw{opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}.crw.in{opacity:1;visibility:visible}
+.cht{animation:cht 2.4s steps(1) infinite}@keyframes cht{0%{opacity:1}50%{opacity:0}}
 .pulse{transform-box:fill-box;transform-origin:center;animation:npulse 1s ease-out infinite}
 @keyframes npulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.4);opacity:0}}
 .ringing{animation:ring .12s linear infinite}@keyframes ring{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
@@ -906,29 +915,31 @@ body{background:#1d1a2b}
 }
 @media (max-height:560px){.npin{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);padding:10px 14px 66px}.night .lead,.nchips{display:none}#nsv{max-height:calc(100svh - 130px)}}
 </style>
-<div class="mk" aria-hidden="true"></div><div class="chap" data-c="night" style="--z:8;--c:#0f1838"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#0f1838"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
-<section class="night" id="night" data-anim aria-label="Chapter 7: a night on call, from 22:00 to sunrise">
+<div class="mk" aria-hidden="true"></div><div class="chap" data-c="night" style="--z:8;--c:#bcdcf5"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#bcdcf5"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
+<section class="night" id="night" data-anim aria-label="Chapter 7: a full day on call, from morning through the night">
  <div class="npin">
   <svg class="stars" aria-hidden="true" width="100%" height="100%"><g id="stars" fill="#fff"></g></svg>
   <div class="ntx">
    <span class="kick rv">Chapter 7 &middot; Team Lead</span>
-   <h2 class="rv">The night shift never ends</h2>
+   <h2 class="rv">The work never ends</h2>
    <p class="lead rv">Plants do not stop at 6 pm, so neither does support. I lead the setup and operation of a 24x7 Global Support Team: building the organization, planning skill-based resource allocation, managing shift schedules, and keeping delivery seamless across technologies and regions.</p>
    <div class="nchips rv"><span>Team build-out</span><span>Skill-based allocation</span><span>Shift scheduling</span><span>Operational excellence</span><span>Multi-technology</span></div>
   </div>
   <div class="nsc">
-   <div class="nnow" id="nnow" aria-live="off">22:00 shift starts</div>
+   <div class="nnow" id="nnow" aria-live="off">07:00 morning shift. Coffee first.</div>
    <div class="hsw" id="nwrap" data-up="1"><div class="bub" role="status" aria-live="polite"></div>
-    <svg id="nsv" viewBox="0 0 900 640" aria-label="A support engineer's night: a wall clock, a window from night to sunrise, three monitors with a world map, tickets and a trend, a phone and coffee cups">
+    <svg id="nsv" viewBox="0 0 1100 640" aria-label="A support team's day and night: a wall clock, a window from morning to night, monitors with a world map, tickets and a trend, colleagues at the coffee machine, and the engineer who never leaves">
      <defs><linearGradient id="nskyG" x1="0" y1="0" x2="0" y2="1"><stop id="ns1" offset="0" stop-color="#0b1438"/><stop id="ns2" offset="1" stop-color="#2b2a6b"/></linearGradient><clipPath id="nwclip"><rect x="40" y="40" width="380" height="250" rx="14"/></clipPath><clipPath id="nmclip"><rect x="310" y="330" width="150" height="96"/></clipPath><clipPath id="ntclip"><rect id="ntcr" x="712" y="350" width="0" height="80"/></clipPath></defs>
-     <rect id="nwall" width="900" height="640" fill="#1b2550"/>
+     <rect id="nwall" width="1100" height="640" fill="#cfe0f5"/>
+     <g id="nparty" opacity="0"><path d="M440 18Q770 64 1092 18" fill="none" stroke="#1d1a2b" stroke-width="2.5"/><path d="M452 20.5l12 0-6 16Z" fill="#ff4f7b" stroke="#1d1a2b" stroke-width="1.5"/><path d="M492 25.5l12 0-6 16Z" fill="#ffd23f" stroke="#1d1a2b" stroke-width="1.5"/><path d="M532 29.7l12 0-6 16Z" fill="#46e88a" stroke="#1d1a2b" stroke-width="1.5"/><path d="M572 33.4l12 0-6 16Z" fill="#3fa7ff" stroke="#1d1a2b" stroke-width="1.5"/><path d="M612 36.3l12 0-6 16Z" fill="#ff8a1f" stroke="#1d1a2b" stroke-width="1.5"/><path d="M652 38.5l12 0-6 16Z" fill="#ff4f7b" stroke="#1d1a2b" stroke-width="1.5"/><path d="M692 40.0l12 0-6 16Z" fill="#ffd23f" stroke="#1d1a2b" stroke-width="1.5"/><path d="M732 40.8l12 0-6 16Z" fill="#46e88a" stroke="#1d1a2b" stroke-width="1.5"/><path d="M772 41.0l12 0-6 16Z" fill="#3fa7ff" stroke="#1d1a2b" stroke-width="1.5"/><path d="M812 40.4l12 0-6 16Z" fill="#ff8a1f" stroke="#1d1a2b" stroke-width="1.5"/><path d="M852 39.2l12 0-6 16Z" fill="#ff4f7b" stroke="#1d1a2b" stroke-width="1.5"/><path d="M892 37.2l12 0-6 16Z" fill="#ffd23f" stroke="#1d1a2b" stroke-width="1.5"/><path d="M932 34.6l12 0-6 16Z" fill="#46e88a" stroke="#1d1a2b" stroke-width="1.5"/><path d="M972 31.3l12 0-6 16Z" fill="#3fa7ff" stroke="#1d1a2b" stroke-width="1.5"/><path d="M1012 27.3l12 0-6 16Z" fill="#ff8a1f" stroke="#1d1a2b" stroke-width="1.5"/><path d="M1052 22.5l12 0-6 16Z" fill="#ff4f7b" stroke="#1d1a2b" stroke-width="1.5"/></g>
      <g clip-path="url(#nwclip)"><rect x="40" y="40" width="380" height="250" fill="url(#nskyG)"/><g id="nst"></g><g id="nmoon"><circle cx="0" cy="0" r="20" fill="#f4f1e0"/><circle cx="8" cy="-6" r="18" fill="url(#nskyG)"/></g><g id="nsun" opacity="0"><circle cx="230" cy="0" r="30" fill="#ffd23f"/><circle cx="230" cy="0" r="50" fill="#ffd23f" opacity=".3"/></g>
       <path d="M40 290V236h30v-20h24v34h20v-46h36v52h22v-30h30v20h26v-40h34v50h22v-26h30v30h24v-44h40v54h22V290Z" fill="#0a0f26"/><g id="nlit"></g></g>
      <rect x="40" y="40" width="380" height="250" rx="14" fill="none" stroke="#1d1a2b" stroke-width="6"/><path d="M230 40V290M40 165H420" stroke="#1d1a2b" stroke-width="5"/>
      <g class="hs" tabindex="0" role="button" aria-label="Wall clock" data-t="Wall clock" data-tip="Shift: 22:00 to 06:00 IST. Scroll and the clock moves with you."><circle cx="600" cy="120" r="58" fill="#fffdf6" stroke="#1d1a2b" stroke-width="5"/><g id="nticks"></g><line id="nhh" x1="600" y1="120" x2="600" y2="88" stroke="#1d1a2b" stroke-width="7" stroke-linecap="round"/><line id="nmh" x1="600" y1="120" x2="600" y2="74" stroke="#1d1a2b" stroke-width="4" stroke-linecap="round"/><circle cx="600" cy="120" r="6" fill="#ff4f7b" stroke="#1d1a2b" stroke-width="2"/><text x="600" y="160" text-anchor="middle" font-family="VT323" font-size="15" fill="#5b5870">IST</text></g>
      <rect x="700" y="160" width="170" height="10" fill="#6a4a8c" stroke="#1d1a2b" stroke-width="3"/><g stroke="#1d1a2b" stroke-width="2.5"><rect x="710" y="104" width="24" height="56" fill="#ff8a1f"/><rect x="736" y="96" width="24" height="64" fill="#3fa7ff"/><rect x="762" y="110" width="24" height="50" fill="#46e88a"/><rect x="790" y="100" width="24" height="60" fill="#ffd23f"/></g><g font-family="VT323" font-size="13" fill="#1d1a2b" text-anchor="middle"><text x="722" y="140">SOP</text><text x="748" y="140">P1</text><text x="774" y="140">KB</text><text x="802" y="140">ISA</text></g>
      <rect x="30" y="470" width="840" height="22" rx="4" fill="#6a4a8c" stroke="#1d1a2b" stroke-width="3"/><path d="M60 492v70M840 492v70" stroke="#1d1a2b" stroke-width="10" stroke-linecap="round"/>
-     <rect x="0" y="562" width="900" height="78" fill="#141b3c"/>
+     <rect id="nfloor" x="0" y="562" width="1100" height="78" fill="#9aa9c2"/>
+     <g><rect x="950" y="330" width="104" height="30" rx="6" fill="#fffdf6" stroke="#1d1a2b" stroke-width="2.5"/><text x="1002" y="351" text-anchor="middle" font-family="VT323,monospace" font-size="17" fill="#1d1a2b">COFFEE CORNER</text><rect x="905" y="470" width="190" height="92" rx="4" fill="#a67c52" stroke="#1d1a2b" stroke-width="3"/><path d="M905 500h190M1000 500v62" stroke="#7a5230" stroke-width="2.5"/><rect x="918" y="392" width="58" height="78" rx="7" fill="#2c3d63" stroke="#1d1a2b" stroke-width="3"/><rect x="928" y="402" width="38" height="14" rx="3" fill="#46e88a"/><rect x="938" y="426" width="18" height="8" rx="2" fill="#56657f"/><rect x="938" y="448" width="18" height="18" rx="3" fill="#fff" stroke="#1d1a2b" stroke-width="2"/><g id="ncake" class="pty-only"><rect x="992" y="446" width="44" height="24" rx="4" fill="#ffd9e6" stroke="#1d1a2b" stroke-width="2.5"/><path d="M992 454h44" stroke="#ff4f7b" stroke-width="3"/><path d="M1004 446v-10M1014 446v-10M1024 446v-10" stroke="#3fa7ff" stroke-width="3"/><circle class="blk" cx="1004" cy="433" r="3" fill="#ffb020"/><circle class="blk" cx="1014" cy="433" r="3" fill="#ffb020"/><circle class="blk" cx="1024" cy="433" r="3" fill="#ffb020"/></g></g>
      <path d="M378 446v24M586 446v24M782 446v24" stroke="#1d1a2b" stroke-width="10"/>
      <g class="hs" tabindex="0" role="button" aria-label="World map screen" data-t="World map" data-tip="While India sleeps, plants in other time zones are mid-shift. The shaded band is night."><rect x="300" y="318" width="170" height="128" rx="8" fill="#0b1428" stroke="#1d1a2b" stroke-width="4"/><g clip-path="url(#nmclip)"><rect x="310" y="330" width="150" height="96" fill="#10306b"/><path d="M318 360q14-12 30-4t20 18-8 20-24-4-18-30ZM372 346q20-6 34 4t10 24-20 10-20-14ZM420 372q16-8 30 4t2 26-22 2Z" fill="#1f6b5a"/><rect id="nterm" x="310" y="330" width="80" height="96" fill="#000" opacity=".45"/><g id="nalerts"></g></g><text x="314" y="442" font-family="VT323" font-size="13" fill="#9fd8ff">PLANTS ONLINE</text></g>
      <g class="hs" tabindex="0" role="button" aria-label="Ticket queue screen" data-t="Ticket queue" data-tip="Every ticket gets the same lifecycle: new, working, done, documented."><rect x="486" y="300" width="200" height="146" rx="8" fill="#0b1428" stroke="#1d1a2b" stroke-width="4"/><text x="498" y="322" font-family="VT323" font-size="17" fill="#9fd8ff">TICKETS</text><text id="nclk" x="674" y="322" text-anchor="end" font-family="VT323" font-size="17" fill="#ffd23f">22:00</text><g id="ntk"></g></g>
@@ -940,9 +951,9 @@ body{background:#1d1a2b}
      <g transform="translate(60 110)"><g id="op" tabindex="0" role="button" aria-label="Night shift engineer">
     <rect x="80" y="230" width="150" height="230" fill="transparent"/>
     <path d="M96 452V396H154M96 396V318" fill="none" stroke="#1d1a2b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M140 388H196V450" fill="none" stroke="#2f4b8f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M192 452h18" stroke="#1d1a2b" stroke-width="8" stroke-linecap="round"/>
-    <g transform="rotate(14 136 392)"><g class="brth"><rect x="114" y="304" width="44" height="90" rx="18" fill="#ff8a1f" stroke="#1d1a2b" stroke-width="3.5"/><path d="M115 346h42" stroke="#fff6c8" stroke-width="4"/></g></g>
+    <path d="M140 388H196V450" fill="none" stroke="#3a6bc4" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M190 452h20" stroke="#1d1a2b" stroke-width="10" stroke-linecap="round"/><path d="M190 452h20" stroke="#fffdf6" stroke-width="6" stroke-linecap="round"/>
+    <g transform="rotate(14 136 392)"><g class="brth"><rect x="112" y="302" width="48" height="96" rx="18" fill="#262636" stroke="#1d1a2b" stroke-width="3.5"/><path d="M130 336l-5 5 5 5M142 336l5 5-5 5" fill="none" stroke="#ffd23f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
     <path d="M156 328 L206 354" stroke="#c98d5f" stroke-width="11" stroke-linecap="round"/>
     <g class="hd">
      <circle cx="164" cy="282" r="20" fill="#c98d5f" stroke="#1d1a2b" stroke-width="3.5"/>
@@ -958,10 +969,11 @@ body{background:#1d1a2b}
     <g class="zz"><text x="190" y="256">z</text><text x="190" y="256">z</text><text x="190" y="256">Z</text></g>
     <text class="ex" x="184" y="250" font-family="Bungee,sans-serif" font-size="40" fill="#ffd23f" stroke="#1d1a2b" stroke-width="2">!</text>
    </g></g>
-     <g id="ncol" transform="translate(1000 0)" opacity="0" style="pointer-events:none"></g>
+     <g id="ncrew"></g>
+     <g id="ncol" transform="translate(1140 0)" opacity="0" style="pointer-events:none"></g>
     </svg>
    </div>
-   <div class="ntl" aria-hidden="true"><div class="ntrack"><span class="fill" id="nfill"></span><em style="left:17.5%"></em><em style="left:45%"></em><em style="left:72%"></em><i id="nmark"></i></div><div class="nlab"><span>22:00</span><span>00:00</span><span>02:00</span><span>04:00</span><span>06:00</span></div><div class="ncap">a typical night on call, illustrated</div></div>
+   <div class="ntl" aria-hidden="true"><div class="ntrack"><span class="fill" id="nfill"></span><em style="left:18%"></em><em style="left:33.3%"></em><em style="left:86.6%"></em><i id="nmark"></i></div><div class="nlab"><span>07:00</span><span>13:00</span><span>19:00</span><span>01:00</span><span>07:00</span></div><div class="ncap">a typical day on call, illustrated</div></div>
   </div>
  <div class="hw hsw" data-up="1"><div class="bub" role="status" aria-live="polite"></div>
    <i class="drop" style="--dx:calc(-316px + (100vw + 400px) * .44);animation-delay:2.8s"></i><i class="drop" style="--dx:calc(-316px + (100vw + 400px) * .64);animation-delay:6.8s"></i><i class="drop" style="--dx:calc(-316px + (100vw + 400px) * .84);animation-delay:10.8s"></i>
@@ -1454,14 +1466,15 @@ const $=id=>document.getElementById(id);
 const put=(id,h)=>{const e=$(id);if(e)e.innerHTML=h};
 const INK='#1d1a2b';
 /* cartoon worker: feet at (x,y) */
-const W=(x,y,o={})=>{const s=o.s||1,v=o.v||'#ff8a1f',sk=o.sk||'#c98d5f',pn=o.p||'#2f4b8f',hat=o.h||'#ffd23f',f=o.walk?' class="pp wk"':' class="pp"';
+const W=(x,y,o={})=>{const s=o.s||1,v=o.v||'#ff8a1f',sk=o.sk||'#c98d5f',pn=o.om?'#3a6bc4':(o.p||'#2f4b8f'),hat=o.h||'#ffd23f',f=o.walk?' class="pp wk"':' class="pp"';
  const tool=o.tool==='wrench'?'<path d="M17 -30l9 6" stroke="#8592a8" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="-23" r="4" fill="none" stroke="#8592a8" stroke-width="3"/>':o.tool==='tab'?'<rect x="14" y="-40" width="16" height="22" rx="3" fill="#2c3d63" stroke="'+INK+'" stroke-width="2.5"/><rect x="17" y="-37" width="10" height="12" fill="#46e88a"/>':o.tool==='clip'?'<rect x="13" y="-36" width="14" height="18" rx="2" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/>':o.tool==='mug'?'<rect x="15" y="-38" width="9" height="10" rx="2" fill="#fff" stroke="'+INK+'" stroke-width="2"/>':o.tool==='book'?'<rect x="12" y="-40" width="15" height="19" rx="2" fill="#46e88a" stroke="'+INK+'" stroke-width="2.5"/><path d="M15 -35h9" stroke="#fff" stroke-width="2"/>':o.tool==='scroll'?'<rect x="13" y="-36" width="18" height="7" rx="3.5" fill="#fff" stroke="'+INK+'" stroke-width="2"/><path d="M22 -36v7" stroke="#ff4f7b" stroke-width="2"/>':'';
- const legs=o.sit?'<path d="M-4 -26 L14 -24 L14 -4" fill="none" stroke="'+pn+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>':'<path class="lg1" d="M-4 -26 L-5 0" stroke="'+pn+'" stroke-width="7" stroke-linecap="round"/><path class="lg2" d="M4 -26 L5 0" stroke="'+pn+'" stroke-width="7" stroke-linecap="round"/>';
+ const shoe=(x,y)=>'<rect x="'+x+'" y="'+y+'" width="11" height="5.5" rx="2.7" fill="#fffdf6" stroke="'+INK+'" stroke-width="1.5"/>';
+ const legs=o.sit?'<path d="M-4 -26 L14 -24 L14 -4" fill="none" stroke="'+pn+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'+(o.om?shoe(11,-6):''):o.om?'<g class="lg1"><path d="M-4 -26 L-5 0" stroke="'+pn+'" stroke-width="7" stroke-linecap="round"/>'+shoe(-8,-2)+'</g><g class="lg2"><path d="M4 -26 L5 0" stroke="'+pn+'" stroke-width="7" stroke-linecap="round"/>'+shoe(2,-2)+'</g>':'<path class="lg1" d="M-4 -26 L-5 0" stroke="'+pn+'" stroke-width="7" stroke-linecap="round"/><path class="lg2" d="M4 -26 L5 0" stroke="'+pn+'" stroke-width="7" stroke-linecap="round"/>';
  const back=o.cross||o.point||o.trophy?'':'<path d="M-8 -46 L-14 -30" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>';
- const body='<rect x="-11" y="-53" width="22" height="30" rx="9" fill="'+v+'" stroke="'+INK+'" stroke-width="2.5"/>'+(o.tie?'<path d="M0 -52l-3 4 3 14 3-14Z" fill="#e0484f" stroke="'+INK+'" stroke-width="1.5"/>':'<path d="M-10 -39H10" stroke="#fff6c8" stroke-width="3"/>');
+ const body=o.om?'<path d="M-15 -51Q0 -57 15 -51L19 -39L12 -37V-21H-12V-37L-19 -39Z" fill="'+v+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M-3 -42l-3 3 3 3M3 -42l3 3-3 3" fill="none" stroke="#ffd23f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>':'<rect x="-11" y="-53" width="22" height="30" rx="9" fill="'+v+'" stroke="'+INK+'" stroke-width="2.5"/>'+(o.tie?'<path d="M0 -52l-3 4 3 14 3-14Z" fill="#e0484f" stroke="'+INK+'" stroke-width="1.5"/>':'<path d="M-10 -39H10" stroke="#fff6c8" stroke-width="3"/>');
  const arm=o.flag?'<g class="arm fg"><path d="M8 -47 L15 -66" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><path d="M16 -64V-108" stroke="'+INK+'" stroke-width="2.5" stroke-linecap="round"/><path d="M16 -108h24l-6 7 6 7H16Z" fill="#46e88a" stroke="'+INK+'" stroke-width="2"/></g>':o.wave?'<g class="arm wv"><path d="M8 -47 L20 -68" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><circle cx="21" cy="-71" r="4.5" fill="'+sk+'" stroke="'+INK+'" stroke-width="1.5"/></g>':o.trophy?'<path d="M-8 -46 L-11 -76M8 -47 L11 -76" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><g class="bob"><path d="M-12 -102h24v8a12 12 0 0 1-24 0Z" fill="#ffd23f" stroke="'+INK+'" stroke-width="2.5"/><path d="M-3 -86h6v4h-6Z" fill="#ff8a1f" stroke="'+INK+'" stroke-width="2"/><rect x="-8" y="-82" width="16" height="5" rx="1.5" fill="#2c3d63" stroke="'+INK+'" stroke-width="2"/></g>':o.cheer?'<g class="arm chr" style="animation-delay:'+(o.cd||0)+'s"><path d="M8 -47 L15 -70" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><rect x="9" y="-87" width="14" height="17" rx="3" fill="#ffb020" stroke="'+INK+'" stroke-width="2"/><path d="M9 -84q3-6 7-2q4-5 7 1v1h-14Z" fill="#fff" stroke="'+INK+'" stroke-width="1.5"/><path d="M23 -83q6 0 6 6t-6 5" fill="none" stroke="'+INK+'" stroke-width="2"/></g>':o.cross?'<path d="M-12 -42 L12 -37M-12 -37 L12 -42" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>':o.point?'<path d="M-8 -46 L-14 -30" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><path d="M8 -47 L26 -61" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>':'<g class="arm '+(o.arm||'')+'"><path d="M8 -47 L17 -31" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>'+tool+(o.tap?'<circle class="tap" cx="18" cy="-30" r="3.5" fill="'+sk+'" stroke="'+INK+'" stroke-width="1.5"/>':'')+'</g>';
  const top=o.topx?o.topx:o.head?'<path d="M-13 -62a13 13 0 0 1 26 0" fill="none" stroke="'+INK+'" stroke-width="3"/><rect x="9" y="-66" width="7" height="10" rx="3" fill="#ff4f7b" stroke="'+INK+'" stroke-width="2"/><path d="M14 -58q6 6 0 10" fill="none" stroke="'+INK+'" stroke-width="2"/>':o.hair?'<path d="M-10 -64a10 10 0 0 1 20 -2q-5-3-9 0q-6-4-11 2Z" fill="#2b2233" stroke="'+INK+'" stroke-width="2"/>':'<path d="M-11 -65a11 11 0 0 1 22 0Z" fill="'+hat+'" stroke="'+INK+'" stroke-width="2.5"/><rect x="-12" y="-67" width="28" height="4" rx="2" fill="'+hat+'" stroke="'+INK+'" stroke-width="2"/>';
- const head='<g'+(o.look?' class="look"':o.lookup?' class="lookup"':'')+'><circle cy="-63" r="10" fill="'+sk+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="4" cy="-64" r="1.7" fill="'+INK+'"/><path d="M3 -59q3 2 6 0" fill="none" stroke="'+INK+'" stroke-width="1.8" stroke-linecap="round"/>'+top+'<text class="exc" x="-5" y="-80" font-family="Bungee,Impact,sans-serif" font-size="17" fill="#ff2b4a" stroke="'+INK+'" stroke-width="1.2">!</text><path class="swt" d="M-13 -71q3 5 0 7q-3-2 0-7Z" fill="#9fd8ff" stroke="'+INK+'" stroke-width="1"/></g>';
+ const head='<g'+(o.look?' class="look"':o.lookup?' class="lookup"':'')+'><circle cy="-63" r="10" fill="'+sk+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="4" cy="-64" r="1.7" fill="'+INK+'"/><path d="M3 -59q3 2 6 0" fill="none" stroke="'+INK+'" stroke-width="1.8" stroke-linecap="round"/>'+top+(o.om&&!o.hair&&!o.topx?'<rect x="-1" y="-67" width="13" height="6" rx="2.6" fill="#9fd8ffd0" stroke="'+INK+'" stroke-width="1.3"/>':'')+'<text class="exc" x="-5" y="-80" font-family="Bungee,Impact,sans-serif" font-size="17" fill="#ff2b4a" stroke="'+INK+'" stroke-width="1.2">!</text><path class="swt" d="M-13 -71q3 5 0 7q-3-2 0-7Z" fill="#9fd8ff" stroke="'+INK+'" stroke-width="1"/></g>';
  return '<g transform="translate('+x+' '+y+') scale('+s+')"><g'+f+'>'+legs+'<g class="ub">'+back+(o.behind||'')+body+arm+head+'</g></g></g>'};
 const H=(t,tip,inner)=>'<g class="hs" tabindex="0" role="button" aria-label="'+t+'" data-t="'+t+'" data-tip="'+tip+'">'+inner+'</g>';
 /* robot arms that do a job: two-link arms posed by inverse kinematics, keyframes built once */
@@ -1551,11 +1564,11 @@ const clk=()=>{$('clk').textContent='IST '+tz({hour:'2-digit',minute:'2-digit'})
 
 /* chapter 1: the kid grows up on the way to the degree */
 const GRADCAP='<path d="M-10 -64a10 10 0 0 1 20 -2q-5-3-9 0q-6-4-11 2Z" fill="#2b2233" stroke="'+INK+'" stroke-width="2"/><path d="M-16 -72L0 -78L16 -72L0 -66Z" fill="#1d1a2b" stroke="#fff" stroke-width="1.5"/><path d="M12 -72v10" stroke="#ffd23f" stroke-width="2.5"/><circle cx="12" cy="-61" r="2.5" fill="#ffd23f"/>';
-put('kidsvg','<g class="v on">'+W(0,0,{walk:1,s:.74,v:'#3fa7ff',hair:1,behind:'<rect x="-21" y="-53" width="12" height="24" rx="5" fill="#ff4f7b" stroke="'+INK+'" stroke-width="2.5"/>'})+'</g><g class="v">'+W(0,0,{walk:1,s:.88,v:'#46e88a',hair:1,tool:'book'})+'</g><g class="gf"><g transform="translate(21 0) scale(-.94 .94)"><path d="M-4 -26 L-5 0M4 -26 L5 0" stroke="#6c3cf0" stroke-width="7" stroke-linecap="round"/><path d="M-11 -50q11-6 22 0l6 30h-34Z" fill="#ff8fb8" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M-12 -60q-4 14 0 22" fill="none" stroke="#2b2233" stroke-width="6" stroke-linecap="round"/><circle cy="-63" r="10" fill="#d9a273" stroke="'+INK+'" stroke-width="2.5"/><circle cx="4" cy="-64" r="1.7" fill="'+INK+'"/><path d="M2 -58q4 4 8 0" fill="#fff" stroke="'+INK+'" stroke-width="1.6"/><circle cx="7" cy="-59" r="2.2" fill="#ff8fb8" opacity=".8"/><path d="M-11 -62a11 11 0 0 1 22 -3v4q-3-6-10-6q-8 0-12 9Z" fill="#2b2233" stroke="'+INK+'" stroke-width="2"/></g></g><g class="v">'+W(0,0,{walk:1,s:1,v:'#2c3d63',hair:1,tool:'scroll',topx:GRADCAP})+'</g><g class="gfa"><path d="M14 -46Q4 -57 -9 -50" fill="none" stroke="#d9a273" stroke-width="6" stroke-linecap="round"/><circle cx="-10" cy="-50" r="4" fill="#d9a273" stroke="'+INK+'" stroke-width="1.5"/><path class="hrt" d="M10 -86c-3-5-10-2-8 3l8 7 8-7c2-5-5-8-8-3Z" fill="#ff4f7b" stroke="'+INK+'" stroke-width="1.5"/></g><circle class="poof" cx="0" cy="-40" r="34" fill="none" stroke="#ffd23f" stroke-width="4" style="transform-box:fill-box;transform-origin:center"/>');
+put('kidsvg','<g class="v on">'+W(0,0,{walk:1,s:.74,v:'#3fa7ff',hair:1,behind:'<rect x="-21" y="-53" width="12" height="24" rx="5" fill="#ff4f7b" stroke="'+INK+'" stroke-width="2.5"/>'})+'</g><g class="v">'+W(0,0,{walk:1,s:.88,v:'#46e88a',hair:1,tool:'book'})+'</g><g class="gf"><g transform="translate(21 0) scale(-.94 .94)"><path d="M-4 -26 L-5 0M4 -26 L5 0" stroke="#6c3cf0" stroke-width="7" stroke-linecap="round"/><path d="M-11 -50q11-6 22 0l6 30h-34Z" fill="#ff8fb8" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M-12 -60q-4 14 0 22" fill="none" stroke="#2b2233" stroke-width="6" stroke-linecap="round"/><circle cy="-63" r="10" fill="#d9a273" stroke="'+INK+'" stroke-width="2.5"/><circle cx="4" cy="-64" r="1.7" fill="'+INK+'"/><path d="M2 -58q4 4 8 0" fill="#fff" stroke="'+INK+'" stroke-width="1.6"/><circle cx="7" cy="-59" r="2.2" fill="#ff8fb8" opacity=".8"/><path d="M-11 -62a11 11 0 0 1 22 -3v4q-3-6-10-6q-8 0-12 9Z" fill="#2b2233" stroke="'+INK+'" stroke-width="2"/></g></g><g class="v">'+W(0,0,{walk:1,s:1,v:'#2c3d63',hair:1,tool:'scroll',topx:GRADCAP})+'</g><g class="gfa"><path d="M14 -46Q4 -57 -9 -50" fill="none" stroke="#d9a273" stroke-width="6" stroke-linecap="round"/><circle cx="-10" cy="-50" r="4" fill="#d9a273" stroke="'+INK+'" stroke-width="1.5"/><path class="hrt" d="M10 -86c-3-5-10-2-8 3l8 7 8-7c2-5-5-8-8-3Z" fill="#ff4f7b" stroke="'+INK+'" stroke-width="1.5"/></g><g class="v">'+W(0,0,{walk:1,s:1,om:1,v:'#262636',tool:'tab',behind:'<rect x="-21" y="-53" width="12" height="24" rx="5" fill="#3fa7ff" stroke="'+INK+'" stroke-width="2.5"/>'})+'</g><circle class="poof" cx="0" cy="-40" r="34" fill="none" stroke="#ffd23f" stroke-width="4" style="transform-box:fill-box;transform-origin:center"/>');
 const sparkS=$('spark'),jsc=$('jscene'),kid=$('kid'),kidV=[...kid.querySelectorAll('.v')],jcs=[...document.querySelectorAll('.jc')],blds=[...document.querySelectorAll('.bld')];let kv=-1,kx=-1,kT=0;
-const kidFrame=vh=>{const r=jsc.getBoundingClientRect();if(r.bottom<-80||r.top>vh+80)return;const sr=sparkS.getBoundingClientRect(),sp=Math.min(1,Math.max(0,-sr.top/Math.max(1,sr.height-vh))),q=Math.min(1,Math.max(0,(sp-.05)/.68));const x=r.width*(1/6+q*4/6)-kid.offsetWidth/2;
+const kidFrame=vh=>{const r=jsc.getBoundingClientRect();if(r.bottom<-80||r.top>vh+80)return;const sr=sparkS.getBoundingClientRect(),sp=Math.min(1,Math.max(0,-sr.top/Math.max(1,sr.height-vh))),q=Math.min(1,Math.max(0,(sp-.05)/.57)),out=Math.min(1,Math.max(0,(sp-.8)/.17));const x=r.width*(1/6+q*4/6+out*.36)-kid.offsetWidth/2;
  if(Math.abs(x-kx)>.5){kx=x;kid.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';kid.classList.remove('still');clearTimeout(kT);kT=setTimeout(()=>kid.classList.add('still'),160)}
- const v=q<.47?0:q<.97?1:2;if(v!==kv){if(kv>=0){kid.classList.remove('pf');void kid.offsetWidth;kid.classList.add('pf')}kv=v;kidV.forEach((g,i)=>g.classList.toggle('on',i===v));jcs.forEach((c,i)=>c.classList.toggle('on',i===v));blds.forEach((b,i)=>b.classList.toggle('on',i===v));famSet(v===2)}};
+ const v=q<.47?0:q<.97?1:sp<.8?2:3;if(v!==kv){if(kv>=0){kid.classList.remove('pf');void kid.offsetWidth;kid.classList.add('pf')}const was=kv;kv=v;kidV.forEach((g,i)=>g.classList.toggle('on',i===v));jcs.forEach((c,i)=>c.classList.toggle('on',i===Math.min(v,2)));blds.forEach((b,i)=>b.classList.toggle('on',i===Math.min(v,2)));famSet(v>=2);kid.classList.toggle('hug',v===2);fam.classList.toggle('left',v===3);$('pws').classList.toggle('on',v>=2);if(v===3&&was===2&&window.GUIDE_)GUIDE_.speak('2024: off to work','Degree done. Hard hat on, straight into the professional world.')}};
 /* chapter 1: the family turns up for graduation */
 {const P=(o)=>{const sk=o.sk||'#c98d5f',v=o.v,S='stroke="'+INK+'"';
  const legs='<path d="M-4 -26 L-5 0" stroke="'+(o.p||'#2f4b8f')+'" stroke-width="7" stroke-linecap="round"/><path d="M4 -26 L5 0" stroke="'+(o.p||'#2f4b8f')+'" stroke-width="7" stroke-linecap="round"/>';
@@ -1574,6 +1587,7 @@ const kidFrame=vh=>{const r=jsc.getBoundingClientRect();if(r.bottom<-80||r.top>v
   P({x:-86,s:.82,v:'#ff4f7b',p:'#ff4f7b',dress:1,drape:'#ffd23f',hair:'long',act:'clap',d:0})+
   P({x:-55,s:.9,v:'#3fa7ff',hair:'short',act:'cheer',jump:1,d:.15})+
   P({x:74,s:.76,v:'#ffd23f',p:'#ff8a1f',dress:1,hair:'tails',act:'cheer',jump:1,flip:1,d:.3})+
+  '<g class="gfw">'+P({x:22,s:.86,v:'#ff8fb8',p:'#6c3cf0',dress:1,hair:'long',sk:'#d9a273',act:'cheer',d:0})+'</g>'+
   (()=>{const C=['#ffd23f','#ff4f7b','#46e88a','#3fa7ff','#ff8a1f','#fff'];return [[-96,-200,0],[16,-252,.45],[104,-186,.9],[-28,-168,1.3]].map(([x,y,d],k)=>{let r='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180;r+='<path d="M'+(Math.sin(a)*9).toFixed(1)+' '+(-Math.cos(a)*9).toFixed(1)+'L'+(Math.sin(a)*40).toFixed(1)+' '+(-Math.cos(a)*40).toFixed(1)+'" stroke="'+C[(i+k)%6]+'" stroke-width="4" stroke-linecap="round"/><circle cx="'+(Math.sin(a+.26)*49).toFixed(1)+'" cy="'+(-Math.cos(a+.26)*49).toFixed(1)+'" r="2.8" fill="'+C[(i+k+2)%6]+'"/>'}
    return '<g class="fw" transform="translate('+x+' '+y+')" style="--d:'+d+'s"><path class="tr" d="M0 '+(-y-20)+'V0" stroke="#fff6c8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 7" pathLength="100"/><g class="rays">'+r+'</g></g>'}).join('')})());}
 const fam=$('fam');let famOn=false,famT=0;
@@ -1588,7 +1602,7 @@ const celebrate=()=>{try{if(!actx||!opened||!MUSIC.on()||document.hidden)return;
  [0,.45,.9,1.3,1.8,2.25].forEach(d=>{const t=t0+d,w=c.createOscillator(),wg=c.createGain();w.type='sine';w.frequency.setValueAtTime(700,t);w.frequency.exponentialRampToValueAtTime(1900,t+.5);wg.gain.setValueAtTime(0,t);wg.gain.linearRampToValueAtTime(.025,t+.08);wg.gain.linearRampToValueAtTime(0,t+.52);w.connect(wg);wg.connect(out);w.start(t);w.stop(t+.55);
   const g=src(boomB,t+.54,240,.8,.55,'lowpass');g.gain.setValueAtTime(.55,t+.54);g.gain.exponentialRampToValueAtTime(.001,t+1.4);
   for(let k=0;k<9;k++)src(clap,t+.62+Math.random()*.45,3000+Math.random()*2500,2,.07)})}catch(e){}};
-const famSet=on=>{if(on===famOn)return;famOn=on;fam.classList.toggle('on',on);kid.classList.toggle('hug',on);if(on&&Date.now()-famT>6000){famT=Date.now();celebrate()}};
+const famSet=on=>{if(on===famOn)return;famOn=on;fam.classList.toggle('on',on);if(on&&Date.now()-famT>6000){famT=Date.now();celebrate()}};
 
 /* chapter 2 typing + counter */
 const code=[['k','def '],['','recommend(song):\n'],['c','  # decision tree, 2022\n'],['','  return model.predict(song)\n\n'],['k','module '],['','counter16(clk, q);\n'],['','  always @(posedge clk)\n'],['','    q <= q + 1;\n'],['k','endmodule']];
@@ -1791,7 +1805,7 @@ const FL=(()=>{
   '<g transform="translate(-80 270) scale(.76)"><path d="M1250 1300V470Q1250 420 1300 420H1520Q1570 420 1570 470V1300Z" fill="#2c3d63" stroke="#1d1a2b" stroke-width="5"/>'+
   '<rect x="1300" y="436" width="220" height="50" rx="14" fill="#f4f6fa" stroke="#1d1a2b" stroke-width="3"/></g>'+
   '<rect x="772" y="770" width="64" height="22" rx="8" fill="#46566f" stroke="#1d1a2b" stroke-width="3"/>'+
-  '<g id="omseat"><g transform="translate(1740 0) scale(-1 1)">'+H('Om','Om says Hi!',W(870,840,{s:3,sit:1,hair:1,v:'#ff8a1f',sk:'#c98d5f',wave:1,behind:'<rect x="-22" y="-54" width="13" height="26" rx="5" fill="#3fa7ff" stroke="'+INK+'" stroke-width="2.5"/>'}))+'</g></g>'+
+  '<g id="omseat"><g transform="translate(1740 0) scale(-1 1)">'+H('Om','Om says Hi!',W(870,840,{s:3,sit:1,hair:1,om:1,v:'#262636',sk:'#c98d5f',wave:1,behind:'<rect x="-22" y="-54" width="13" height="26" rx="5" fill="#3fa7ff" stroke="'+INK+'" stroke-width="2.5"/>'}))+'</g></g>'+
   '<rect id="fdim" x="-1600" y="-700" width="4200" height="2400" fill="#0b1020" opacity="0" pointer-events="none"/>'+
   '<path id="frl" d="M850 150L760 640H990L890 150Z" fill="#fff3c4" opacity="0" pointer-events="none"/>';
  {const om=svg.querySelector('#omseat .hs');if(om)om.dataset.t=''}
@@ -1822,9 +1836,9 @@ const FL=(()=>{
   const on=p<.16||p>.9;if(belt!==on){if(belt!==null)chime();belt=on;fbelt.setAttribute('opacity',on?1:.25)}};
  return{frame}
 })();
-/* chapter 6: a night on call, 22:00 to sunrise, driven by scroll */
+/* chapter 7: the work never ends. One day on call, 07:00 to 07:00, driven by scroll */
 const NT=(()=>{
- const sec=$('night'),q=id=>$(id);
+ const sec=$('night'),pin=sec.querySelector('.npin'),q=id=>$(id);
  let st='';let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
  for(let i=0;i<(innerWidth<700?30:60);i++)st+='<circle cx="'+(rnd()*100).toFixed(1)+'%" cy="'+(rnd()*100).toFixed(1)+'%" r="'+(rnd()*1.5+.5).toFixed(1)+'"'+(i%4?'':' class="tw"')+'/>';
  put('stars',st);
@@ -1833,38 +1847,55 @@ const NT=(()=>{
  let tk='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180;tk+='<line x1="'+(600+Math.sin(a)*48).toFixed(1)+'" y1="'+(120-Math.cos(a)*48).toFixed(1)+'" x2="'+(600+Math.sin(a)*(i%3?42:38)).toFixed(1)+'" y2="'+(120-Math.cos(a)*(i%3?42:38)).toFixed(1)+'" stroke="#1d1a2b" stroke-width="'+(i%3?2:4)+'"/>'}put('nticks',tk);
  put('ncups',[44,72,100,128].map((x,i)=>'<g class="cup" data-i="'+i+'" opacity="0"><rect x="'+x+'" y="448" width="22" height="22" rx="4" fill="'+['#fff','#ff8a1f','#3fa7ff','#46e88a'][i]+'" stroke="#1d1a2b" stroke-width="2.5"/><path d="M'+(x+22)+' 453q8 0 8 7t-8 6" fill="none" stroke="#1d1a2b" stroke-width="2.5"/></g>').join(''));
  put('nalerts',[[336,362],[392,352],[438,384]].map(([x,y],i)=>'<g id="na'+i+'" opacity="0"><circle class="pulse" cx="'+x+'" cy="'+y+'" r="5" fill="none" stroke="#ff4f7b" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#ff4f7b"/></g>').join(''));
- const T=[['PLC comms lost',.14,.2,.3],['SQL report slow',.36,.4,.48],['ERP queue stuck',.72,.76,.86]];
+ /* tickets: [label, alert, working, done] in hours from 07:00 */
+ const T=[['PLC comms lost',11.33,11.6,12.4],['SQL report slow',15,15.3,15.9],['ERP queue stuck',27.78,27.95,28.9]];
  put('ntk',T.map(([t],i)=>'<g id="nt'+i+'" opacity="0"><rect x="496" y="'+(332+i*36)+'" width="180" height="30" rx="5" fill="#13203a" stroke="#22306a" stroke-width="2"/><text x="504" y="'+(352+i*36)+'" font-family="VT323" font-size="14" fill="#eaf2ff">'+t+'</text><rect id="nts'+i+'" x="628" y="'+(337+i*36)+'" width="44" height="20" rx="4" fill="#ff4f7b"/><text id="ntt'+i+'" x="650" y="'+(351+i*36)+'" text-anchor="middle" font-family="VT323" font-size="13" fill="#1d1a2b">NEW</text></g>').join(''));
  put('ncol',W(0,592,{v:'#3fa7ff',sk:'#8d5a3b',tool:'mug',walk:1,s:2.2}));
- const ns1=q('ns1'),ns2=q('ns2'),nwall=q('nwall'),nst=q('nst'),nmoon=q('nmoon'),nsun=q('nsun'),nhh=q('nhh'),nmh=q('nmh'),nterm=q('nterm'),ntcr=q('ntcr'),nnote=q('nnote'),nph=q('nph'),nring=q('nring'),ncol=q('ncol'),nclk=q('nclk'),nnow=q('nnow'),nmark=q('nmark'),nfill=q('nfill');
+ /* the crew: colleagues working, talking and celebrating through the day, a night colleague after dark */
+ const M=(x,svg)=>'<g transform="translate('+(2*x)+' 0) scale(-1 1)">'+svg+'</g>';
+ const chat=(x,y,t,d)=>'<g class="cht" style="animation-delay:'+d+'s"><rect x="'+(x-30)+'" y="'+(y-22)+'" width="60" height="26" rx="10" fill="#fff" stroke="#1d1a2b" stroke-width="2.5"/><path d="M'+(x-6)+' '+(y+4)+'l-2 9 10-9" fill="#fff" stroke="#1d1a2b" stroke-width="2.5" stroke-linejoin="round"/><text x="'+x+'" y="'+(y-4)+'" text-anchor="middle" font-family="VT323,monospace" font-size="18" fill="#1d1a2b">'+t+'</text></g>';
+ put('ncrew',
+  H('Developer','Reviewing the line OEE on a tablet. Has opinions about indentation.','<g class="crw" id="cw-dev">'+M(882,W(882,596,{s:2.1,v:'#46e88a',sk:'#8d5a3b',tool:'tab',look:1}))+'</g>')+
+  H('Night shift colleague','Headset on, tickets open, snacks hidden in the drawer. Takes over at 18:30.','<g class="crw" id="cw-night">'+M(882,W(882,596,{s:2.1,v:'#3fa7ff',sk:'#c98d5f',head:1,tool:'tab'}))+'</g>')+
+  H('Colleagues at the coffee machine','Talking cricket, plant uptime and who took the last biscuit, roughly in that order.','<g class="crw" id="cw-a">'+W(952,598,{s:2,v:'#ffd23f',sk:'#8d5a3b',tool:'mug'})+chat(968,428,'...',0)+'</g><g class="crw" id="cw-b">'+M(1052,W(1052,598,{s:2,v:'#ff4f7b',sk:'#c98d5f',hair:1,tool:'mug'}))+chat(1036,420,'haha',1.2)+'</g>')+
+  H('Stand-up','Ten minutes, three priorities, one bad joke. The same order every day.','<g class="crw" id="cw-c">'+M(520,W(520,598,{s:2,v:'#ff8a1f',sk:'#c98d5f',point:1}))+chat(500,414,'plan?',.4)+'</g>'));
+ const ns1=q('ns1'),ns2=q('ns2'),nwall=q('nwall'),nfloor=q('nfloor'),nst=q('nst'),nlit=q('nlit'),nmoon=q('nmoon'),nsun=q('nsun'),nhh=q('nhh'),nmh=q('nmh'),nterm=q('nterm'),ntcr=q('ntcr'),nnote=q('nnote'),nph=q('nph'),nring=q('nring'),ncol=q('ncol'),nclk=q('nclk'),nnow=q('nnow'),nmark=q('nmark'),nfill=q('nfill'),npty=q('nparty'),stars=sec.querySelector('.stars');
+ const crew={dev:q('cw-dev'),night:q('cw-night'),a:q('cw-a'),b:q('cw-b'),c:q('cw-c')};
  const cups=[...document.querySelectorAll('#ncups .cup')],alerts=[0,1,2].map(i=>q('na'+i)),tks=[0,1,2].map(i=>[q('nt'+i),q('nts'+i),q('ntt'+i)]);
- const K=[[0,'#0b1438','#25285e','#1b2550'],[.5,'#060b24','#151a44','#172046'],[.84,'#1b1d4f','#5a3d7a','#22305a'],[.93,'#ff8a5c','#ffd8a8','#3a4a7a'],[1,'#8fd3ff','#ffe9c4','#4a5f94']];
- const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')'};
+ /* [hour, sky top, sky bottom, wall, page] */
+ const K=[[7,'#9fd8ff','#ffe9c4','#cfe0f5','#bcdcf5'],[12,'#5fb3ff','#cfeaff','#d6e6f7','#c9e2f7'],[17.3,'#ff9a5c','#ffd8a8','#c8c4e0','#a9b8dc'],[19.4,'#3b2a6b','#ff8a5c','#3a4a7a','#33406e'],[21,'#0b1438','#25285e','#1b2550','#0f1838'],[27,'#060b24','#151a44','#172046','#0b1230'],[29.4,'#1b1d4f','#5a3d7a','#22305a','#1a2450'],[30.3,'#ff8a5c','#ffd8a8','#3a4a7a','#5a6fa8'],[31,'#9fd8ff','#ffe9c4','#cfe0f5','#bcdcf5']];
+ const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const mixA=(a,b,t)=>{const A=hx(a),B=hx(b);return A.map((v,i)=>Math.round(v+(B[i]-v)*t))};const rgb=c=>'rgb('+c.join(',')+')';
  const cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
  const fmt=h=>{const H=Math.floor(h)%24,M=Math.floor((h%1)*60);return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0')};
- const NOW=[[0,'22:00 shift starts, handover read'],[.14,'23:07 alert: line stop'],[.3,'00:24 fixed, line running'],[.36,'00:53 report job slow'],[.48,'01:50 query tuned'],[.54,'02:19 quiet. very quiet'],[.7,'03:47 the phone rings'],[.86,'04:53 interface back, queue drained'],[.9,'05:12 first light'],[.96,'05:41 handover to day shift']];
- let lastP=-1,rang=false,pokeUntil=0,lull=false;
- const ringSnd=()=>{try{if(!actx||!opened)return;const t=actx.currentTime;for(let k=0;k<6;k++){const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=k%2?660:880;g.gain.setValueAtTime(0,t+k*.09);g.gain.linearRampToValueAtTime(.025,t+k*.09+.01);g.gain.linearRampToValueAtTime(0,t+k*.09+.08);o.connect(g);g.connect(actx.destination);o.start(t+k*.09);o.stop(t+k*.09+.09)}}catch(e){}};
+ const NOW=[[7,'07:00 morning shift. Coffee first.'],[8.5,'08:30 the team rolls in'],[10,'10:00 stand-up: plans, priorities, one bad joke'],[11.33,'11:20 alert: PLC comms lost'],[12.4,'12:24 fixed. Line running.'],[13,'13:00 lunch and a cricket debate'],[15,'15:00 report job slow: SQL'],[15.9,'15:54 query tuned'],[16,'16:00 birthday cake on the shop floor!'],[17.25,'17:15 back to work'],[18.5,'18:30 handover to the night shift'],[21,'21:00 night shift. Quiet, mostly.'],[25.5,'01:30 very, very quiet'],[27.78,'03:47 the phone rings'],[28.9,'04:54 interface back, queue drained'],[30,'06:00 first light'],[30.5,'06:30 morning crew is back. Handover.']];
+ let lastP=-1,rang=false,pokeUntil=0,lull=false,dayMode=null;
+ const ringSnd=()=>{try{if(!actx||!opened||(window.MUSIC_&&!MUSIC_.on()))return;const t=actx.currentTime;for(let k=0;k<6;k++){const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=k%2?660:880;g.gain.setValueAtTime(0,t+k*.09);g.gain.linearRampToValueAtTime(.025,t+k*.09+.01);g.gain.linearRampToValueAtTime(0,t+k*.09+.08);o.connect(g);g.connect(actx.destination);o.start(t+k*.09);o.stop(t+k*.09+.09)}}catch(e){}};
  const opState=()=>{const awake=!lull||Date.now()<pokeUntil||document.body.classList.contains('panic');op.classList.toggle('awake',awake)};
+ const show=(e,on)=>{if(e&&e._on!==on){e._on=on;e.classList.toggle('in',on)}};
  const frame=(vh,force)=>{const r=sec.getBoundingClientRect();if(!force&&(r.bottom<0||r.top>vh))return;const p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));if(!force&&Math.abs(p-lastP)<.0004)return;lastP=p;
-  const h=22+p*8;
-  let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const a=K[i],b=K[i+1],t=cl(p,a[0],b[0]);ns1.setAttribute('stop-color',mix(a[1],b[1],t));ns2.setAttribute('stop-color',mix(a[2],b[2],t));nwall.setAttribute('fill',mix(a[3],b[3],t));
-  nst.setAttribute('opacity',(1-cl(p,.86,.95)).toFixed(2));
-  nmoon.setAttribute('transform','translate('+(380-p*300).toFixed(1)+' '+(90+Math.pow(p-.45,2)*260).toFixed(1)+')');nmoon.setAttribute('opacity',(1-cl(p,.88,.94)).toFixed(2));
-  nsun.setAttribute('opacity',cl(p,.9,.95).toFixed(2));nsun.setAttribute('transform','translate(0 '+(300-cl(p,.9,1)*150).toFixed(1)+')');
-  const mins=h*60;nmh.setAttribute('transform','rotate('+((mins%60)*6).toFixed(1)+' 600 120)');nhh.setAttribute('transform','rotate('+(((h%12)*30)).toFixed(1)+' 600 120)');
-  nterm.setAttribute('x',(310+150-((p*150+40)%230)).toFixed(1));
-  ntcr.setAttribute('width',(p*140).toFixed(1));
-  nclk.textContent=fmt(h);
-  let n=NOW[0][1];for(const[k,v]of NOW)if(p>=k)n=v;if(nnow.textContent!==n)nnow.textContent=n;
+  const h=7+p*24,hh=h%24;
+  let i=0;while(i<K.length-2&&h>K[i+1][0])i++;const a=K[i],b=K[i+1],t=cl(h,a[0],b[0]);
+  ns1.setAttribute('stop-color',rgb(mixA(a[1],b[1],t)));ns2.setAttribute('stop-color',rgb(mixA(a[2],b[2],t)));nwall.setAttribute('fill',rgb(mixA(a[3],b[3],t)));
+  const bg=mixA(a[4],b[4],t);pin.style.background=rgb(bg);const lum=(bg[0]*.299+bg[1]*.587+bg[2]*.114)/255,day=lum>.5;if(day!==dayMode){dayMode=day;sec.classList.toggle('day',day)}
+  nfloor.setAttribute('fill',day?'#9aa9c2':'#141b3c');
+  const night=Math.max(cl(h,19.2,21),0)*(1-cl(h,29.6,30.6));stars.style.opacity=night.toFixed(2);nst.setAttribute('opacity',night.toFixed(2));nlit.setAttribute('opacity',(.25+night*.75).toFixed(2));
+  const sv=hh>=6.3&&hh<=19;const sp=cl(hh,6.3,19);nsun.setAttribute('opacity',sv?1:0);nsun.setAttribute('transform','translate('+(60+sp*340).toFixed(1)+' '+(275-Math.sin(Math.PI*sp)*205).toFixed(1)+')');
+  const mt=((hh-19.3+24)%24)/10.6,mv=mt<=1;nmoon.setAttribute('opacity',mv?(1-cl(mt,.92,1))*cl(mt,0,.06):0);nmoon.setAttribute('transform','translate('+(390-mt*320).toFixed(1)+' '+(95+Math.pow(mt-.5,2)*300).toFixed(1)+')');
+  nmh.setAttribute('transform','rotate('+(((h*60)%60)*6).toFixed(1)+' 600 120)');nhh.setAttribute('transform','rotate('+((hh%12)*30).toFixed(1)+' 600 120)');
+  nterm.setAttribute('x',(310+150-((p*150+40)%230)).toFixed(1));ntcr.setAttribute('width',(p*140).toFixed(1));nclk.textContent=fmt(h);
+  let n=NOW[0][1];for(const[k,v]of NOW)if(h>=k)n=v;if(nnow.textContent!==n)nnow.textContent=n;
   nmark.style.left=(p*100).toFixed(2)+'%';nfill.style.width=(p*100).toFixed(2)+'%';
-  T.forEach(([,s0,s1,s2],j)=>{const[g,pill,tx]=tks[j];g.setAttribute('opacity',p>=s0?1:0);const stt=p>=s2?['DONE','#46e88a']:p>=s1?['WORK','#ffb020']:['NEW','#ff4f7b'];if(tx.textContent!==stt[0]){tx.textContent=stt[0];pill.setAttribute('fill',stt[1])}alerts[j].setAttribute('opacity',p>=s0&&p<s2?1:0)});
-  const nc=1+(p>.25)+(p>.5)+(p>.8);cups.forEach((c,k)=>c.setAttribute('opacity',k<nc?1:0));
-  const ringing=p>=.7&&p<.745;nph.classList.toggle('ringing',ringing);nring.setAttribute('opacity',ringing?1:0);
-  if(ringing&&!rang){rang=true;ringSnd();op.classList.add('startle');setTimeout(()=>op.classList.remove('startle'),1400)}if(p<.66)rang=false;
-  lull=p>=.54&&p<.7;opState();
-  nnote.setAttribute('opacity',cl(p,.95,.98).toFixed(2));
-  ncol.setAttribute('opacity',p>.9?1:0);ncol.setAttribute('transform','translate('+(1000-cl(p,.9,.99)*240).toFixed(1)+' 0)');ncol.firstChild&&ncol.querySelector('.pp').classList.toggle('wk',p<.99)};
+  T.forEach(([,s0,s1,s2],j)=>{const[g,pill,tx]=tks[j];g.setAttribute('opacity',h>=s0?1:0);const stt=h>=s2?['DONE','#46e88a']:h>=s1?['WORK','#ffb020']:['NEW','#ff4f7b'];if(tx.textContent!==stt[0]){tx.textContent=stt[0];pill.setAttribute('fill',stt[1])}alerts[j].setAttribute('opacity',h>=s0&&h<s2?1:0)});
+  const nc=1+(h>10)+(h>14.5)+(h>23);cups.forEach((c,k)=>c.setAttribute('opacity',k<nc?1:0));
+  const party=h>=16&&h<17.25;
+  show(crew.dev,h>=8.5&&h<18.5&&!(h>=13&&h<14.1)&&!party);show(crew.night,h>=18.5&&h<30.5);
+  show(crew.a,(h>=8.5&&h<9.6)||(h>=13&&h<14.1)||party);show(crew.b,(h>=8.6&&h<9.6)||(h>=13&&h<14.1)||party);show(crew.c,h>=10&&h<11);
+  npty.setAttribute('opacity',party?1:0);sec.classList.toggle('pty',party);
+  const ringing=h>=27.78&&h<28.4;nph.classList.toggle('ringing',ringing);nring.setAttribute('opacity',ringing?1:0);
+  if(ringing&&!rang){rang=true;ringSnd();op.classList.add('startle');setTimeout(()=>op.classList.remove('startle'),1400)}if(h<27.2)rang=false;
+  lull=h>=25.5&&h<27.78;opState();
+  nnote.setAttribute('opacity',cl(h,30.5,30.8).toFixed(2));
+  ncol.setAttribute('opacity',h>30.35?1:0);ncol.setAttribute('transform','translate('+(1140-cl(h,30.35,30.95)*380).toFixed(1)+' 0)');ncol.firstChild&&ncol.querySelector('.pp').classList.toggle('wk',h<30.95)};
  const poke=()=>{pokeUntil=Date.now()+5200;opState();op.classList.add('startle');setTimeout(()=>op.classList.remove('startle'),1200);setTimeout(opState,5300);return lull};
  return{frame,poke,opState}
 })();
@@ -2003,7 +2034,7 @@ const game=(()=>{
 })();
 
 /* story score: find every story, catch falling boxes */
-/* chapter 4: the control room. One work order runs through ERP, Enterprise Integrator, MES, System Platform and the machines */
+/* chapter 4: the control room. One work order runs through ERP, the integration layer, MES, SCADA and the machines */
 {let b='';for(let i=0;i<11;i++)b+='<use href="#btl"'+(i===10?' class="pslot"':'')+' x="'+(196+i*60)+'" y="114"/>';
 put('autosvg','<defs><clipPath id="beltc"><rect x="252" y="90" width="734" height="72"/></clipPath></defs>'+
  '<rect x="0" y="192" width="1000" height="18" fill="#f2c9a5"/><path d="M0 192H1000" stroke="'+INK+'" stroke-width="3"/>'+
@@ -2014,8 +2045,8 @@ put('autosvg','<defs><clipPath id="beltc"><rect x="252" y="90" width="734" heigh
   '<rect x="560" y="18" width="14" height="44" rx="4" fill="#2c3d63" stroke="'+INK+'" stroke-width="2.5"/><circle class="st-r" cx="567" cy="27" r="5"/><circle class="st-a" cx="567" cy="40" r="5"/><circle class="st-g" cx="567" cy="53" r="5"/>'+
   '<g id="atag"><rect x="402" y="4" width="152" height="20" rx="5" fill="#ff2b4a" stroke="'+INK+'" stroke-width="2.5"/><text x="478" y="19" text-anchor="middle" font-family="VT323,monospace" font-size="16" fill="#fff">CAP FEEDER EMPTY</text></g>')+
  H('Local control panel','Gauges and buttons for the operator. Nobody has read the manual taped to its side.','<rect x="612" y="160" width="20" height="32" fill="#2c3d63" stroke="'+INK+'" stroke-width="2.5"/><rect x="584" y="58" width="76" height="102" rx="8" fill="#2c3d63" stroke="'+INK+'" stroke-width="3"/><circle cx="605" cy="84" r="13" fill="#fffdf6" stroke="'+INK+'" stroke-width="2.5"/><circle cx="640" cy="84" r="13" fill="#fffdf6" stroke="'+INK+'" stroke-width="2.5"/><path class="ndl" d="M605 84V74" stroke="#e0484f" stroke-width="3" stroke-linecap="round"/><path class="ndl" d="M640 84V74" stroke="#e0484f" stroke-width="3" stroke-linecap="round" style="animation-delay:-.6s"/><path d="M598 112v36M622 112v36M646 112v36" stroke="#9fb3d6" stroke-width="3"/><rect x="592" y="124" width="12" height="8" rx="2" fill="#ffd23f" stroke="'+INK+'" stroke-width="2"/><rect x="616" y="134" width="12" height="8" rx="2" fill="#46e88a" stroke="'+INK+'" stroke-width="2"/><rect x="640" y="118" width="12" height="8" rx="2" fill="#ff8a1f" stroke="'+INK+'" stroke-width="2"/>')+
- H('Packing robot','Picks every bottle off the line and packs it into a case for the pallet. Never asks for a break, sometimes asks for a reboot.',arm({id:'pra',S:[750,178],L1:80,L2:70,c:'#ff8a1f',T:2.4,pre:'.stack.run ',bh:16,carry:'<use href="#btl" x="740" y="28"/>',poses:[[0,[806,84]],[12,[806,114]],[20,[806,114]],[34,[806,84]],[52,[880,118]],[62,[880,150]],[70,[880,150]],[82,[880,118]],[100,[806,84]]],on:[[0,0],[19,1],[68,0],[100,0]]})+'<rect x="848" y="158" width="64" height="34" rx="4" fill="#d99a4e" stroke="'+INK+'" stroke-width="3"/><path d="M848 170h64M848 181h64" stroke="#b87a33" stroke-width="2"/><text x="880" y="189" text-anchor="middle" font-family="VT323,monospace" font-size="13" fill="'+INK+'">CASE</text>')+
- H('PLC','The PLC knows every count and every alarm. System Platform reads it, the MES makes sense of it.','<rect x="866" y="22" width="110" height="104" rx="7" fill="#c8d3f5" stroke="'+INK+'" stroke-width="3"/><rect x="876" y="32" width="90" height="22" rx="4" fill="#13203a"/><text x="921" y="49" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="14" fill="#ffd23f">PLC</text><g stroke="'+INK+'" stroke-width="2"><rect x="878" y="62" width="18" height="52" rx="2" fill="#fff"/><rect x="900" y="62" width="18" height="52" rx="2" fill="#fff"/><rect x="922" y="62" width="18" height="52" rx="2" fill="#fff"/><rect x="944" y="62" width="18" height="52" rx="2" fill="#fff"/></g><circle class="led" cx="887" cy="70" r="3" fill="#46e88a"/><circle class="led" cx="909" cy="70" r="3" fill="#46e88a" style="animation-delay:-.3s"/><circle class="led" cx="931" cy="70" r="3" fill="#ffb020" style="animation-delay:-.6s"/><circle class="led" cx="953" cy="70" r="3" fill="#46e88a" style="animation-delay:-.9s"/><path d="M921 126v34" stroke="'+INK+'" stroke-width="3" stroke-dasharray="5 4"/>'));}
+ H('Packing robot','Picks every bottle off the line and packs it into a case for the pallet. Never asks for a break, sometimes asks for a reboot.',arm({id:'pra',S:[750,178],L1:80,L2:70,c:'#ff8a1f',T:2.4,pre:'.stack.run ',bh:16,carry:'<use href="#btl" x="740" y="28"/>',poses:[[0,[806,84]],[12,[806,114]],[20,[806,114]],[34,[806,84]],[52,[880,118]],[62,[880,150]],[70,[880,150]],[82,[880,118]],[100,[806,84]]],on:[[0,0],[19,1],[68,0],[100,0]]})+'<g id="mcase"><rect x="848" y="158" width="64" height="34" rx="4" fill="#d99a4e" stroke="'+INK+'" stroke-width="3"/><path d="M848 170h64M848 181h64" stroke="#b87a33" stroke-width="2"/><text x="880" y="189" text-anchor="middle" font-family="VT323,monospace" font-size="13" fill="'+INK+'">CASE</text></g>')+
+ H('PLC','The PLC knows every count and every alarm. SCADA reads it, the MES makes sense of it.','<rect x="866" y="22" width="110" height="104" rx="7" fill="#c8d3f5" stroke="'+INK+'" stroke-width="3"/><rect x="876" y="32" width="90" height="22" rx="4" fill="#13203a"/><text x="921" y="49" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="14" fill="#ffd23f">PLC</text><g stroke="'+INK+'" stroke-width="2"><rect x="878" y="62" width="18" height="52" rx="2" fill="#fff"/><rect x="900" y="62" width="18" height="52" rx="2" fill="#fff"/><rect x="922" y="62" width="18" height="52" rx="2" fill="#fff"/><rect x="944" y="62" width="18" height="52" rx="2" fill="#fff"/></g><circle class="led" cx="887" cy="70" r="3" fill="#46e88a"/><circle class="led" cx="909" cy="70" r="3" fill="#46e88a" style="animation-delay:-.3s"/><circle class="led" cx="931" cy="70" r="3" fill="#ffb020" style="animation-delay:-.6s"/><circle class="led" cx="953" cy="70" r="3" fill="#46e88a" style="animation-delay:-.9s"/><path d="M921 126v34" stroke="'+INK+'" stroke-width="3" stroke-dasharray="5 4"/>')+'<g id="mpal" style="opacity:0"><rect x="804" y="184" width="76" height="8" rx="2" fill="#a06c3a" stroke="'+INK+'" stroke-width="2.5"/>'+[0,1,2].map(r=>[0,1].map(c=>'<rect x="'+(807+c*35)+'" y="'+(167-r*17)+'" width="34" height="17" rx="2" fill="#d99a4e" stroke="'+INK+'" stroke-width="2"/><path d="M'+(824+c*35)+' '+(167-r*17)+'v17" stroke="#b87a33" stroke-width="2"/>').join('')).join('')+'<rect x="804" y="130" width="76" height="54" rx="4" fill="#ffffff2a" stroke="#ffffffb0" stroke-width="2"/><rect x="830" y="150" width="24" height="15" rx="2" fill="#fff" stroke="'+INK+'" stroke-width="1.5"/><path d="M834 153v9M837 153v9M839 153v9M842 153v9M845 153v9M847 153v9M850 153v9" stroke="'+INK+'" stroke-width="1.2"/></g>'+'<g id="mtruck" style="transform:translateX(440px)"><rect x="884" y="122" width="78" height="60" rx="4" fill="#e0484f" stroke="'+INK+'" stroke-width="3"/><rect x="890" y="132" width="66" height="30" rx="4" fill="#fff6e0" stroke="'+INK+'" stroke-width="2"/><text x="923" y="145" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="8.5" fill="'+INK+'">OG PACKING</text><text x="923" y="156" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="7" fill="#e0484f">AND CO.</text><path d="M962 140h18q8 0 12 10l4 8v24h-34Z" fill="#ffd23f" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><path d="M968 146h12q5 0 8 9h-20Z" fill="#9fd8ff" stroke="'+INK+'" stroke-width="2"/><rect x="882" y="181" width="116" height="6" rx="2" fill="#2c3d63" stroke="'+INK+'" stroke-width="2"/><circle cx="902" cy="190" r="8" fill="#56657f" stroke="'+INK+'" stroke-width="2.5"/><circle cx="944" cy="190" r="8" fill="#56657f" stroke="'+INK+'" stroke-width="2.5"/><circle cx="984" cy="190" r="8" fill="#56657f" stroke="'+INK+'" stroke-width="2.5"/></g>');}
 const MS=(()=>{
  const st=$('stack'),toks=$('toks'),body=$('mt-body'),stepN=$('mt-n'),task=$('mtask'),marks=[...document.querySelectorAll('.mst')];
  const el=id=>$(id),plc=document.querySelector('#autosvg .hs[aria-label="PLC"]'),filler=document.querySelector('#autosvg .hs[aria-label="Filler"]');
@@ -2041,28 +2072,28 @@ const MS=(()=>{
  const run=on=>{st.classList.toggle('run',on);clearInterval(cntT);if(on)cntT=setInterval(()=>{good+=60;kp('good',fmt(good))},160)};
  const oee=()=>{const a=(60-dtMin)/60,p=.95,q=.99;return Math.round(a*p*q*100)};
  /* step 1: the order */
- const s1=()=>card('Step 1 of 7','A new order from the ERP','WO-1042 is planned: 12,000 bottles of lemon soda, 500 ml, on line 1. Release it and watch Enterprise Integrator carry it down to the MES.',[['Release WO-1042',async b=>{b.disabled=true;
+ const s1=()=>card('Step 1 of 8','A new order from the ERP','WO-1042 is planned: 12,000 bottles of lemon soda, 500 ml, on line 1. Release it and watch the integration layer carry it down to the MES.',[['Release WO-1042',async b=>{b.disabled=true;
   txt('e-wo-s','WO-1042 released');flash(el('e-wo'));await fly(el('e-wo'),el('ei'),'ERP order WO-1042');lit('ei','rw');await sleep(350);lit('ei','tx');await sleep(450);
   await fly(el('ei'),el('m-ops'),'MES job WO-1042');txt('m-ops-s','Job WO-1042, line 1');award(0);
-  fb('Enterprise Integrator read the ERP transaction, transformed it into an MES job and wrote it to Operations, with the BOM from master data: preforms, caps, syrup, labels.',true);btnsSet([['Next: stage materials',s2,'y']])},'y']]);
+  fb('The integration layer read the ERP transaction, transformed it into an MES job and wrote it to Operations, with the BOM from master data: preforms, caps, syrup, labels.',true);btnsSet([['Next: stage materials',s2,'y']])},'y']]);
  /* step 2: inventory */
- const s2=()=>{card('Step 2 of 7','Stage the right lot','The BOM needs 1,800 L of syrup. The MES knows every lot, its status and its expiry. Pick the one to transfer to line 1.',[
+ const s2=()=>{card('Step 2 of 8','Stage the right lot','The BOM needs 1,800 L of syrup. The MES knows every lot, its status and its expiry. Pick the one to transfer to line 1.',[
   ['SY-14 · expires 02 Dec',async()=>{flash(el('m-inv'),'bad');fb('Blocked. SY-14 expired on 02 Dec, so the MES will not let it near the line.',false)}],
   ['SY-15 · released · exp 20 Jan',async b=>{body.querySelectorAll('.ch .key').forEach(k=>k.disabled=true);txt('m-inv-s','SY-15 to line 1, WIP');await fly(el('m-inv'),filler,'SY-15, 1,800 L');award(1);
    fb('Transferred. SY-15 is now work in progress on line 1, and the ERP stock still matches the shop floor.',true);btnsSet([['Next: start the job',s3,'y']])}],
   ['SY-16 · quarantine',async()=>{flash(el('m-inv'),'bad');fb('Blocked. SY-16 is in quarantine until Quality releases it.',false)}]])};
  /* step 3: execution */
- const s3=()=>card('Step 3 of 7','Start the job','System Platform writes the BOM, parameters and specs to the PLC. Then it reads production and consumption back while the line runs.',[['Start job',async b=>{b.disabled=true;
+ const s3=()=>card('Step 3 of 8','Start the job','The SCADA platform writes the BOM, parameters and specs to the PLC. Then it reads production and consumption back while the line runs.',[['Start job',async b=>{b.disabled=true;
   await fly(el('m-ops'),el('sp'),'BOM, parameters, specs');lit('sp','wr');await fly(el('sp'),plc,'Setpoints');txt('m-ops-s','WO-1042 running');txt('m-trc-s','LT-1042-01 open');kp('lot','Open');run(true);award(2);
-  fb('Line 1 is running. Counts flow up through System Platform into Traceability and Inventory.',true);btnsSet([]);
+  fb('Line 1 is running. Counts flow up through SCADA into Traceability and Inventory.',true);btnsSet([]);
   await sleep(900);await fly(plc,el('sp'),'+600 bottles','up');lit('sp','rp');await fly(el('sp'),el('m-trc'),'Production count','up');txt('m-trc-s','LT-1042-01: 600 so far');
   await sleep(1400);s4()},'y']]);
  /* step 4: downtime */
  const s4=async()=>{run(false);st.classList.add('down');txt('m-ops-s','WO-1042 stopped');busy=true;
-  card('Step 4 of 7','Downtime','Line 1 just stopped.',[]);
+  card('Step 4 of 8','Downtime','Line 1 just stopped.',[]);
   await fly(plc,el('sp'),'Alarm: cap feeder empty','al');lit('sp','ra');await fly(el('sp'),el('m-perf'),'Utilization event','al');txt('m-perf-s','Line 1 down, 14:32');busy=false;
   const R=[['Mechanical failure','maintenance'],['Material shortage',''],['Changeover','the planners'],['Quality hold','Quality'],['Planned break','nobody']];
-  card('Step 4 of 7','Downtime: pick the reason','Line 1 stopped at 14:32 and the MES opened a utilization event. The PLC alarm says CAP FEEDER EMPTY. Which reason do you log?',R.map(([r,who])=>[r,async b=>{
+  card('Step 4 of 8','Downtime: pick the reason','Line 1 stopped at 14:32 and the MES opened a utilization event. The PLC alarm says CAP FEEDER EMPTY. Which reason do you log?',R.map(([r,who])=>[r,async b=>{
    if(who){wrong++;flash(el('m-perf'),'bad');txt('m-perf-s','Logged: '+r.toLowerCase());fb('Logged as '+r.toLowerCase()+'. But the PLC said the cap feeder was empty, so the OEE report now sends '+who+' after the wrong problem. Reclassify it.',false);return}
    body.querySelectorAll('.ch .key').forEach(k=>k.disabled=true);dtMin=7;kp('dt','7 min');kp('oee',oee()+'%');txt('m-perf-s','Material shortage, 7 min');award(3);
    fb('Logged: material shortage, 7 minutes. The report will point at cap supply, and OEE drops to '+oee()+'% because availability took the hit.',true);
@@ -2072,7 +2103,7 @@ const MS=(()=>{
  const spc=(extra)=>{const y=v=>(60-(v-500)*8).toFixed(1);let s='<svg class="spc" viewBox="0 0 300 120" aria-label="SPC chart of fill volume with control limits 495 and 505 ml"><path d="M30 20H292M30 100H292" stroke="#ff4f7b" stroke-width="2" stroke-dasharray="6 5"/><path d="M30 60H292" stroke="#9fb3d6" stroke-width="1.5"/><text x="4" y="24" font-family="VT323,monospace" font-size="13" fill="#ff8fa8">505</text><text x="4" y="64" font-family="VT323,monospace" font-size="13" fill="#cfe2ff">500</text><text x="4" y="104" font-family="VT323,monospace" font-size="13" fill="#ff8fa8">495</text>';
   const all=pts.concat(extra||[]);s+='<polyline points="'+all.map((v,i)=>(40+i*34)+','+y(v)).join(' ')+'" fill="none" stroke="#46e88a" stroke-width="2.5"/>';
   all.forEach((v,i)=>{const bad=v>505||v<495;s+='<circle cx="'+(40+i*34)+'" cy="'+y(v)+'" r="'+(bad?7:5)+'" fill="'+(bad?'#ff2b4a':'#46e88a')+'" stroke="#13203a" stroke-width="2"/>'});return s+'</svg>'};
- const s5=()=>{card('Step 5 of 7','Quality: sample due','Fill volume check. Spec is 500 ml, the control limits are 495 to 505 ml.',[['Take sample',async b=>{b.disabled=true;await fly(filler,el('m-qa'),'Sample: 506.2 ml','al');txt('m-qa-s','506.2 ml, out of limits');
+ const s5=()=>{card('Step 5 of 8','Quality: sample due','Fill volume check. Spec is 500 ml, the control limits are 495 to 505 ml.',[['Take sample',async b=>{b.disabled=true;await fly(filler,el('m-qa'),'Sample: 506.2 ml','al');txt('m-qa-s','506.2 ml, out of limits');
    body.querySelector('.spc').outerHTML=spc([506.2]);
    btnsSet([['Release the lot anyway',async()=>{flash(el('m-qa'),'bad');fb('The MES flags it: outside the control limits means overfilled bottles, about 72 L of soda given away per lot. Hold it.',false)}],
     ['Hold the lot and adjust the filler',async b2=>{body.querySelectorAll('.ch .key').forEach(k=>k.disabled=true);run(false);kp('lot','On hold');txt('m-qa-s','Lot on hold');fb('Lot on hold. The filler gets a 6 ml correction, then a new sample.',true);
@@ -2080,22 +2111,31 @@ const MS=(()=>{
      body.querySelector('.spc').outerHTML=spc([506.2,500.4]);txt('m-qa-s','500.4 ml, in control');kp('lot','Released');run(true);award(4);
      fb('Back in control. The lot is released and the SPC chart shows why.',true);btnsSet([['Next: finish the pallet',s6,'y']])}]])},'y']],spc())};
  /* step 6: traceability and labels */
- const s6=()=>card('Step 6 of 7','Traceability and labels','The first pallet is full. The MES creates the lot, links every material lot it consumed, then asks Label Management for the pallet label.',[['Complete pallet',async b=>{b.disabled=true;
+ const s6=()=>card('Step 6 of 8','Traceability and labels','The first pallet is full. The MES creates the lot, links every material lot it consumed, then asks Label Management for the pallet label.',[['Complete pallet',async b=>{b.disabled=true;
+  ensure(el('auto'));el('mcase').style.display='none';el('mpal').animate([{opacity:0,transform:'translateY(-14px)'},{opacity:1,transform:'none'}],{duration:500,fill:'forwards',easing:'ease-out'});
   await fly(el('m-ops'),el('m-trc'),'Pallet 1 complete');txt('m-trc-s','LT-1042-01, sub lots A and B');kp('lot','Labelled');
   body.querySelector('h3').insertAdjacentHTML('afterend','<div class="gen2">LT-1042-01<br>&nbsp; consumed SY-15 syrup<br>&nbsp; consumed PF-221 preforms<br>&nbsp; consumed CP-87 caps</div>');
   await fly(el('m-trc'),el('m-oth'),'Print label');award(5);
   body.querySelector('.ch').insertAdjacentHTML('beforebegin','<div class="plabel"><div class="pl-h">Pallet label</div>Lemon soda 500 ml<br>Lot LT-1042-01 &middot; 1,200 bottles<br>Best before 06/2027<div class="bc"></div></div>');
   fb('If a customer ever calls about this pallet, one scan of the label leads back to the syrup, the caps and the shift that made it.',true);btnsSet([['Next: report to the ERP',s7,'y']])},'y']]);
  /* step 7: back to the ERP, with store and forward */
- const s7=()=>card('Step 7 of 7','Back to the ERP','Close the job. Production and consumption go up through Enterprise Integrator to the ERP.',[['Close job and report',async b=>{b.disabled=true;run(false);good=12000;kp('good',fmt(good));txt('m-ops-s','WO-1042 closed');kp('lot','Closed');
+ const s7=()=>card('Step 7 of 8','Back to the ERP','Close the job. Production and consumption go up through the integration layer to the ERP.',[['Close job and report',async b=>{b.disabled=true;run(false);good=12000;kp('good',fmt(good));txt('m-ops-s','WO-1042 closed');kp('lot','Closed');
   await fly(el('m-trc'),el('ei'),'Production 12,000','up');el('ei').classList.add('err');txt('ei-q','3 queued');lit('ei','sf');await sleep(300);lit('ei','ed');
-  fb('The ERP is not answering (HTTP 503). Enterprise Integrator stores the three messages and will forward them later, so nothing is lost. Error diagnosis shows why.',false);
+  fb('The ERP is not answering (HTTP 503). The integration layer stores the three messages and will forward them later, so nothing is lost. Error diagnosis shows why.',false);
   btnsSet([['Retry now',async b2=>{b2.disabled=true;el('ei').classList.remove('err');txt('ei-q','');lit('ei','rw');
    await fly(el('ei'),el('e-prod'),'Production 12,000','up');txt('e-prod-s','12,000 bottles');
    await fly(el('ei'),el('e-cons'),'Consumption','up');txt('e-cons-s','Syrup 1,800 L, caps 12,000');
-   await fly(el('ei'),el('e-inv'),'Goods receipt','up');txt('e-inv-s','Syrup 7,800 L, FG 12,000');txt('e-wo-s','WO-1042 complete');award(6);
-   card('Shift complete','WO-1042 is done','12,000 good bottles, OEE '+oee()+'%, 7 minutes of downtime with the right reason, one lot held and released on evidence, and the ERP in sync.'+(wrong?' You reclassified a reason on the way, which is exactly why reasons matter.':'')+' This loop, ERP to machine and back, is what I design, build and support for manufacturing and FMCG plants.',[['Run it again',async()=>reset(),'y']])},'y']])},'y']]);
- const reset=()=>{run(false);st.classList.remove('down');el('ei').classList.remove('err');Object.keys(init).forEach(k=>txt(k,init[k]));txt('ei-q','');good=0;dtMin=0;wrong=0;kp('good','0');kp('oee','--');kp('dt','0 min');kp('lot','--');s1()};
+   await fly(el('ei'),el('e-inv'),'Goods receipt','up');txt('e-inv-s','Syrup 7,800 L, FG 12,000');txt('e-wo-s','WO-1042 complete');award(6);s8()},'y']])},'y']]);
+ /* step 8: the finished pallet goes on the truck */
+ const honk=()=>{try{if(!actx||!opened||(window.MUSIC_&&!MUSIC_.on()))return;const t=actx.currentTime;[0,.22].forEach(d=>{const o=actx.createOscillator(),o2=actx.createOscillator(),g=actx.createGain();o.type='square';o2.type='square';o.frequency.value=392;o2.frequency.value=494;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.03,t+d+.02);g.gain.setValueAtTime(.03,t+d+.15);g.gain.linearRampToValueAtTime(0,t+d+.18);o.connect(g);o2.connect(g);g.connect(actx.destination);o.start(t+d);o2.start(t+d);o.stop(t+d+.2);o2.stop(t+d+.2)})}catch(e){}};
+ const mv=(e,kf,ms,ease)=>{if(RMm()){const last=kf[kf.length-1];Object.assign(e.style,last);return Promise.resolve()}const a=e.animate(kf,{duration:ms,fill:'forwards',easing:ease||'ease-in-out'});return a.finished.catch(()=>{})};
+ const s8=()=>card('Step 8 of 8','Ship it','The pallet is wrapped and labelled. Load it on the truck and it is on its way to the customer, with the delivery booked in the ERP.',[['Load the truck',async b=>{b.disabled=true;ensure(el('auto'));const tr=el('mtruck'),pl=el('mpal');
+   honk();await mv(tr,[{transform:'translateX(440px)'},{transform:'translateX(0px)'}],1300,'ease-out');
+   await mv(pl,[{opacity:1,transform:'translateX(0px)'},{opacity:1,transform:'translateX(74px)',offset:.8},{opacity:0,transform:'translateX(82px)'}],1000);
+   await sleep(250);honk();await mv(tr,[{transform:'translateX(0px)'},{transform:'translateX(460px)'}],1500,'ease-in');
+   await fly(el('auto'),el('ei'),'Delivery','up');lit('ei','rw');await fly(el('ei'),el('e-inv'),'Goods issue','up');txt('e-inv-s','Syrup 7,800 L, FG 10,800');txt('e-wo-s','WO-1042, pallet 1 shipped');award(7);
+   card('Shift complete','WO-1042 is done','12,000 good bottles, OEE '+oee()+'%, 7 minutes of downtime with the right reason, one lot held and released on evidence, and the ERP in sync.'+(wrong?' You reclassified a reason on the way, which is exactly why reasons matter.':'')+' The first pallet is already on a truck to the customer. This loop, ERP to machine and back, is what I design, build and support for manufacturing and FMCG plants.',[['Run it again',async()=>reset(),'y']])},'y']]);
+ const reset=()=>{['mtruck','mpal'].forEach(id=>{const e=el(id);e.getAnimations().forEach(a=>a.cancel());e.style.opacity='';e.style.transform=''});el('mpal').style.opacity=0;el('mtruck').style.transform='translateX(440px)';el('mcase').style.display='';run(false);st.classList.remove('down');el('ei').classList.remove('err');Object.keys(init).forEach(k=>txt(k,init[k]));txt('ei-q','');good=0;dtMin=0;wrong=0;kp('good','0');kp('oee','--');kp('dt','0 min');kp('lot','--');s1()};
  s1();
  return{reset}
 })();
@@ -2138,7 +2178,7 @@ const SB=(()=>{
 const GUIDE=(()=>{
  const g=$('guide'),sayEl=$('gsay'),gtx=$('gtx'),gb=$('gbtn'),gon=$('gon'),gameS=$('game'),endz=document.querySelector('.endz');
  let key='',hideT=0,pendT=0,shownY=0,quiet=false,greeted=false,state='here',sticky=false;
- put('gsvg','<g class="gflip"><g class="gbob">'+W(0,0,{v:'#ff8a1f',sk:'#c98d5f',flag:1,behind:'<rect x="-21" y="-53" width="12" height="24" rx="5" fill="#3fa7ff" stroke="'+INK+'" stroke-width="2.5"/>'})+'</g></g>');
+ put('gsvg','<g class="gflip"><g class="gbob">'+W(0,0,{om:1,v:'#262636',sk:'#c98d5f',flag:1,behind:'<rect x="-21" y="-53" width="12" height="24" rx="5" fill="#3fa7ff" stroke="'+INK+'" stroke-width="2.5"/>'})+'</g></g>');
  try{quiet=localStorage.getItem('og-guide-quiet')==='1'}catch(e){}
  g.classList.toggle('quiet',quiet);
  const GL={top:['Mini Om, your guide','Scroll down and follow me through the plant.'],
@@ -2152,7 +2192,7 @@ const GUIDE=(()=>{
   mes:['Chapter 4','The control room. Run one work order through the whole stack and make the calls.'],
   jobs:['Chapter 5','My job sheet. Tap any note to zoom in.'],
   road:['Chapter 6','Take your seat, 1A. That is me in 1B, waving. Scroll to fly.'],
-  night:['Chapter 7','A night on call, 22:00 to sunrise. Scroll the clock. Catch the falling boxes too.'],
+  night:['Chapter 7','The work never ends: one day on call, morning through the night. Scroll the clock, and catch the falling boxes.'],
   tools:['Chapter 8','The toolbox. Flip a switch to isolate a module.'],
   award:['Achievement','April 2025. Yes, there was a party.'],
   gifts:['Gift shop','Before you leave, grab a hamper. Packed gently this time, I promise.'],
