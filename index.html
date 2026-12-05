@@ -8,13 +8,13 @@
 <meta name="author" content="Om Goswami">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#ffd23f">
-<link rel="canonical" href="https://omgoswamii.github.io/cv.io/">
+<link rel="canonical" href="https://omgoswamii.github.io/cv/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Om Goswami | MES and SCADA Consultant">
 <meta property="og:description" content="MES and SCADA specialist on AVEVA/Wonderware and ABB platforms, connecting the shop floor to SAP and Infor M3.">
-<meta property="og:url" content="https://omgoswamii.github.io/cv.io/">
+<meta property="og:url" content="https://omgoswamii.github.io/cv/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd23f'/%3E%3Cpath d='M12 40a20 20 0 0 1 40 0z' fill='%23ff8a1f' stroke='%231d1a2b' stroke-width='4' stroke-linejoin='round'/%3E%3Crect x='8' y='39' width='48' height='8' rx='4' fill='%23ff8a1f' stroke='%231d1a2b' stroke-width='4'/%3E%3Cpath d='M32 20v12' stroke='%231d1a2b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Om Goswami","jobTitle":"Senior Consultant, MES & SCADA","worksFor":{"@type":"Organization","name":"ROIMA Intelligence"},"address":{"@type":"PostalAddress","addressLocality":"Ahmedabad","addressRegion":"Gujarat","addressCountry":"IN"},"email":"mailto:goswamiom000@gmail.com","alumniOf":"Pandit Deendayal Energy University","url":"https://omgoswamii.github.io/cv.io/","sameAs":["https://www.linkedin.com/in/omgoswami/","https://github.com/omgoswamii"],"knowsAbout":["Manufacturing Execution Systems","SCADA","AVEVA System Platform","AVEVA Composable MES","ABB MES","ISA-95","SAP integration","Infor M3","Microsoft SQL Server","C#","Angular"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Om Goswami","jobTitle":"Senior Consultant, MES & SCADA","worksFor":{"@type":"Organization","name":"ROIMA Intelligence"},"address":{"@type":"PostalAddress","addressLocality":"Ahmedabad","addressRegion":"Gujarat","addressCountry":"IN"},"email":"mailto:goswamiom000@gmail.com","alumniOf":"Pandit Deendayal Energy University","url":"https://omgoswamii.github.io/cv/","sameAs":["https://www.linkedin.com/in/omgoswami/","https://github.com/omgoswamii"],"knowsAbout":["Manufacturing Execution Systems","SCADA","AVEVA System Platform","AVEVA Composable MES","ABB MES","ISA-95","SAP integration","Infor M3","Microsoft SQL Server","C#","Angular"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=swap&text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%E0%A4%85%E0%A4%B2%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A4%BE%21" rel="stylesheet">
@@ -366,7 +366,9 @@ body{background:#1d1a2b}
 </section>
 
 <style>
-.game{background:var(--y);padding:6px max(4vw,14px) clamp(36px,5vw,64px)}
+.game{background:var(--y);height:150vh;height:150svh}
+.gpin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(12px,3vh,40px) max(4vw,14px)}
+.gpin>.gbox{width:100%}
 .gbox{max-width:1240px;margin:0 auto;background:#13203a;border:4px solid var(--ink);border-radius:20px;box-shadow:0 8px 0 var(--ink);overflow:hidden;position:relative}
 .ghead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 18px;padding:10px 16px;background:#0b1428;border-bottom:3px solid var(--ink);color:#eaf2ff;font:400 22px/1.1 VT323,monospace}
 .ghead h2{font-size:clamp(19px,2.2vw,26px);color:var(--y);text-shadow:2px 2px 0 var(--ink)}
@@ -385,25 +387,29 @@ body{background:#1d1a2b}
 @media(hover:none),(max-width:860px){.gctl{display:flex}.ghead .how{display:none}}
 </style>
 <section class="game" id="game" aria-label="Forklift run mini game">
+<div class="gpin">
  <div class="gbox">
   <div class="ghead"><h2>Warm-up: forklift run</h2><span class="how">Space or &uarr; to jump, &darr; to duck</span><span class="sc"><span>HI <b id="ghi">00000</b></span><span>SCORE <b id="gsc">00000</b></span></span></div>
   <div class="gwrap"><canvas id="gc" aria-label="Game: a forklift carrying raw material jumps over cones and pallets and ducks under pipes and drones"></canvas><div class="govl" id="govl"><div><b id="gt">Deliver the raw material</b><span id="gm">Press Space or tap to start the shift</span></div></div></div>
   <div class="gctl"><button class="key y" id="gjump">JUMP</button><button class="key" id="gduck">HOLD TO DUCK</button></div>
  </div>
+</div>
 </section>
 </div>
 
 
 
 <style>
-.spark{background:#1e4fd8;color:#fff;position:relative;overflow:hidden}
-.spark::before{content:"";position:absolute;inset:-20%;background-image:linear-gradient(#ffffff1c 1px,transparent 1px),linear-gradient(90deg,#ffffff1c 1px,transparent 1px);background-size:32px 32px}
+.spark{background:#1e4fd8;color:#fff;position:relative;height:230vh;height:230svh}
+.sp-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5vh,56px) max(5vw,16px)}
+.sp-pin>.wrap{width:100%}
+.sp-pin::before{content:"";position:absolute;inset:-20%;background-image:linear-gradient(#ffffff1c 1px,transparent 1px),linear-gradient(90deg,#ffffff1c 1px,transparent 1px);background-size:32px 32px}
 .spark .wrap{position:relative}
 .sp-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px}
 .spark h2{color:#fff}
 .spark p.lead{color:#dbe6ff;max-width:52ch;margin:16px 0 0}
 .spec{width:130px;flex:none}
-.jscene{position:relative;height:clamp(180px,22vw,260px);margin-top:clamp(18px,3vw,34px);border-bottom:3px dashed #ffffffb0}
+.jscene{position:relative;height:clamp(150px,min(22vw,30vh),260px);margin-top:clamp(14px,3vh,34px);border-bottom:3px dashed #ffffffb0}
 .bld{position:absolute;bottom:0;width:min(29%,230px);transform:translateX(-50%)}
 .bld svg{width:100%;height:auto;display:block;overflow:visible}
 .bld:nth-of-type(1){left:16.66%}.bld:nth-of-type(2){left:50%}.bld:nth-of-type(3){left:83.33%}
@@ -418,7 +424,7 @@ body{background:#1d1a2b}
 #kid.still .lg1,#kid.still .lg2{animation-play-state:paused}
 #kid .poof{opacity:0}#kid.pf .poof{animation:poof .5s ease-out}
 @keyframes poof{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
-.jcards{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.jcards{list-style:none;margin:clamp(12px,2.4vh,20px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .jc{border:2px dashed #ffffff90;border-radius:12px;padding:14px 16px 16px;transition:background .4s,border-color .4s,transform .4s}
 .jc.on{background:#ffffff1f;border-style:solid;border-color:#fff;transform:translateY(-4px)}
 .jc .lv2{font:400 19px/1 VT323,monospace;color:#9fd8ff}
@@ -426,11 +432,12 @@ body{background:#1d1a2b}
 .jc b{display:block;font-size:17px;line-height:1.3;margin-bottom:4px}
 .jc span.s{color:#dbe6ff;font-size:15px}
 .gpa{display:inline-block;margin-top:8px;background:var(--y);color:var(--ink);font-weight:700;padding:2px 10px;border-radius:6px;border:2px solid var(--ink)}
-@media(max-width:700px){.jcards{grid-template-columns:minmax(0,1fr);gap:10px}.spec{width:96px}.bld{width:31%}.jc{padding:10px 14px 12px}.jc .y{font-size:30px}}
+@media(max-width:700px){.jcards{grid-template-columns:minmax(0,1fr);gap:10px}.spec{display:none}.bld{width:31%}.jc{display:none;padding:10px 14px 12px}.jc.on{display:block}.jc .y{font-size:30px}.spark p.lead{font-size:15px}}
+@media(max-height:560px){.spark p.lead,.spec{display:none}.jcards{grid-template-columns:minmax(0,1fr)}.jc{display:none;padding:8px 12px}.jc.on{display:block}.jc .y{font-size:24px;margin:2px 0}.jc b{font-size:15px}}
 </style>
 <div class="mk" aria-hidden="true"></div><div class="chap" data-c="spark" style="--z:2;--c:#1e4fd8"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#1e4fd8"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
-<section class="spark band" id="spark" data-anim>
- <div class="wrap">
+<section class="spark" id="spark" data-anim>
+ <div class="sp-pin"><div class="wrap">
   <div class="sp-h">
    <div>
     <span class="kick rv">Chapter 1 &middot; 2018 to 2024</span>
@@ -468,7 +475,7 @@ body{background:#1d1a2b}
    <li class="jc"><span class="lv2">LEVEL 2 &middot; HIGHER SECONDARY</span><span class="y">2020</span><b>Higher Secondary Certificate (HSC), GSHSEB</b><span class="s">S.S. Divine, Gujarat</span></li>
    <li class="jc"><span class="lv2">LEVEL 3 &middot; DEGREE</span><span class="y">2024</span><b>B.Tech, Electronics and Communications Engineering</b><span class="s">Pandit Deendayal Energy University, Gujarat</span><br><span class="gpa">CGPA 9.05 / 10</span></li>
   </ol>
- </div>
+ </div></div>
 </section>
 </div>
 
@@ -1526,13 +1533,13 @@ $('kak').onclick=()=>{if(isAlarm())ack();else say(view,null,'Nothing to acknowle
 alsil.onclick=()=>{sirenOff();setSil(true)};
 $('alack').onclick=ack;
 window.RND_=null;
-/* random alarms during the tour: up to three per visit, never on the gate, in the game or in an open job card */
+/* random alarms during the tour: three per visit at most (the count survives a restart from the gate), at least two minutes apart, never on the gate, in the game or in an open job card */
 const RND=(()=>{let t=0,n=0;
  const busy=()=>{const it=$('intro'),gr=$('game').getBoundingClientRect(),vh=innerHeight,mr=$('mes').getBoundingClientRect();return (mr.top<vh*.5&&mr.bottom>vh*.5)||!started||document.hidden||isAlarm()||(it&&!it.hidden)||!zm.hidden||document.body.classList.contains('panic')||(gr.top<vh*.6&&gr.bottom>vh*.4)};
  const fire=()=>{t=0;if(busy()){t=setTimeout(fire,7000);return}n++;const c=CAUSES[1+Math.floor(Math.random()*(CAUSES.length-1))];
   raiseAlarm(c,!window.MUSIC_||MUSIC_.on());if(window.GUIDE_)GUIDE_.speak('Alarm: '+c[1].charAt(0).toLowerCase()+c[1].slice(1)+'!','Press ACK in the red banner to calm the floor.',9000,{force:true})};
  const next=(a,b)=>{clearTimeout(t);t=0;if(n>=3)return;t=setTimeout(fire,(a+Math.random()*(b-a))*1000)};
- return{start:()=>next(30,70),after:()=>next(60,120),reset:()=>{n=0;next(30,70)},stop:()=>{clearTimeout(t);t=0}}})();
+ return{start:()=>next(60,90),after:()=>next(120,180),reset:()=>next(60,90),stop:()=>{clearTimeout(t);t=0}}})();
 window.RND_=RND;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){sirenOff();if(isAlarm())setSil(true)}});
 const tz=o=>{try{return new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:'Asia/Kolkata',hour12:false},o)).format(new Date())}catch(e){return''}};
@@ -1541,8 +1548,8 @@ const clk=()=>{$('clk').textContent='IST '+tz({hour:'2-digit',minute:'2-digit'})
 /* chapter 1: the kid grows up on the way to the degree */
 const GRADCAP='<path d="M-10 -64a10 10 0 0 1 20 -2q-5-3-9 0q-6-4-11 2Z" fill="#2b2233" stroke="'+INK+'" stroke-width="2"/><path d="M-16 -72L0 -78L16 -72L0 -66Z" fill="#1d1a2b" stroke="#fff" stroke-width="1.5"/><path d="M12 -72v10" stroke="#ffd23f" stroke-width="2.5"/><circle cx="12" cy="-61" r="2.5" fill="#ffd23f"/>';
 put('kidsvg','<g class="v on">'+W(0,0,{walk:1,s:.74,v:'#3fa7ff',hair:1,behind:'<rect x="-21" y="-53" width="12" height="24" rx="5" fill="#ff4f7b" stroke="'+INK+'" stroke-width="2.5"/>'})+'</g><g class="v">'+W(0,0,{walk:1,s:.88,v:'#46e88a',hair:1,tool:'book'})+'</g><g class="v">'+W(0,0,{walk:1,s:1,v:'#2c3d63',hair:1,tool:'scroll',topx:GRADCAP})+'</g><circle class="poof" cx="0" cy="-40" r="34" fill="none" stroke="#ffd23f" stroke-width="4" style="transform-box:fill-box;transform-origin:center"/>');
-const jsc=$('jscene'),kid=$('kid'),kidV=[...kid.querySelectorAll('.v')],jcs=[...document.querySelectorAll('.jc')],blds=[...document.querySelectorAll('.bld')];let kv=-1,kx=-1,kT=0;
-const kidFrame=vh=>{const r=jsc.getBoundingClientRect();if(r.bottom<-80||r.top>vh+80)return;const q=Math.min(1,Math.max(0,(vh*.92-r.top)/(vh*.5)));const x=r.width*(1/6+q*4/6)-kid.offsetWidth/2;
+const sparkS=$('spark'),jsc=$('jscene'),kid=$('kid'),kidV=[...kid.querySelectorAll('.v')],jcs=[...document.querySelectorAll('.jc')],blds=[...document.querySelectorAll('.bld')];let kv=-1,kx=-1,kT=0;
+const kidFrame=vh=>{const r=jsc.getBoundingClientRect();if(r.bottom<-80||r.top>vh+80)return;const sr=sparkS.getBoundingClientRect(),sp=Math.min(1,Math.max(0,-sr.top/Math.max(1,sr.height-vh))),q=Math.min(1,Math.max(0,(sp-.05)/.68));const x=r.width*(1/6+q*4/6)-kid.offsetWidth/2;
  if(Math.abs(x-kx)>.5){kx=x;kid.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';kid.classList.remove('still');clearTimeout(kT);kT=setTimeout(()=>kid.classList.add('still'),160)}
  const v=q<.47?0:q<.97?1:2;if(v!==kv){if(kv>=0){kid.classList.remove('pf');void kid.offsetWidth;kid.classList.add('pf')}kv=v;kidV.forEach((g,i)=>g.classList.toggle('on',i===v));jcs.forEach((c,i)=>c.classList.toggle('on',i===v));blds.forEach((b,i)=>b.classList.toggle('on',i===v));famSet(v===2)}};
 /* chapter 1: the family turns up for graduation */
@@ -1921,7 +1928,14 @@ const game=(()=>{
  let w=0,h=0,gy=0,u=1,state='idle',vis=false,kb=false,raf=0,last=0,best=0,p,obs,spd,dist,score,next;
  try{best=+localStorage.getItem('og-forklift-hi')||0}catch(e){}
  const pad=n=>String(Math.floor(n)).padStart(5,'0');ghi.textContent=pad(best);
- const reset=()=>{p={y:0,vy:0,duck:false,air:false};obs=[];spd=6.4;dist=0;score=0;next=420};
+ let lastM=0;
+ /* arcade sounds, like the browser dinosaur: a blip on jump, a ding every 100 points, a sad tune on a crash */
+ const snd=k=>{try{if(!AC||(window.MUSIC_&&!MUSIC_.on())||document.hidden)return;actx=actx||new AC();if(actx.state==='suspended')actx.resume();const c=actx,t=c.currentTime+.01;
+  const tone=(f1,f2,at,dur,type,vol)=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f1,t+at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+at+dur);g.gain.setValueAtTime(0,t+at);g.gain.linearRampToValueAtTime(vol,t+at+.005);g.gain.setValueAtTime(vol,t+at+dur*.7);g.gain.linearRampToValueAtTime(0,t+at+dur);o.connect(g);g.connect(c.destination);o.start(t+at);o.stop(t+at+dur+.02)};
+  if(k==='jump')tone(540,1020,0,.09,'square',.035);
+  else if(k==='pt'){tone(1046,0,0,.07,'square',.03);tone(1568,0,.08,.16,'square',.03)}
+  else if(k==='over'){tone(160,60,0,.18,'sawtooth',.06);tone(523,0,.12,.16,'triangle',.08);tone(440,0,.3,.16,'triangle',.08);tone(349,0,.48,.18,'triangle',.08);tone(262,220,.68,.5,'triangle',.09)}}catch(e){}};
+ const reset=()=>{p={y:0,vy:0,duck:false,air:false};obs=[];spd=6.4;dist=0;score=0;next=420;lastM=0};
  reset();
  const PX=()=>Math.max(26,w*.07);
  const T=[{k:'cone',w:22,h:36},{k:'pallet',w:58,h:22},{k:'boxes',w:38,h:50},{k:'puddle',w:46,h:8},{k:'pipe',w:78,b:44,top:1},{k:'drone',w:44,h:20,b:46}];
@@ -1957,16 +1971,16 @@ const game=(()=>{
   ctx.restore()};
  const draw=(crash)=>{if(!w)return;drawBg();obs.forEach(drawObs);drawFork(crash)};
  const hit=o=>{const x0=PX()+8*u,x1=PX()+78*u,top=gy-p.y-((p.duck&&!p.air)?36:62)*u,bot=gy-p.y-2;return x1>o.x+4*u&&x0<o.x+o.w-4*u&&top<o.bot-2&&bot>o.top+2};
- const update=k=>{spd=Math.min(14,spd+.0017*k);const mv=spd*u*k;dist+=mv;score+=spd*k*.09;
+ const update=k=>{spd=Math.min(14,spd+.0017*k);const mv=spd*u*k;dist+=mv;score+=spd*k*.09;{const m=Math.floor(score/100);if(m>lastM){lastM=m;snd('pt')}}
   if(p.air){p.y+=p.vy*k;p.vy-=(p.duck?1.7:.74)*u*k;if(p.y<=0){p.y=0;p.vy=0;p.air=false}}
   obs.forEach(o=>o.x-=mv);obs=obs.filter(o=>o.x+o.w>-10);next-=mv;if(next<=0)spawn();
   for(const o of obs)if(hit(o))return over()};
  const MSG=['The cone won this round.','That pallet was not in the MES.','Forklift met obstacle. Obstacle unimpressed.','Safety first. Shift restarts now.','Unplanned stop. Supervisor is on the way.'];
  const show=(t,m)=>{gt.textContent=t;gm.textContent=m;ovl.hidden=false};
- const over=()=>{state='over';if(score>best){best=score;ghi.textContent=pad(best);try{localStorage.setItem('og-forklift-hi',String(Math.floor(best)))}catch(e){}}draw(true);show('Line stopped! Score '+pad(score),MSG[Math.floor(Math.random()*MSG.length)]+' Space or tap to retry.')};
+ const over=()=>{state='over';snd('over');if(score>best){best=score;ghi.textContent=pad(best);try{localStorage.setItem('og-forklift-hi',String(Math.floor(best)))}catch(e){}}draw(true);show('Line stopped! Score '+pad(score),MSG[Math.floor(Math.random()*MSG.length)]+' Space or tap to retry.')};
  const loop=t=>{if(state!=='run'||!vis){raf=0;return}const k=Math.min(3,(t-last)/16.67||1);last=t;update(k);if(state==='run'){draw();gsc.textContent=pad(score)}raf=requestAnimationFrame(loop)};
  const start=()=>{if(state==='idle'||state==='over')reset();state='run';ovl.hidden=true;last=performance.now();if(!raf&&vis)raf=requestAnimationFrame(loop)};
- const jump=()=>{if(state!=='run'){start();return}if(!p.air){p.air=true;p.vy=13.4*u}};
+ const jump=()=>{if(state!=='run'){start();return}if(!p.air){p.air=true;p.vy=13.4*u;snd('jump')}};
  const duck=v=>{p.duck=v};
  cv.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
  const jb=$('gjump'),db=$('gduck');
