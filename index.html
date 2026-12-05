@@ -285,6 +285,12 @@ body{background:#1d1a2b}
 .fam .cfp{opacity:0;transform-box:fill-box;transform-origin:center}
 .fam.on .cfp{animation:cfall 1.8s linear infinite}@keyframes cfall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(124px) rotate(300deg)}}
 .fam:not(.on) *{animation-play-state:paused}
+#kid .gf,#kid .gfa{display:none}
+#kid.hug .gf,#kid.hug .gfa{display:inline}
+#kid.hug .gf,#kid.hug .gfa{animation:gfin .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes gfin{from{opacity:0;transform:translateX(14px)}}
+#kid .hrt{transform-box:fill-box;transform-origin:center;animation:hrt 1.8s ease-out infinite}
+@keyframes hrt{0%{opacity:0;transform:translateY(6px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translateY(-16px) scale(1.1)}}
 .fam .fw{display:none}.fam.on .fw{display:inline}
 .fam .fw .tr{animation:fwtr 1.8s ease-out infinite;animation-delay:var(--d)}
 @keyframes fwtr{0%{opacity:1;transform:translateY(40px)}30%{opacity:1;transform:translateY(0)}34%,100%{opacity:0;transform:translateY(0)}}
@@ -416,7 +422,7 @@ body{background:#1d1a2b}
 .bld.on .ln{stroke:#ffd23f}
 .dood{animation:bob 3.2s ease-in-out infinite}
 .flag{transform-box:fill-box;transform-origin:0 50%;animation:flag 1.4s ease-in-out infinite}@keyframes flag{50%{transform:scaleX(.8) skewY(6deg)}}
-#kid{position:absolute;bottom:-3px;left:0;width:clamp(40px,4.6vw,58px);will-change:transform;z-index:2}
+#kid{position:absolute;bottom:-3px;left:0;width:clamp(32px,4.6vw,58px);will-change:transform;z-index:2}
 #kid svg{width:100%;height:auto;display:block;overflow:visible}
 #kid .v{display:none}#kid .v.on{display:inline}
 #kid.still .lg1,#kid.still .lg2{animation-play-state:paused}
@@ -551,7 +557,7 @@ body{background:#1d1a2b}
 <div class="mk" aria-hidden="true"></div><div class="chap" data-c="plant" style="--z:4;--c:#f4efe6"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#f4efe6"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
 <section class="plant" id="plant" data-anim>
  <div class="pin">
-  <div class="ph"><div><span class="kick" style="margin-bottom:8px">Chapter 3 &middot; Jan 2024 to now</span><h2>Into the plant</h2></div><p>At ROIMA Intelligence I work on every floor of the factory, from the robot cell to the ERP. Keep scrolling to ride the line, and tap anyone to see what they are up to.</p></div>
+  <div class="ph"><div><span class="kick" style="margin-bottom:8px">Chapter 3 &middot; Jan 2024 to now</span><h2>Into the plant</h2></div><p>At ROIMA Intelligence I work towards every floor of the factory, from the field device to the ERP. Keep scrolling to ride the line, and tap anyone to see what they are up to.</p></div>
   <div class="strip" id="strip">
    <div class="stn">
     <div class="art hsw" style="background:#ffe9a8"><div class="bub" role="status" aria-live="polite"></div><svg viewBox="0 0 600 380" aria-label="Field level: forklift, robot, conveyor and a technician at the PLC"><g id="sA"></g></svg></div>
@@ -1545,7 +1551,7 @@ const clk=()=>{$('clk').textContent='IST '+tz({hour:'2-digit',minute:'2-digit'})
 
 /* chapter 1: the kid grows up on the way to the degree */
 const GRADCAP='<path d="M-10 -64a10 10 0 0 1 20 -2q-5-3-9 0q-6-4-11 2Z" fill="#2b2233" stroke="'+INK+'" stroke-width="2"/><path d="M-16 -72L0 -78L16 -72L0 -66Z" fill="#1d1a2b" stroke="#fff" stroke-width="1.5"/><path d="M12 -72v10" stroke="#ffd23f" stroke-width="2.5"/><circle cx="12" cy="-61" r="2.5" fill="#ffd23f"/>';
-put('kidsvg','<g class="v on">'+W(0,0,{walk:1,s:.74,v:'#3fa7ff',hair:1,behind:'<rect x="-21" y="-53" width="12" height="24" rx="5" fill="#ff4f7b" stroke="'+INK+'" stroke-width="2.5"/>'})+'</g><g class="v">'+W(0,0,{walk:1,s:.88,v:'#46e88a',hair:1,tool:'book'})+'</g><g class="v">'+W(0,0,{walk:1,s:1,v:'#2c3d63',hair:1,tool:'scroll',topx:GRADCAP})+'</g><circle class="poof" cx="0" cy="-40" r="34" fill="none" stroke="#ffd23f" stroke-width="4" style="transform-box:fill-box;transform-origin:center"/>');
+put('kidsvg','<g class="v on">'+W(0,0,{walk:1,s:.74,v:'#3fa7ff',hair:1,behind:'<rect x="-21" y="-53" width="12" height="24" rx="5" fill="#ff4f7b" stroke="'+INK+'" stroke-width="2.5"/>'})+'</g><g class="v">'+W(0,0,{walk:1,s:.88,v:'#46e88a',hair:1,tool:'book'})+'</g><g class="gf"><g transform="translate(21 0) scale(-.94 .94)"><path d="M-4 -26 L-5 0M4 -26 L5 0" stroke="#6c3cf0" stroke-width="7" stroke-linecap="round"/><path d="M-11 -50q11-6 22 0l6 30h-34Z" fill="#ff8fb8" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M-12 -60q-4 14 0 22" fill="none" stroke="#2b2233" stroke-width="6" stroke-linecap="round"/><circle cy="-63" r="10" fill="#d9a273" stroke="'+INK+'" stroke-width="2.5"/><circle cx="4" cy="-64" r="1.7" fill="'+INK+'"/><path d="M2 -58q4 4 8 0" fill="#fff" stroke="'+INK+'" stroke-width="1.6"/><circle cx="7" cy="-59" r="2.2" fill="#ff8fb8" opacity=".8"/><path d="M-11 -62a11 11 0 0 1 22 -3v4q-3-6-10-6q-8 0-12 9Z" fill="#2b2233" stroke="'+INK+'" stroke-width="2"/></g></g><g class="v">'+W(0,0,{walk:1,s:1,v:'#2c3d63',hair:1,tool:'scroll',topx:GRADCAP})+'</g><g class="gfa"><path d="M14 -46Q4 -57 -9 -50" fill="none" stroke="#d9a273" stroke-width="6" stroke-linecap="round"/><circle cx="-10" cy="-50" r="4" fill="#d9a273" stroke="'+INK+'" stroke-width="1.5"/><path class="hrt" d="M10 -86c-3-5-10-2-8 3l8 7 8-7c2-5-5-8-8-3Z" fill="#ff4f7b" stroke="'+INK+'" stroke-width="1.5"/></g><circle class="poof" cx="0" cy="-40" r="34" fill="none" stroke="#ffd23f" stroke-width="4" style="transform-box:fill-box;transform-origin:center"/>');
 const sparkS=$('spark'),jsc=$('jscene'),kid=$('kid'),kidV=[...kid.querySelectorAll('.v')],jcs=[...document.querySelectorAll('.jc')],blds=[...document.querySelectorAll('.bld')];let kv=-1,kx=-1,kT=0;
 const kidFrame=vh=>{const r=jsc.getBoundingClientRect();if(r.bottom<-80||r.top>vh+80)return;const sr=sparkS.getBoundingClientRect(),sp=Math.min(1,Math.max(0,-sr.top/Math.max(1,sr.height-vh))),q=Math.min(1,Math.max(0,(sp-.05)/.68));const x=r.width*(1/6+q*4/6)-kid.offsetWidth/2;
  if(Math.abs(x-kx)>.5){kx=x;kid.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';kid.classList.remove('still');clearTimeout(kT);kT=setTimeout(()=>kid.classList.add('still'),160)}
@@ -1567,8 +1573,7 @@ const kidFrame=vh=>{const r=jsc.getBoundingClientRect();if(r.bottom<-80||r.top>v
  put('famsvg','<g class="cfw">'+cf+'</g>'+
   P({x:-86,s:.82,v:'#ff4f7b',p:'#ff4f7b',dress:1,drape:'#ffd23f',hair:'long',act:'clap',d:0})+
   P({x:-55,s:.9,v:'#3fa7ff',hair:'short',act:'cheer',jump:1,d:.15})+
-  P({x:54,s:.62,v:'#ffd23f',p:'#ff8a1f',dress:1,hair:'tails',act:'cheer',jump:1,flip:1,d:.3})+
-  P({x:86,s:.78,v:'#46e88a',p:'#46e88a',dress:1,drape:'#fff6c8',hair:'grey',sk:'#b77c50',act:'clap',flip:1,d:.45})+
+  P({x:74,s:.76,v:'#ffd23f',p:'#ff8a1f',dress:1,hair:'tails',act:'cheer',jump:1,flip:1,d:.3})+
   (()=>{const C=['#ffd23f','#ff4f7b','#46e88a','#3fa7ff','#ff8a1f','#fff'];return [[-96,-200,0],[16,-252,.45],[104,-186,.9],[-28,-168,1.3]].map(([x,y,d],k)=>{let r='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180;r+='<path d="M'+(Math.sin(a)*9).toFixed(1)+' '+(-Math.cos(a)*9).toFixed(1)+'L'+(Math.sin(a)*40).toFixed(1)+' '+(-Math.cos(a)*40).toFixed(1)+'" stroke="'+C[(i+k)%6]+'" stroke-width="4" stroke-linecap="round"/><circle cx="'+(Math.sin(a+.26)*49).toFixed(1)+'" cy="'+(-Math.cos(a+.26)*49).toFixed(1)+'" r="2.8" fill="'+C[(i+k+2)%6]+'"/>'}
    return '<g class="fw" transform="translate('+x+' '+y+')" style="--d:'+d+'s"><path class="tr" d="M0 '+(-y-20)+'V0" stroke="#fff6c8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 7" pathLength="100"/><g class="rays">'+r+'</g></g>'}).join('')})());}
 const fam=$('fam');let famOn=false,famT=0;
@@ -1583,7 +1588,7 @@ const celebrate=()=>{try{if(!actx||!opened||!MUSIC.on()||document.hidden)return;
  [0,.45,.9,1.3,1.8,2.25].forEach(d=>{const t=t0+d,w=c.createOscillator(),wg=c.createGain();w.type='sine';w.frequency.setValueAtTime(700,t);w.frequency.exponentialRampToValueAtTime(1900,t+.5);wg.gain.setValueAtTime(0,t);wg.gain.linearRampToValueAtTime(.025,t+.08);wg.gain.linearRampToValueAtTime(0,t+.52);w.connect(wg);wg.connect(out);w.start(t);w.stop(t+.55);
   const g=src(boomB,t+.54,240,.8,.55,'lowpass');g.gain.setValueAtTime(.55,t+.54);g.gain.exponentialRampToValueAtTime(.001,t+1.4);
   for(let k=0;k<9;k++)src(clap,t+.62+Math.random()*.45,3000+Math.random()*2500,2,.07)})}catch(e){}};
-const famSet=on=>{if(on===famOn)return;famOn=on;fam.classList.toggle('on',on);if(on&&Date.now()-famT>6000){famT=Date.now();celebrate()}};
+const famSet=on=>{if(on===famOn)return;famOn=on;fam.classList.toggle('on',on);kid.classList.toggle('hug',on);if(on&&Date.now()-famT>6000){famT=Date.now();celebrate()}};
 
 /* chapter 2 typing + counter */
 const code=[['k','def '],['','recommend(song):\n'],['c','  # decision tree, 2022\n'],['','  return model.predict(song)\n\n'],['k','module '],['','counter16(clk, q);\n'],['','  always @(posedge clk)\n'],['','    q <= q + 1;\n'],['k','endmodule']];
