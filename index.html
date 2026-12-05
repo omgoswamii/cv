@@ -1323,13 +1323,25 @@ const alb=$('alb'),calmEl=$('calm'),alsil=$('alsil');
 const setSil=v=>{alsil.disabled=v;alsil.textContent=v?'SIREN OFF':'SILENCE'};
 const panic=on=>{document.body.classList.toggle('panic',on);if(window.MUSIC_)MUSIC_.duck(on);if(window.GUIDE_)on?GUIDE_.speak('Alarm on line 1!','Press ACK on the HMI or in the red banner.',9000,{force:true}):GUIDE_.speak('Phew','Everyone is calm again. Back to the tour.');alb.hidden=!on;if(on){clearTimeout(sleepT);op.classList.add('awake');setSil(false)}else op.classList.remove('awake')};
 const isAlarm=()=>hmi.classList.contains('alarm');
-const ack=()=>{setSt('','LINE 1 RUNNING');panic(false);sirenOff();calmEl.classList.remove('go');void calmEl.offsetWidth;calmEl.classList.add('go');say(view,null,'Acknowledged','Alarm cleared. Everyone breathes out and the line is running again.')};
+const ack=()=>{setSt('','LINE 1 RUNNING');panic(false);if(window.RND_)RND_.after();sirenOff();calmEl.classList.remove('go');void calmEl.offsetWidth;calmEl.classList.add('go');say(view,null,'Acknowledged','Alarm cleared. Everyone breathes out and the line is running again.')};
 $('kgo').onclick=()=>{if(hmi.classList.contains('standby'))return startVisit();if(isAlarm())return say(view,null,'Acknowledge first','An active alarm blocks START. Press ACK.');setSt('','LINE 1 RUNNING');say(view,null,'Line started','Raw material is moving again.')};
 $('kst').onclick=()=>{if(isAlarm())return say(view,null,'Acknowledge first','The line is already down. Press ACK to clear the alarm.');setSt('stop','LINE 1 STOPPED');say(view,null,'Line stopped','Planned stop. Press START when ready.')};
-$('kal').onclick=()=>{if(isAlarm())return say(view,null,'Alarm already active','Press ACK to calm everyone down.');setSt('alarm','ALARM: CONVEYOR JAM');panic(true);sirenOn();say(view,null,'Alarm raised','Conveyor jam on line 1! The supervisor is already asking if we are on plan. Press ACK to calm the floor.')};
+/* alarm causes; the random ones pick from the rest of the list */
+const CAUSES=[['CONVEYOR JAM','Conveyor jam on line 1'],['FILLER LOW AIR','Filler 2 is low on air pressure'],['PLC COMMS LOST','PLC 4 stopped talking to SCADA'],['LABELLER EMPTY','The labeller ran out of labels'],['TANK T1 HIGH','Tank T1 is at high level'],['ORDER MISSING','Process order missing from the ERP'],['CHECKWEIGHER','Checkweigher is rejecting too many packs'],['CAPPER TORQUE','Capper torque out of range']];
+const raiseAlarm=(c,siren)=>{setSt('alarm','ALARM: '+c[0]);const sp=alb.querySelector('span'),b=document.createElement('b');b.textContent='Alarm';sp.replaceChildren(b,document.createTextNode(c[1]));panic(true);if(siren)sirenOn();else setSil(true)};
+$('kal').onclick=()=>{if(isAlarm())return say(view,null,'Alarm already active','Press ACK to calm everyone down.');raiseAlarm(CAUSES[0],true);say(view,null,'Alarm raised','Conveyor jam on line 1! The supervisor is already asking if we are on plan. Press ACK to calm the floor.')};
 $('kak').onclick=()=>{if(isAlarm())ack();else say(view,null,'Nothing to acknowledge','No active alarms. Try ALARM first.')};
 alsil.onclick=()=>{sirenOff();setSil(true)};
 $('alack').onclick=ack;
+window.RND_=null;
+/* random alarms during the tour: up to three per visit, never on the gate, in the game or in an open job card */
+const RND=(()=>{let t=0,n=0;
+ const busy=()=>{const it=$('intro'),gr=$('game').getBoundingClientRect(),vh=innerHeight;return !started||document.hidden||isAlarm()||(it&&!it.hidden)||!zm.hidden||document.body.classList.contains('panic')||(gr.top<vh*.6&&gr.bottom>vh*.4)};
+ const fire=()=>{t=0;if(busy()){t=setTimeout(fire,7000);return}n++;const c=CAUSES[1+Math.floor(Math.random()*(CAUSES.length-1))];
+  raiseAlarm(c,!window.MUSIC_||MUSIC_.on());if(window.GUIDE_)GUIDE_.speak('Alarm: '+c[1].charAt(0).toLowerCase()+c[1].slice(1)+'!','Press ACK in the red banner to calm the floor.',9000,{force:true})};
+ const next=(a,b)=>{clearTimeout(t);t=0;if(n>=3)return;t=setTimeout(fire,(a+Math.random()*(b-a))*1000)};
+ return{start:()=>next(30,70),after:()=>next(60,120),reset:()=>{n=0;next(30,70)},stop:()=>{clearTimeout(t);t=0}}})();
+window.RND_=RND;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){sirenOff();if(isAlarm())setSil(true)}});
 const tz=o=>{try{return new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:'Asia/Kolkata',hour12:false},o)).format(new Date())}catch(e){return''}};
 const clk=()=>{$('clk').textContent='IST '+tz({hour:'2-digit',minute:'2-digit'});$('clk2').textContent=tz({hour:'2-digit',minute:'2-digit',second:'2-digit'})};clk();setInterval(clk,1000);
@@ -1481,9 +1493,9 @@ $('startv').addEventListener('click',()=>{if(opening)return;opening=true;const f
  const RMi=matchMedia('(prefers-reduced-motion: reduce)').matches;
  intro.classList.add('opening');
  setTimeout(()=>{intro.classList.add('done');document.documentElement.classList.remove('lock');window.scrollTo({top:0,behavior:'instant'})},RMi?300:2750);
- setTimeout(()=>{intro.hidden=true;opening=false;if(first)startVisit();else{SB.ding();if(window.GUIDE_)GUIDE_.update('top',0)}setTops&&setTops()},RMi?700:3400)});
+ setTimeout(()=>{intro.hidden=true;opening=false;if(first)startVisit();else{SB.ding();RND.reset();if(window.GUIDE_)GUIDE_.update('top',0)}setTops&&setTops()},RMi?700:3400)});
 /* back to the gate after the end of the tour: the shutter stays shut until start is pressed again */
-const showIntro=()=>{intro.classList.remove('opening');intro.hidden=false;void intro.offsetWidth;intro.classList.remove('done');document.documentElement.classList.add('lock');setTimeout(()=>{try{$('startv').focus({preventScroll:true})}catch(e){}},700)};
+const showIntro=()=>{if(isAlarm())ack();RND.stop();intro.classList.remove('opening');intro.hidden=false;void intro.offsetWidth;intro.classList.remove('done');document.documentElement.classList.add('lock');setTimeout(()=>{try{$('startv').focus({preventScroll:true})}catch(e){}},700)};
 /* chapter 5: the cabin, built once, driven by scroll */
 const FL=(()=>{
  const svg=$('cabsvg'),sec=$('road');
@@ -1832,7 +1844,7 @@ const GUIDE=(()=>{
 })();
 window.GUIDE_=GUIDE;
 let started=false;
-const startVisit=()=>{if(started)return;started=true;document.body.classList.add('visiting');SB.ding();
+const startVisit=()=>{if(started)return;started=true;document.body.classList.add('visiting');SB.ding();RND.start();
  setSt('stop','LINE 1 STARTING...');$('vtag').textContent='> visitor checked in. enjoy the tour';
  setTimeout(()=>{hmi.classList.remove('standby');setSt('','LINE 1 RUNNING');const sv=document.querySelector('#view svg');if(sv&&sv.unpauseAnimations&&!RMq())sv.unpauseAnimations();track()},1000)};
 document.querySelectorAll('.gopen').forEach(b=>b.addEventListener('click',()=>{const g=b.closest('.gift');const o=!g.classList.contains('open');g.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.querySelector('.hint2').textContent=o?'unwrapped, enjoy':'tap to unwrap';if(o)SB.award(b)}));
