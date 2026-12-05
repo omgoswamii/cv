@@ -175,7 +175,7 @@ html.lock,html.lock body{overflow:hidden}
  <a href="#spark"><span>1 The spark</span><i></i></a>
  <a href="#firstcode"><span>2 First code</span><i></i></a>
  <a href="#plant"><span>3 The plant</span><i></i></a>
- <a href="#mes"><span>4 Control room</span><i></i></a>
+ <a href="#mes"><span>4 Control room (play)</span><i></i></a>
  <a href="#jobs"><span>5 Job sheet</span><i></i></a>
  <a href="#road"><span>6 On site</span><i></i></a>
  <a href="#night"><span>7 Work never ends</span><i></i></a>
@@ -506,6 +506,20 @@ body{background:#1d1a2b}
 .card .d{font:400 22px/1 VT323,monospace;background:var(--y);border:2px solid var(--ink);border-radius:6px;padding:2px 8px;white-space:nowrap}
 .card .who{margin:4px 0 8px;font-weight:700}
 .card ul{margin:0;padding-left:20px}
+.icard{cursor:pointer;transition:transform .2s,box-shadow .2s}
+.icard:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.icard .who{margin:4px 0 2px}
+.icard .sum{margin:0;color:#3b3850}
+.ic-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.ic-b>div{overflow:hidden}
+.icard.open .ic-b{grid-template-rows:1fr}
+.icard .ic-b ul{margin-top:10px}
+.icard .tg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.icard .tg span{font:400 16px/1 VT323,monospace;border:2px solid var(--ink);border-radius:12px;padding:3px 9px;background:#bdf0d2}
+.ic-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:36px;padding:4px 12px;border:2px solid var(--ink);border-radius:18px;background:var(--y);color:var(--ink);font:700 14px "DM Sans",sans-serif;cursor:pointer}
+.ic-btn svg{width:12px;height:8px;transition:transform .3s}
+.icard.open .ic-btn svg{transform:rotate(180deg)}
+.ic-btn:focus-visible{outline:3px solid #1d5fd0;outline-offset:2px}
 @media(max-width:860px){.fc .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="mk" aria-hidden="true"></div><div class="chap" data-c="firstcode" style="--z:3;--c:#bdf0d2"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#bdf0d2"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
@@ -516,8 +530,8 @@ body{background:#1d1a2b}
    <h2 class="rv">First code, first silicon</h2>
    <p class="lead rv">Two summer internships pulled me in two directions: software that people use, and hardware that counts in binary.</p>
    <div class="cards">
-    <div class="card rv"><div class="top"><h3>Python Summer Intern</h3><span class="d">May to Jun 2022</span></div><p class="who">Inexture Solutions, Ahmedabad</p><ul><li>Implemented data structures and algorithms in Python; built and maintained websites with Django.</li><li>Built a machine-learning music recommender (Decision Tree Classifier), an ATM simulator (withdrawal, deposit, PIN protection, balance check, customer profiles) and a school records manager.</li></ul></div>
-    <div class="card rv"><div class="top"><h3>ECE Summer Intern</h3><span class="d">May to Jun 2023</span></div><p class="who">eInfochips (An Arrow Company), Ahmedabad</p><ul><li>Studied semiconductor fundamentals with a focus on FinFET technology.</li><li>Designed and implemented a 16-bit counter with the OpenROAD open-source EDA flow.</li></ul></div>
+    <div class="card icard rv" aria-label="Internship: Python Summer Intern"><div class="top"><h3>Python Summer Intern</h3><span class="d">May to Jun 2022</span></div><p class="who">Inexture Solutions, Ahmedabad</p><p class="sum">Python, Django and a machine-learning music recommender.</p><div class="ic-b" id="icd1"><div><ul><li>Implemented data structures and algorithms in Python; built and maintained websites with Django.</li><li>Built a machine-learning music recommender (Decision Tree Classifier), an ATM simulator (withdrawal, deposit, PIN protection, balance check, customer profiles) and a school records manager.</li></ul><p class="tg"><span>Python</span><span>Django</span><span>Data structures</span><span>Decision trees</span></p></div></div><button class="ic-btn" type="button" aria-expanded="false" aria-controls="icd1"><span>More details</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div class="card icard rv" aria-label="Internship: ECE Summer Intern"><div class="top"><h3>ECE Summer Intern</h3><span class="d">May to Jun 2023</span></div><p class="who">eInfochips (An Arrow Company), Ahmedabad</p><p class="sum">FinFET basics and a 16-bit counter on an open-source chip flow.</p><div class="ic-b" id="icd2"><div><ul><li>Studied semiconductor fundamentals with a focus on FinFET technology.</li><li>Designed and implemented a 16-bit counter with the OpenROAD open-source EDA flow.</li></ul><p class="tg"><span>Semiconductors</span><span>FinFET</span><span>OpenROAD</span><span>EDA flow</span></p></div></div><button class="ic-btn" type="button" aria-expanded="false" aria-controls="icd2"><span>More details</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
    </div>
   </div>
   <div class="px" data-s=".08">
@@ -607,6 +621,41 @@ body{background:#1d1a2b}
 .brg::after{right:-38px;border-top:18px solid var(--o)}
 .brg.err{background:#6a1428}
 #ei-q{font-style:normal;background:#ff4f7b;color:#fff;border-radius:8px;padding:0 6px;margin-left:4px}#ei-q:empty{display:none}
+.playtag{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0;font:400 18px/1 VT323,monospace;color:#7a3d00}
+.playtag span{background:var(--ink);color:var(--y);border-radius:14px;padding:4px 10px;animation:bl 1.6s steps(2) infinite}
+.mplay{position:absolute;inset:-6px;z-index:8;display:grid;place-items:center;background:#ffe3ccd6;border-radius:16px;transition:opacity .4s,visibility .4s}
+.mplay.gone{opacity:0;visibility:hidden}
+.mplay .pc{background:#13203a;color:#eaf2ff;border:4px solid var(--ink);border-radius:18px;box-shadow:0 8px 0 var(--ink);padding:20px 24px;text-align:center;max-width:430px;margin:12px}
+.mplay .pc small{display:inline-block;font:400 18px/1 VT323,monospace;color:var(--y);border:2px solid var(--y);border-radius:14px;padding:3px 10px}
+.mplay .pc b{display:block;font:400 clamp(21px,2.2vw,28px)/1.1 Bungee,Impact,sans-serif;color:var(--y);margin:12px 0 8px}
+.mplay .pc p{margin:0 0 16px;font-size:15px;line-height:1.45;color:#d5e1f5}
+#mplay .key.go{background:var(--y);animation:gopulse 2.2s ease-in-out infinite}
+.ch .key.y:not([disabled]){animation:gopulse 2.2s ease-in-out infinite}
+.ch:has(.key:not([disabled]))::before{content:"\25B6  Your move";flex-basis:100%;font:400 16px/1 VT323,monospace;color:#9a4a00;letter-spacing:.04em}
+@media (min-width:861px) and (min-height:600px){
+ .mes:not(.nopin).band{padding:0;height:118vh;height:118svh}
+ .mes:not(.nopin) .mpin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:clamp(12px,2.4vh,26px) max(3vw,16px)}
+ .mes:not(.nopin) .mpin>.wrap{width:100%}
+ .mes:not(.nopin) .mgrid{margin-top:0;grid-template-columns:minmax(0,1.8fr) minmax(300px,.82fr);align-items:center}
+ .mes:not(.nopin) .mside h2{font-size:clamp(26px,3vw,40px);margin:8px 0 0}
+ .mes:not(.nopin) .mside .lead{font-size:14px;line-height:1.45;margin:10px 0 12px}
+ .mes:not(.nopin) .mtask{position:relative;top:auto}
+ .mes:not(.nopin) .stack{gap:8px}
+ .mes:not(.nopin) .lyr{padding:22px 10px 9px}
+ .mes:not(.nopin) .tl{min-height:0;padding:6px 8px}
+ .mes:not(.nopin) .md{padding:6px 7px}
+ .mes:not(.nopin) .md ul{font-size:11.5px;line-height:1.25;margin-top:3px}
+ .mes:not(.nopin) .brg{padding:5px 10px;gap:4px 10px}
+ .mes:not(.nopin) .brg li{font-size:15px;padding:2px 7px}
+ .mes:not(.nopin) .l1 svg{max-height:23vh;max-height:23svh}
+ .mes:not(.nopin) #mt-body{padding:10px 12px 12px}
+ .mes:not(.nopin) #mt-body p{font-size:14px;margin-bottom:6px}
+}
+@media (max-width:860px){
+ .mside{display:contents}
+ .mside .kick{order:-5}.mside h2{order:-4}.mside .playtag{order:-3}.mside .lead{order:-2}
+ .mside h2,.mside .lead,.mside .playtag{margin:0}
+}
 .l3row{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:8px}
 .mods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .md{position:relative;display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px;transition:box-shadow .25s,transform .25s}
@@ -666,7 +715,7 @@ body{background:#1d1a2b}
 @media (max-width:1100px) and (min-width:861px){.mods{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){
  .mgrid{grid-template-columns:minmax(0,1fr)}
- .mtask{order:-1;top:6px;max-height:50vh;max-height:50svh;overflow:auto;z-index:7}
+ .mtask{order:-1;top:6px;max-height:50vh;max-height:50svh;overflow:auto;z-index:9}
  .mt-h{padding:8px 58px 8px 10px;font-size:17px}.l1n{display:none}
  #mt-body{padding:8px 10px 10px}#mt-body h3{font-size:16px;margin-bottom:4px}#mt-body p{margin-bottom:4px}
  .ch{margin-top:6px;gap:6px}.ch .key{min-height:40px;font-size:13.5px;padding:5px 10px}
@@ -685,10 +734,7 @@ body{background:#1d1a2b}
 </style>
 <div class="mk" aria-hidden="true"></div><div class="chap" data-c="mes" style="--z:5;--c:#ffe3cc"><svg class="wav" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22V40Z" fill="#ffe3cc"/><path d="M0 22C100 4 200 4 300 22S500 40 600 22 800 4 900 22 1100 40 1200 22" fill="none" stroke="#1d1a2b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="cdim" aria-hidden="true"></i>
 <section class="mes band" id="mes" data-anim aria-label="Chapter 4: run a work order through the ERP, MES and automation layers">
- <div class="wrap">
-  <span class="kick rv">Chapter 4 &middot; The control room</span>
-  <h2 class="rv">Run line 1 yourself</h2>
-  <p class="lead rv">This is the stack I design, build and support: the ERP on top, the MES in the middle and the machines at the bottom, with an integration layer and a real-time SCADA platform carrying data between them. Take one work order from the ERP to the shop floor and back, and make the calls the MES makes every shift.</p>
+ <div class="mpin"><div class="wrap">
   <div class="mgrid">
    <div class="stack" id="stack">
     <div class="lyr l4"><span class="lt">Enterprise layer &middot; ERP</span><span class="lv">Level 4</span>
@@ -718,15 +764,22 @@ body{background:#1d1a2b}
      <svg id="autosvg" viewBox="0 0 1000 210" aria-label="Line 1: motor, IoT sensor, filler, control panel, palletizing robot, PLC and the bottling conveyor"></svg>
     </div>
     <div class="toks" id="toks" aria-hidden="true"></div>
+    <div class="mplay" id="mplay"><div class="pc"><small>&#9654; Interactive simulation</small><b>You run line 1 this shift</b><p>One work order, eight decisions, about two minutes. Pick lots, log downtime, hold bad batches and ship the pallet.</p><button class="key go" id="mplayb" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8Z" fill="#1d1a2b"/></svg>Start the shift</button></div></div>
    </div>
+   <div class="mside">
+    <span class="kick rv">Chapter 4 &middot; The control room</span>
+    <h2 class="rv">Run line 1 yourself</h2>
+    <p class="playtag rv"><span>&#9654; Playable</span> 8 decisions &middot; about 2 minutes</p>
+    <p class="lead rv">This is the stack I design, build and support: the ERP on top, the MES in the middle and the machines at the bottom, with an integration layer and a real-time SCADA platform carrying data between them. Take one work order from the ERP to the shop floor and back, and make the calls the MES makes every shift.</p>
    <aside class="mtask" id="mtask" aria-label="Shift log: your next decision">
     <div class="mt-h"><span>Shift log<span class="l1n"> &middot; line 1</span></span><span id="mt-n">Step 1 of 8</span></div>
     <div id="mt-body" aria-live="polite"></div>
     <div class="kpis"><div><small>Good</small><b id="k-good">0</b></div><div><small>OEE</small><b id="k-oee">--</b></div><div><small>Downtime</small><b id="k-dt">0 min</b></div><div><small>Lot</small><b id="k-lot">--</b></div></div>
     <i class="mst" aria-hidden="true" aria-label="Control room: work order released"></i><i class="mst" aria-hidden="true" aria-label="Control room: right lot staged"></i><i class="mst" aria-hidden="true" aria-label="Control room: job started"></i><i class="mst" aria-hidden="true" aria-label="Control room: downtime reason"></i><i class="mst" aria-hidden="true" aria-label="Control room: quality hold"></i><i class="mst" aria-hidden="true" aria-label="Control room: lot labelled"></i><i class="mst" aria-hidden="true" aria-label="Control room: reported to ERP"></i><i class="mst" aria-hidden="true" aria-label="Control room: pallet shipped"></i>
    </aside>
+   </div>
   </div>
- </div>
+ </div></div>
 </section>
 </div>
 <style>
@@ -2058,7 +2111,7 @@ const MS=(()=>{
  const kp=(id,t)=>txt('k-'+id,t);
  const flash=(e,c='hot',ms=1700)=>{if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),ms)};
  const lit=(b,k)=>{const e=el(b).querySelector('[data-k="'+k+'"]');flash(e,'lit',2400)};
- const ctr=e=>{const a=e.getBoundingClientRect(),b=st.getBoundingClientRect();return[a.left-b.left+a.width/2,a.top-b.top+a.height/2]};
+ const ctr=e=>{const a=e.getBoundingClientRect(),b=st.getBoundingClientRect(),k=b.width/(st.offsetWidth||b.width)||1;return[(a.left-b.left+a.width/2)/k,(a.top-b.top+a.height/2)/k]};
  const ensure=e=>{const r=e.getBoundingClientRect(),vh=innerHeight,tr=task.getBoundingClientRect(),top=innerWidth<=860&&tr.top<vh*.3?Math.max(70,tr.bottom+8):70,bot=vh-70;
   if(r.top<top)scrollBy({top:r.top-top-8,behavior:RMm()?'auto':'smooth'});else if(r.bottom>bot)scrollBy({top:Math.min(r.bottom-bot+8,r.top-top),behavior:RMm()?'auto':'smooth'})};
  const fly=async(a,b,label,cls)=>{ensure(b);if(RMm()){flash(b);return}await sleep(120);const t=document.createElement('span');t.className='tok'+(cls?' '+cls:'');t.textContent=label;toks.append(t);
@@ -2066,7 +2119,9 @@ const MS=(()=>{
   try{await an.finished}catch(e){}t.remove();flash(b)};
  const award=i=>{if(marks[i])SB.award(marks[i])};
  const card=(n,t,p,btns,extra)=>{stepN.textContent=n;body.innerHTML='<h3>'+t+'</h3><p>'+p+'</p>'+(extra||'')+'<div class="ch"></div><div class="fb" hidden></div>';btnsSet(btns)};
- const btnsSet=btns=>{const ch=body.querySelector('.ch');ch.innerHTML='';(btns||[]).forEach(([l,fn,c])=>{const b=document.createElement('button');b.type='button';b.className='key '+(c||'');b.textContent=l;b.addEventListener('click',async()=>{if(busy)return;busy=true;try{await fn(b)}finally{busy=false}});ch.append(b)})};
+ const mplay=$('mplay'),hidePlay=()=>mplay.classList.add('gone');
+ $('mplayb').addEventListener('click',()=>{hidePlay();const b=body.querySelector('.ch .key.y');if(b){try{b.focus({preventScroll:true})}catch(e){}flash(b,'hot',1800)}if(window.GUIDE_)GUIDE_.speak('Your turn','Every decision is in the shift log on the right. Start with Release WO-1042.')});
+ const btnsSet=btns=>{const ch=body.querySelector('.ch');ch.innerHTML='';(btns||[]).forEach(([l,fn,c])=>{const b=document.createElement('button');b.type='button';b.className='key '+(c||'');b.textContent=l;b.addEventListener('click',async()=>{hidePlay();if(busy)return;busy=true;try{await fn(b)}finally{busy=false}});ch.append(b)})};
  const fb=(t,ok)=>{const f=body.querySelector('.fb');f.hidden=false;f.className='fb'+(ok?'':' no');f.textContent=t};
  const fmt=n=>n.toLocaleString('en-US');
  const run=on=>{st.classList.toggle('run',on);clearInterval(cntT);if(on)cntT=setInterval(()=>{good+=60;kp('good',fmt(good))},160)};
@@ -2137,12 +2192,16 @@ const MS=(()=>{
    card('Shift complete','WO-1042 is done','12,000 good bottles, OEE '+oee()+'%, 7 minutes of downtime with the right reason, one lot held and released on evidence, and the ERP in sync.'+(wrong?' You reclassified a reason on the way, which is exactly why reasons matter.':'')+' The first pallet is already on a truck to the customer. This loop, ERP to machine and back, is what I design, build and support for manufacturing and FMCG plants.',[['Run it again',async()=>reset(),'y']])},'y']]);
  const reset=()=>{['mtruck','mpal'].forEach(id=>{const e=el(id);e.getAnimations().forEach(a=>a.cancel());e.style.opacity='';e.style.transform=''});el('mpal').style.opacity=0;el('mtruck').style.transform='translateX(440px)';el('mcase').style.display='';run(false);st.classList.remove('down');el('ei').classList.remove('err');Object.keys(init).forEach(k=>txt(k,init[k]));txt('ei-q','');good=0;dtMin=0;wrong=0;kp('good','0');kp('oee','--');kp('dt','0 min');kp('lot','--');s1()};
  s1();
- return{reset}
+ const mesS=$('mes'),pinEl=mesS.querySelector('.mpin');
+ const wrapEl=pinEl.querySelector('.wrap');
+ const fit=()=>{mesS.classList.remove('nopin');wrapEl.style.transform='';if(innerWidth<=860||innerHeight<600)return;const H=wrapEl.offsetHeight,av=innerHeight-16;if(H<=av)return;const k=av/H;if(k>=.72)wrapEl.style.transform='scale('+k.toFixed(3)+')';else mesS.classList.add('nopin')};
+ {let ft=0;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,150)});addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit()}
+ return{reset,fit}
 })();
 document.head.insertAdjacentHTML('beforeend','<style>'+ARMCSS.join('')+'</style>');
 const SB=(()=>{
  const sb=$('sb'),sbn=$('sbn'),sbs=$('sbs'),sbp=$('sbp');
- const items=[...document.querySelectorAll('.hs,#op,.tk,.gopen,.mst')];const seen={};
+ const items=[...document.querySelectorAll('.hs,#op,.tk,.gopen,.mst,.icard')];const seen={};
  items.forEach(el=>{const k=(el.getAttribute('aria-label')||'story').replace(/\s+/g,' ');seen[k]=(seen[k]||0)+1;el.dataset.sid=k+'#'+seen[k]});
  const total=items.length;let found=new Set(),boxes=0,lastPt=null,lastT=0;
  try{const d=JSON.parse(localStorage.getItem('og-story-score')||'{}');(d.f||[]).forEach(id=>{if(items.some(e=>e.dataset.sid===id))found.add(id)});boxes=+d.b||0}catch(e){}
@@ -2189,7 +2248,7 @@ const GUIDE=(()=>{
   plant1:['Level 2, control room','Mind the supervisor reading over your shoulder.'],
   plant2:['Level 3, MES','My home turf. That printer only jams during audits.'],
   plant3:['Level 4, ERP','Where the plan finally meets reality.'],
-  mes:['Chapter 4','The control room. Run one work order through the whole stack and make the calls.'],
+  mes:['Chapter 4: playable','This one is a game. Press Start the shift and make the calls an MES makes.'],
   jobs:['Chapter 5','My job sheet. Tap any note to zoom in.'],
   road:['Chapter 6','Take your seat, 1A. That is me in 1B, waving. Scroll to fly.'],
   night:['Chapter 7','The work never ends: one day on call, morning through the night. Scroll the clock, and catch the falling boxes.'],
@@ -2230,6 +2289,7 @@ const startVisit=()=>{if(started)return;started=true;document.body.classList.add
  setSt('stop','LINE 1 STARTING...');$('vtag').textContent='> visitor checked in. enjoy the tour';
  setTimeout(()=>{hmi.classList.remove('standby');setSt('','LINE 1 RUNNING');const sv=document.querySelector('#view svg');if(sv&&sv.unpauseAnimations&&!RMq())sv.unpauseAnimations();track()},1000)};
 document.querySelectorAll('.gopen').forEach(b=>b.addEventListener('click',()=>{const g=b.closest('.gift');const o=!g.classList.contains('open');g.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.querySelector('.hint2').textContent=o?'unwrapped, enjoy':'tap to unwrap';if(o)SB.award(b)}));
+document.querySelectorAll('.icard').forEach(c=>{const b=c.querySelector('.ic-btn');c.addEventListener('click',e=>{if(e.target.closest('a')||(e.target.closest('.ic-b')&&!e.target.closest('.ic-btn')&&getSelection().toString()))return;const o=!c.classList.contains('open');c.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Less':'More details';if(o)SB.award(c)})});
 $('gcopy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText('goswamiom000@gmail.com');ok=true}catch(e){}$('gcopy').textContent=ok?'Email copied':'goswamiom000@gmail.com'};
 
 /* -------- scroll engine: transforms only, no smoothing loop -------- */
