@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Om Goswami | MES and SCADA Consultant</title>
+<meta name="description" content="Om Goswami, Senior Consultant for MES and SCADA at ROIMA Intelligence, Ahmedabad. Tech Lead for AVEVA Composable MES, AVEVA/Wonderware and ABB MES, SCADA, SAP and Infor M3 integration, SQL Server, C# and Angular.">
+<meta name="author" content="Om Goswami">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ohhhhhhhm.github.io/cv.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Om Goswami | MES and SCADA Consultant">
+<meta property="og:description" content="MES and SCADA specialist on AVEVA/Wonderware and ABB platforms, connecting the shop floor to SAP and Infor M3.">
+<meta property="og:url" content="https://ohhhhhhhm.github.io/cv.io/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Om Goswami","jobTitle":"Senior Consultant, MES & SCADA","worksFor":{"@type":"Organization","name":"ROIMA Intelligence"},"address":{"@type":"PostalAddress","addressLocality":"Ahmedabad","addressRegion":"Gujarat","addressCountry":"IN"},"email":"mailto:goswamiom000@gmail.com","alumniOf":"Pandit Deendayal Energy University","url":"https://ohhhhhhhm.github.io/cv.io/","sameAs":["https://www.linkedin.com/in/omgoswami/","https://github.com/ohhhhhhhm"],"knowsAbout":["Manufacturing Execution Systems","SCADA","AVEVA System Platform","AVEVA Composable MES","ABB MES","ISA-95","SAP integration","Infor M3","Microsoft SQL Server","C#","Angular"]}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  futuristic control room, precise and calm, one operator console
+   IDEA   an HMI operator station: status bar, plant overview, readouts, event journal, I/O rack
+   PICTURE live plant-overview line Field > SCADA > MES > ERP with data packets flowing through pipes
+   COLOUR night console #050a12, panels #0a1522, process cyan #2fd8ff, run green #3ef08a, alarm amber #ffb020
+   TYPE   Chakra Petch display, IBM Plex Sans text, JetBrains Mono readouts
+   LAYOUT laptop: name + readouts, full-width plant overview, modules below; phone: stacked, pipes turn vertical */
+:root{color-scheme:dark;--bg:#050a12;--pn:#0a1522;--pn2:#0d1b2b;--ln:#1a3149;--ink:#e6f1fb;--mute:#8aa3bd;--cy:#2fd8ff;--gr:#3ef08a;--am:#ffb020;--rd:#ff4d5e}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(#2fd8ff08 1px,transparent 1px),linear-gradient(90deg,#2fd8ff08 1px,transparent 1px);background-size:40px 40px}
+h1,h2,h3,h4{font-family:"Chakra Petch",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+a{color:inherit}
+.m{font-family:"JetBrains Mono",ui-monospace,monospace}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.nw{white-space:nowrap}
+.panel{position:relative;background:linear-gradient(180deg,var(--pn2),var(--pn));border:1px solid var(--ln);border-radius:4px}
+.panel::before,.panel::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--cy);pointer-events:none}
+.panel::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.panel::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.lamp{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);flex:none}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:26px;padding-bottom:14px;border-bottom:1px solid var(--ln)}
+.sec-h p{margin:0;color:var(--mute);max-width:54ch}
+.sec-h h2 small{display:block;font:600 13px/1.4 "JetBrains Mono",monospace;color:var(--cy);margin-bottom:8px;letter-spacing:0}
+html.js .rv{opacity:0;transform:translateY(44px) scale(.97);transition:opacity .9s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*90ms),transform 1s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*90ms)}
+html.js .rv.in{opacity:1;transform:none}
+.belt{height:14px;margin-top:22px;border-radius:3px;border:1px solid var(--ln);background:repeating-linear-gradient(90deg,#13263a 0 22px,#0a1522 22px 30px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:9;background:#050a12e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10px max(5vw,16px)}
+.sys{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 17px "Chakra Petch",sans-serif}
+.sys svg{width:26px;height:26px}
+.bar nav{display:flex;flex-wrap:wrap;gap:2px}
+.bar nav a{font:600 14px "Chakra Petch",sans-serif;text-decoration:none;color:var(--mute);padding:8px 12px;border:1px solid transparent;border-radius:3px}
+.bar nav a:hover,.bar nav a:focus-visible{color:var(--cy);border-color:#2fd8ff55;background:#2fd8ff0d;outline:none}
+.clk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+@media(max-width:700px){.clk{display:none}.bar nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.bar nav a{flex:none;padding:6px 10px}.bar .wrap{padding-block:8px}}
+</style>
+<header class="bar"><div class="wrap">
+ <div class="sys"><svg viewBox="0 0 26 26" fill="none" stroke="#2fd8ff" stroke-width="2"><path d="M13 2 23 7.5v11L13 24 3 18.5v-11Z"/><path d="M13 8v10M8 10.5l10 5M18 10.5l-10 5" stroke-width="1.5" opacity=".7"/></svg>Om Goswami</div>
+ <nav aria-label="Sections"><a href="#plant">Overview</a><a href="#work">Experience</a><a href="#log">Career</a><a href="#rack">Skills</a><a href="#contact">Contact</a></nav>
+ <div class="clk m"><span class="lamp"></span><span>IST <span id="clock">--:--:--</span></span></div>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 70% at 18% 20%,#2fd8ff1f,transparent 70%),repeating-linear-gradient(#0000 0 3px,#2fd8ff05 3px 4px)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.st{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--gr);border:1px solid #3ef08a55;background:#3ef08a12;padding:6px 12px;border-radius:3px;margin-bottom:22px}
+.hero h1{font-size:clamp(52px,8.4vw,104px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase;background:linear-gradient(180deg,#fff 30%,#9fe9ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px #2fd8ff33}
+.role{font:600 clamp(18px,2vw,22px)/1.35 "Chakra Petch",sans-serif;margin:20px 0 4px;color:var(--cy)}
+.role span{display:block;color:var(--am)}
+.where{color:var(--mute);margin:0 0 18px}
+.sum{max-width:60ch;margin:0 0 26px;color:#c4d6e8}
+.sum b{color:#fff;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;font:700 15px "Chakra Petch",sans-serif;text-decoration:none;color:var(--ink);border:1px solid #2fd8ff66;background:#2fd8ff0f;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn.p{background:var(--cy);color:#02141c;border-color:var(--cy)}
+.btn:hover{background:#2fd8ff2a}.btn.p:hover{background:#7fe6ff}
+.btn:focus-visible{outline:2px solid var(--am);outline-offset:3px}
+.btn svg{width:18px;height:18px;flex:none}
+.reach{margin:16px 0 0;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 20px}
+.ro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rd{padding:16px 16px 14px}
+.rd .k{font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.rd .v{font:700 clamp(30px,3.4vw,40px)/1.1 "Chakra Petch",sans-serif;margin:6px 0 10px;color:#fff;white-space:nowrap}
+.rd .v small{font-size:15px;color:var(--mute);margin-left:4px}
+.gauge{width:100%;height:60px;display:block}
+.leds{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+.leds i{height:10px;border-radius:2px;background:var(--gr);box-shadow:0 0 6px #3ef08a99;animation:bl 2.4s infinite;animation-delay:calc(var(--d)*.25s)}
+@keyframes bl{50%{opacity:.45}}
+.prog{height:10px;border-radius:2px;background:#ffffff10;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--am));width:0}
+.bars{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;align-items:end;height:24px}
+.bars i{background:var(--cy);border-radius:1px;opacity:.85;animation:eq 1.8s ease-in-out infinite alternate}
+@keyframes eq{from{height:30%}to{height:100%}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.ro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero band">
+ <div class="wrap">
+  <div>
+   <div class="st m"><span class="lamp"></span>Operator profile online</div>
+   <h1>Om<br>Goswami</h1>
+   <p class="role">Senior Consultant, MES &amp; SCADA<span>Tech Lead and Team Lead, 24/7 Global Support</span></p>
+   <p class="where">ROIMA Intelligence, Ahmedabad, Gujarat, India</p>
+   <p class="sum">I design, build and integrate Manufacturing Execution Systems on <b>AVEVA/Wonderware and ABB (Hitachi)</b> platforms, connecting PLCs and SCADA to <b>SAP and Infor M3</b> for manufacturing and FMCG clients across Europe. Currently Tech Lead for an <b>AVEVA Composable MES</b> implementation delivered in partnership with AVEVA.</p>
+   <div class="btns">
+    <a class="btn p" href="mailto:goswamiom000@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/omgoswami/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4v11H3v-11Zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6v5.4h-4v-4.8c0-1.2 0-2.7-1.6-2.7s-1.9 1.3-1.9 2.6v4.9h-4v-11Z"/></svg>LinkedIn</a>
+    <a class="btn" href="https://github.com/ohhhhhhhm"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>GitHub</a>
+   </div>
+   <p class="reach m"><span>goswamiom000@gmail.com</span><span class="nw">+91 97127 87112</span></p>
+  </div>
+  <div class="ro stag" aria-label="Key readouts">
+   <div class="panel rd"><div class="k m"><span>Experience</span><span>since 2024-01</span></div><div class="v" id="exp">--</div><div class="prog"><i id="expbar"></i></div></div>
+   <div class="panel rd"><div class="k m"><span>B.Tech CGPA</span><span>PDEU</span></div><div class="v">9.05<small>/ 10</small></div>
+    <svg class="gauge" viewBox="0 -40 200 100"><path d="M10 55 A90 90 0 0 1 190 55" fill="none" stroke="#ffffff14" stroke-width="10" pathLength="100"/><path d="M10 55 A90 90 0 0 1 190 55" fill="none" stroke="url(#gg)" stroke-width="10" pathLength="100" stroke-dasharray="90.5 100"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#2fd8ff"/><stop offset="1" stop-color="#3ef08a"/></linearGradient></defs></svg></div>
+   <div class="panel rd"><div class="k m"><span>Client projects</span><span>EU</span></div><div class="v">9<small>sites online</small></div><div class="leds" id="leds"></div></div>
+   <div class="panel rd"><div class="k m"><span>Global support</span><span>team lead</span></div><div class="v">24/7</div><div class="bars" id="bars"></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.scene{position:relative;height:560vh;height:560svh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#050a12}
+#scn{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scn g[data-l]{transition:opacity .7s ease}
+#scn[data-s="1"] g[data-l]:not([data-l="1"]),#scn[data-s="2"] g[data-l]:not([data-l="2"]),#scn[data-s="3"] g[data-l]:not([data-l="3"]),#scn[data-s="4"] g[data-l]:not([data-l="4"]){opacity:.22}
+#scn text{font-family:"Chakra Petch",sans-serif;font-weight:700}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,#050a12 100%),linear-gradient(#050a12 0,transparent 14%,transparent 70%,#050a12e0 100%)}
+.intro{position:absolute;left:0;right:0;bottom:9%;text-align:center;padding:0 16px;pointer-events:none}
+.intro h2{font-size:clamp(34px,5.6vw,72px);text-transform:uppercase;line-height:1;background:linear-gradient(180deg,#fff 30%,#9fe9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{margin:14px auto 0;max-width:40ch;color:#c4d6e8;font-size:clamp(15px,1.6vw,18px)}
+.caps{position:absolute;left:max(5vw,16px);bottom:clamp(16px,7vh,72px);width:min(430px,calc(100% - 32px))}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:20px 22px;background:#071322e6;backdrop-filter:blur(10px);border:1px solid var(--ln);border-left:3px solid var(--c);border-radius:4px;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s;pointer-events:none}
+.cap.on{opacity:1;transform:none;pointer-events:auto}
+.cap .lv{font-size:12.5px;color:var(--c);display:flex;align-items:center;gap:8px}
+.cap h3{font-size:clamp(24px,2.6vw,32px);color:#fff;margin:6px 0 8px}
+.cap p{margin:0 0 12px;color:#c4d6e8;font-size:15px}
+.cap ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.cap li{font-size:13px;padding:3px 9px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:3px;color:#e6f1fb}
+.rail{position:absolute;right:max(3vw,14px);top:50%;transform:translateY(-50%);display:grid;gap:10px;padding:12px;background:#050a12b3;border-radius:4px}
+.rail span{display:grid;grid-template-columns:auto 4px;align-items:center;gap:10px;font-size:12px;color:var(--mute);justify-items:end}
+.rail span i{width:4px;height:44px;border-radius:2px;background:#ffffff1a;position:relative;overflow:hidden}
+.rail span i::after{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--f,0)*100%);background:var(--c)}
+.rail span.on{color:#fff}
+@media(max-width:700px){.rail span b{display:none}.rail{right:10px}.cap{padding:14px 16px}.cap p{font-size:14px;margin-bottom:10px}.intro{bottom:14%}}
+</style>
+<section class="scene" id="plant" aria-label="Plant walkthrough: field, SCADA, MES and ERP">
+ <div class="pin">
+  <svg id="scn" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs>
+    <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#143a58"/><stop offset="1" stop-color="#0a1828"/></linearGradient>
+    <linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfefff" stop-opacity=".16"/><stop offset="1" stop-color="#bfefff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gfl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1d2f"/><stop offset="1" stop-color="#050a12"/></linearGradient>
+    <linearGradient id="gst" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffc54d"/><stop offset=".6" stop-color="#ff9f1a"/><stop offset="1" stop-color="#c46f00"/></linearGradient>
+    <clipPath id="cb"><rect x="60" y="540" width="1120" height="124"/></clipPath>
+    <g id="rl"><circle r="11" fill="#13263a" stroke="#2fd8ff" stroke-width="1.5"/><path d="M-8 0H8M0-8V8" stroke="#2fd8ff" stroke-width="1.5" opacity=".6"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.2s" repeatCount="indefinite"/></path></g>
+    <g id="bx"><rect x="0" y="0" width="58" height="46" rx="3" fill="#c98a3c"/><rect x="0" y="0" width="58" height="10" fill="#e0a456"/><rect x="25" y="0" width="8" height="46" fill="#a86d28"/><rect x="38" y="24" width="14" height="12" fill="#f4e6cf"/></g>
+   </defs>
+
+   <g data-d=".5">
+    <rect x="-400" y="-300" width="2400" height="1500" fill="#06101b"/>
+    <g id="win"></g>
+    <path d="M-400 40H2000" stroke="#1a3149" stroke-width="6"/>
+    <path id="truss" d="" stroke="#1a3149" stroke-width="3" fill="none"/>
+    <g id="lamps"></g>
+   </g>
+
+   <g data-d="1">
+    <g data-l="4">
+     <rect x="1130" y="66" width="370" height="206" rx="6" fill="#0f1830" stroke="#c08bff" stroke-width="2"/>
+     <path d="M1130 130H1500M1130 200H1500" stroke="#c08bff" stroke-opacity=".25"/>
+     <text x="1150" y="108" font-size="30" fill="#c08bff">ERP</text>
+     <rect x="1150" y="142" width="150" height="110" rx="4" fill="#070d1d" stroke="#c08bff88"/>
+     <text x="1225" y="182" font-size="26" fill="#fff" text-anchor="middle">SAP</text>
+     <path d="M1170 236V218M1190 236V206M1210 236V212M1230 236V196M1250 236V204M1270 236V190" stroke="#c08bff" stroke-width="10"/>
+     <rect x="1320" y="142" width="160" height="110" rx="4" fill="#070d1d" stroke="#c08bff88"/>
+     <text x="1400" y="182" font-size="24" fill="#fff" text-anchor="middle">Infor M3</text>
+     <path d="M1340 232c20-30 40 6 60-20s40-14 60-28" stroke="#c08bff" stroke-width="3" fill="none"/>
+     <circle cx="1475" cy="92" r="6" fill="#c08bff"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
+    </g>
+
+    <g data-l="3">
+     <rect x="520" y="290" width="520" height="12" fill="#16283d" stroke="#ffb02066"/>
+     <rect x="536" y="302" width="12" height="458" fill="#122235"/>
+     <text x="580" y="134" font-size="30" fill="#ffb020">MES</text>
+     <g id="racks"></g>
+     <rect x="790" y="148" width="210" height="130" rx="4" fill="#070f1a" stroke="#ffb020" stroke-width="2"/>
+     <g id="gantt"></g>
+    </g>
+
+    <g data-l="2">
+     <rect x="840" y="470" width="720" height="16" fill="#16283d" stroke="#2fd8ff55"/>
+     <path d="M840 470V438H1560V470M900 438V470M960 438V470M1320 438V470M1380 438V470M1440 438V470M1500 438V470" stroke="#2fd8ff55" stroke-width="2" fill="none"/>
+     <rect x="870" y="486" width="14" height="274" fill="#122235"/><rect x="1530" y="486" width="14" height="274" fill="#122235"/>
+     <rect x="880" y="312" width="420" height="158" rx="4" fill="#0b1c2e" stroke="#2fd8ff" stroke-width="2"/>
+     <path d="M900 312l60 158M1180 312l40 158" stroke="#bfefff" stroke-opacity=".07" stroke-width="30"/>
+     <text x="1090" y="300" font-size="26" fill="#2fd8ff" text-anchor="middle">SCADA / HMI</text>
+     <rect x="900" y="428" width="380" height="12" fill="#1a2f47"/>
+     <rect x="905" y="336" width="120" height="82" rx="3" fill="#04111c" stroke="#2fd8ff"/>
+     <polyline points="912,400 930,385 948,392 966,366 984,374 1002,352 1018,360" fill="none" stroke="#3ef08a" stroke-width="2.5"/>
+     <rect x="912" y="344" width="2" height="66" fill="#2fd8ff"><animate attributeName="x" values="912;1016;912" dur="5s" repeatCount="indefinite"/></rect>
+     <rect x="1035" y="336" width="120" height="82" rx="3" fill="#04111c" stroke="#2fd8ff"/>
+     <rect x="1048" y="352" width="26" height="50" rx="3" fill="none" stroke="#2fd8ff"/>
+     <rect x="1050" y="376" width="22" height="24" fill="#2fd8ff"><animate attributeName="y" values="376;362;376" dur="6s" repeatCount="indefinite"/><animate attributeName="height" values="24;38;24" dur="6s" repeatCount="indefinite"/></rect>
+     <path d="M1074 390H1100V364H1140" stroke="#2fd8ff" stroke-width="3" fill="none"/>
+     <path d="M1112 356l12 16v-16l-12 16Z" fill="#3ef08a"/>
+     <rect x="1165" y="336" width="120" height="82" rx="3" fill="#04111c" stroke="#2fd8ff"/>
+     <rect x="1174" y="348" width="100" height="10" fill="#3ef08a" opacity=".8"/><rect x="1174" y="364" width="100" height="10" fill="#3ef08a" opacity=".8"/>
+     <rect x="1174" y="380" width="100" height="10" fill="#ffb020"><animate attributeName="opacity" values="1;.25;1" dur="1.2s" repeatCount="indefinite"/></rect>
+     <rect x="1174" y="396" width="100" height="10" fill="#3ef08a" opacity=".8"/>
+    </g>
+
+    <g data-l="1">
+     <rect x="1330" y="560" width="150" height="200" rx="4" fill="#0d1b2c" stroke="#3ef08a" stroke-width="2"/>
+     <text x="1405" y="548" font-size="26" fill="#3ef08a" text-anchor="middle">PLC</text>
+     <path d="M1345 590H1465M1345 670H1465" stroke="#3ef08a55" stroke-width="3"/>
+     <g id="plc"></g>
+     <rect x="1460" y="690" width="6" height="30" rx="3" fill="#3ef08a88"/>
+     <path d="M1330 720H1180" stroke="#3ef08a" stroke-width="3" stroke-dasharray="10 8"><animate attributeName="stroke-dashoffset" from="36" to="0" dur="1s" repeatCount="indefinite"/></path>
+    </g>
+
+    <g stroke-width="3" fill="none" stroke-dasharray="6 8">
+     <path id="p1" d="M1405 560V390H1300" stroke="#3ef08a"/>
+     <path id="p2" d="M1260 312V222H1000" stroke="#2fd8ff"/>
+     <path id="p3" d="M900 148V100H1130" stroke="#ffb020"/>
+    </g>
+    <g id="pk"></g>
+   </g>
+
+   <g data-d="1.14">
+    <rect x="-400" y="760" width="2400" height="500" fill="url(#gfl)"/>
+    <g id="fl" stroke="#2fd8ff" stroke-opacity=".08"></g>
+    <g data-l="1">
+     <g transform="translate(320 0)">
+      <rect x="-46" y="730" width="92" height="30" rx="5" fill="#1b2c40" stroke="#2fd8ff66"/>
+      <ellipse cx="0" cy="730" rx="34" ry="9" fill="#24405e"/>
+      <g><animateTransform attributeName="transform" type="rotate" values="-30 0 718;12 0 718;12 0 718;-30 0 718" keyTimes="0;.4;.6;1" dur="4.5s" repeatCount="indefinite"/>
+       <rect x="-16" y="564" width="32" height="166" rx="16" fill="url(#gst)"/>
+       <circle cx="0" cy="718" r="20" fill="#2a3e55" stroke="#ffb020" stroke-width="3"/>
+       <g><animateTransform attributeName="transform" type="rotate" values="70 0 574;102 0 574;102 0 574;70 0 574" keyTimes="0;.4;.6;1" dur="4.5s" repeatCount="indefinite"/>
+        <rect x="-12" y="440" width="24" height="140" rx="12" fill="url(#gst)"/>
+        <rect x="-14" y="424" width="28" height="22" rx="4" fill="#2a3e55"/>
+        <path d="M-12 424v-18M12 424v-18" stroke="#9fb6cf" stroke-width="6" stroke-linecap="round"/>
+       </g>
+       <circle cx="0" cy="574" r="17" fill="#2a3e55" stroke="#ffb020" stroke-width="3"/>
+      </g>
+     </g>
+     <g transform="translate(820 0) scale(-1 1)">
+      <rect x="-46" y="730" width="92" height="30" rx="5" fill="#1b2c40" stroke="#2fd8ff66"/>
+      <ellipse cx="0" cy="730" rx="34" ry="9" fill="#24405e"/>
+      <g><animateTransform attributeName="transform" type="rotate" values="-26 0 718;14 0 718;14 0 718;-26 0 718" keyTimes="0;.45;.65;1" dur="5.2s" repeatCount="indefinite"/>
+       <rect x="-16" y="564" width="32" height="166" rx="16" fill="url(#gst)"/>
+       <circle cx="0" cy="718" r="20" fill="#2a3e55" stroke="#ffb020" stroke-width="3"/>
+       <g><animateTransform attributeName="transform" type="rotate" values="66 0 574;98 0 574;98 0 574;66 0 574" keyTimes="0;.45;.65;1" dur="5.2s" repeatCount="indefinite"/>
+        <rect x="-12" y="440" width="24" height="140" rx="12" fill="url(#gst)"/>
+        <rect x="-14" y="424" width="28" height="22" rx="4" fill="#2a3e55"/>
+        <path d="M-12 424v-18M12 424v-18" stroke="#9fb6cf" stroke-width="6" stroke-linecap="round"/>
+       </g>
+       <circle cx="0" cy="574" r="17" fill="#2a3e55" stroke="#ffb020" stroke-width="3"/>
+      </g>
+     </g>
+     <g clip-path="url(#cb)"><g id="boxes"><animateTransform attributeName="transform" type="translate" from="0 0" to="170 0" dur="2.6s" repeatCount="indefinite"/></g></g>
+     <path d="M100 686V760M400 686V760M700 686V760M1000 686V760M1150 686V760" stroke="#1a3149" stroke-width="12"/>
+     <rect x="60" y="640" width="1120" height="22" rx="4" fill="#1a2b3e" stroke="#2fd8ff" stroke-width="1.5"/>
+     <rect x="60" y="662" width="1120" height="26" fill="#0d1a29" stroke="#2fd8ff33"/>
+     <g id="rollers"></g>
+     <g id="eyes"></g>
+     <rect x="1146" y="546" width="8" height="94" fill="#2a3e55"/>
+     <rect x="1136" y="474" width="28" height="22" rx="3" fill="#ff4d5e" opacity=".25"/>
+     <rect x="1136" y="498" width="28" height="22" rx="3" fill="#ffb020" opacity=".25"/>
+     <rect x="1136" y="522" width="28" height="22" rx="3" fill="#3ef08a"><animate attributeName="opacity" values="1;.55;1" dur="2s" repeatCount="indefinite"/></rect>
+     <circle cx="1150" cy="533" r="26" fill="#3ef08a" opacity=".12"/>
+    </g>
+   </g>
+  </svg>
+  <div class="vig"></div>
+  <div class="intro" id="intro"><h2>Shop floor to top floor</h2><p>Scroll to follow one signal from the machines on the line, up through SCADA and MES, to the ERP.</p></div>
+  <div class="rail m" id="rail">
+   <span style="--c:#3ef08a"><b>L1 Field</b><i></i></span>
+   <span style="--c:#2fd8ff"><b>L2 SCADA</b><i></i></span>
+   <span style="--c:#ffb020"><b>L3 MES</b><i></i></span>
+   <span style="--c:#c08bff"><b>L4 ERP</b><i></i></span>
+  </div>
+  <div class="caps" id="caps">
+   <div class="cap" style="--c:#3ef08a"><div class="lv m"><span class="lamp"></span>Level 1, shop floor</div><h3>Field and control</h3><p>Robots, conveyors, sensors and PLCs on the line. I connect them so production data is captured consistently at the source.</p><ul><li>PLC communication</li><li>OPC UA / DA</li><li>KEPServerEX</li><li>OPC Router</li></ul></div>
+   <div class="cap" style="--c:#2fd8ff"><div class="lv m"><span class="lamp" style="background:#2fd8ff;box-shadow:0 0 8px #2fd8ff"></span>Level 2, supervision</div><h3>SCADA and HMI</h3><p>Operator screens, alarms and process history on the AVEVA stack.</p><ul><li>System Platform</li><li>InTouch / OMI</li><li>Historian</li><li>Operator, Supervisor</li><li>AVEVA PI</li></ul></div>
+   <div class="cap" style="--c:#ffb020"><div class="lv m"><span class="lamp" style="background:#ffb020;box-shadow:0 0 8px #ffb020"></span>Level 3, execution</div><h3>MES</h3><p>Tech Lead for an AVEVA Composable MES implementation, with traceability and SQL Server logic underneath.</p><ul><li>AVEVA Composable MES</li><li>MES Client</li><li>MDM</li><li>Skelta / WorkTasks</li><li>ABB (Hitachi) MES</li></ul></div>
+   <div class="cap" style="--c:#c08bff"><div class="lv m"><span class="lamp" style="background:#c08bff;box-shadow:0 0 8px #c08bff"></span>Level 4, business</div><h3>ERP</h3><p>Shop-floor-to-ERP integrations for end-to-end traceability.</p><ul><li>SAP</li><li>Infor M3</li></ul></div>
+   <div class="cap" style="--c:#2fd8ff"><div class="lv m"><span class="lamp"></span>One data path</div><h3>Integration bus</h3><p>The middleware that ties every level together.</p><ul><li>AVEVA Enterprise Integration</li><li>OI Gateway</li><li>RabbitMQ</li><li>RESTful Web APIs</li><li>WebSockets</li><li>MS SQL Server</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.say{padding-block:clamp(80px,14vw,180px)}
+.say p{margin:0 auto;max-width:1100px;font:700 clamp(30px,4.6vw,60px)/1.12 "Chakra Petch",sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.say p span{color:#ffffff24;transition:color .25s}
+.say p span.lit{color:#fff}
+.say p span.hl.lit{color:var(--cy)}
+</style>
+<section class="band say" aria-label="Statement">
+ <p id="say">I connect the machines on the shop floor to the systems that run the business, and keep them running around the clock.</p>
+</section>
+
+<style>
+.job{display:grid;grid-template-columns:minmax(0,19em) minmax(0,1fr);gap:20px}
+.co{padding:22px;align-self:start;position:sticky;top:84px}
+.co .stt{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--gr);margin-bottom:14px}
+.co h3{font-size:28px;color:#fff}
+.co .t{color:var(--cy);font:600 17px/1.35 "Chakra Petch",sans-serif;margin:10px 0}
+.co p{margin:0;color:var(--mute);font-size:15px}
+.co dl{margin:18px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:13px}
+.co dt{color:var(--mute)}.co dd{margin:0;color:#fff}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mod{padding:16px 18px;border:1px solid var(--ln);background:var(--pn);border-radius:4px;transition:border-color .2s,background .2s}
+.mod:hover{border-color:#2fd8ff88;background:var(--pn2)}
+.mod .tg{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--am);margin-bottom:8px}
+.mod .tg::before{content:"";width:8px;height:8px;background:var(--am);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.mod h4{font-size:18px;color:#fff;margin-bottom:6px}
+.mod p{margin:0;font-size:15px;color:#bcd0e4}
+@media(max-width:900px){.job{grid-template-columns:minmax(0,1fr)}.co{position:static}}
+@media(max-width:620px){.mods{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work">
+ <div class="wrap">
+  <div class="sec-h rv"><h2><small>Active process</small>Experience</h2><p>Design, build, integrate, deploy and support: the full lifecycle of MES on the shop floor.</p></div>
+  <div class="job">
+   <div class="panel co rv">
+    <div class="stt m"><span class="lamp"></span>Running</div>
+    <h3>ROIMA Intelligence</h3>
+    <p class="t">Senior Consultant, MES &amp; SCADA<br>Tech Lead</p>
+    <p>Ahmedabad, Gujarat, India</p>
+    <dl class="m"><dt>Start</dt><dd>Jan 2024</dd><dt>State</dt><dd>Present</dd><dt>Partner</dt><dd>AVEVA</dd><dt>Award</dt><dd>Employee of the Month, Apr 2025</dd></dl>
+   </div>
+   <div class="mods stag" id="mods"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,11.5em),1fr));gap:10px}
+.site{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--ln);background:var(--pn);border-radius:4px;font:600 16px "Chakra Petch",sans-serif}
+.site small{display:block;font:400 12px "JetBrains Mono",monospace;color:var(--mute)}
+.site.hl{border-color:var(--am);box-shadow:inset 3px 0 var(--am)}
+.site.hl .lamp{background:var(--am);box-shadow:0 0 8px var(--am)}
+.note{margin:16px 0 0;color:var(--mute);font-size:15px}
+</style>
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-h rv"><h2><small>Connected sites</small>Key client projects</h2><p>Manufacturing and FMCG, with appreciation from multiple international clients for delivery and support quality.</p></div>
+  <div class="sites stag" id="sites"></div>
+  <div class="belt" id="belt" aria-hidden="true"></div>
+ </div>
+</section>
+
+<style>
+.ops .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 48px;align-items:center}
+.ops p{color:#c4d6e8;margin:16px 0 18px;max-width:56ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;padding:5px 12px;border:1px solid #ffb02066;color:#ffd58a;background:#ffb0200d;border-radius:3px}
+.wk{padding:18px}
+.wk .hd{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin:0 0 8px 3.2em}
+.day{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:center;font-size:13px;color:var(--mute);margin-top:4px}
+.cells{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px}
+.cells i{height:16px;border-radius:1px;background:var(--cy);opacity:.9}
+.cells i:nth-child(n+9){background:#25b5e0}.cells i:nth-child(n+17){background:#1a86c0}
+.cells i.hot{background:var(--am);box-shadow:0 0 8px var(--am)}
+.wk .ft{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--mute)}
+@media(max-width:900px){.ops .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ops band" style="padding-top:0">
+ <div class="wrap">
+  <div>
+   <h2><small class="m" style="display:block;font-size:13px;color:var(--cy);margin-bottom:8px;font-weight:600">Shift control</small>Leading 24/7 global support</h2>
+   <p>I lead the setup and operation of a round-the-clock support team: building the organization, planning skill-based resource allocation, running shift schedules, and driving operational excellence across multiple technologies and global regions.</p>
+   <div class="chips"><span>Team build-out</span><span>Skill-based allocation</span><span>Shift scheduling</span><span>Operational excellence</span><span>Multi-technology</span></div>
+  </div>
+  <div class="panel wk rv" aria-label="Coverage: every hour, every day">
+   <div class="hd m"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+   <div id="wk"></div>
+   <div class="ft m"><span>Coverage 168 / 168 h</span><span id="now">Current hour highlighted</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.log{overflow-x:auto}
+.log table{width:100%;border-collapse:collapse;font-size:15px}
+.log th{text-align:left;font:600 12.5px "JetBrains Mono",monospace;color:var(--mute);padding:12px 14px;border-bottom:1px solid var(--ln);background:#061019}
+.log td{padding:13px 14px;border-bottom:1px solid #1a314980;vertical-align:top}
+.log tr:hover td{background:#2fd8ff08}
+.log td:first-child{font-family:"JetBrains Mono",monospace;font-size:13.5px;color:var(--cy);white-space:nowrap}
+.log td:nth-child(2){font-weight:600;color:#fff}
+.log td:nth-child(3) span{display:block;color:var(--mute);font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 12px "JetBrains Mono",monospace;padding:3px 9px;border-radius:3px;white-space:nowrap;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent)}
+@media(max-width:640px){.log table{font-size:14px}.log thead{display:none}.log tr{display:grid;padding:12px 4px;border-bottom:1px solid var(--ln)}.log td{border:0;padding:2px 10px}.log td:last-child{padding-top:8px}}
+</style>
+<section class="band" id="log" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-h rv"><h2><small>Event journal</small>Career and education</h2><p>Newest first, from school through internships in software and silicon to industrial automation.</p></div>
+  <div class="panel log rv"><table><thead><tr><th>Timestamp</th><th>Source</th><th>Event</th><th>State</th></tr></thead><tbody id="ev"></tbody></table></div>
+ </div>
+</section>
+
+<style>
+.rack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.io{padding:0;overflow:hidden}
+.io .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:#061019;border-bottom:1px solid var(--ln)}
+.io .hd h3{font-size:17px;color:#fff}
+.io .hd span{font-size:12px;color:var(--mute)}
+.io ul{list-style:none;margin:0;padding:10px 16px 14px;display:grid;gap:2px}
+.io li{display:flex;align-items:center;gap:10px;font-size:14.5px;color:#c4d6e8;padding:3px 0}
+.io li i{width:7px;height:7px;border-radius:50%;background:#2fd8ff55;flex:none}
+.io li.k{color:#fff;font-weight:600}.io li.k i{background:var(--cy);box-shadow:0 0 6px var(--cy)}
+.certs{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cert{display:flex;gap:12px;align-items:center;padding:14px 16px;font:600 15px/1.3 "Chakra Petch",sans-serif}
+.cert svg{width:28px;height:28px;flex:none}
+@media(max-width:980px){.rack,.certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.rack,.certs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="rack" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-h rv"><h2><small>I/O rack</small>Technical skills</h2><p>Lit channels are the core of day-to-day delivery.</p></div>
+  <div class="rack stag" id="rk"></div>
+  <div class="certs stag">
+   <div class="panel cert"><svg viewBox="0 0 28 28" fill="none" stroke="#ffb020" stroke-width="2"><path d="M14 2 25 7v7c0 6-5 10-11 12C8 24 3 20 3 14V7Z"/><path d="m9 14 3.5 3.5L19 11"/></svg>AVEVA hands-on / certified MES and SCADA stack</div>
+   <div class="panel cert"><svg viewBox="0 0 28 28" fill="none" stroke="#ffb020" stroke-width="2"><path d="M14 2 25 7v7c0 6-5 10-11 12C8 24 3 20 3 14V7Z"/><path d="m9 14 3.5 3.5L19 11"/></svg>AVEVA PI Infrastructure Specialist</div>
+   <div class="panel cert"><svg viewBox="0 0 28 28" fill="none" stroke="#ffb020" stroke-width="2"><path d="M14 2 25 7v7c0 6-5 10-11 12C8 24 3 20 3 14V7Z"/><path d="m9 14 3.5 3.5L19 11"/></svg>Oracle Database SQL Certified Associate</div>
+  </div>
+ </div>
+</section>
+
+<style>
+.foot{border-top:1px solid var(--ln);background:linear-gradient(180deg,#071322,var(--bg))}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center}
+.foot h2{font-size:clamp(34px,5vw,58px);text-transform:uppercase}
+.foot h2 span{color:var(--cy)}
+.foot p{color:#c4d6e8;margin:16px 0 0;max-width:50ch}
+.term{padding:18px 20px;font-size:14.5px}
+.term .row{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px dashed var(--ln);align-items:center}
+.term .row:last-child{border:0}
+.term small{color:var(--mute);font-size:12.5px}
+.term a,.term b{color:#fff;font-weight:500;text-decoration:none;overflow-wrap:anywhere}
+.term a:hover,.term a:focus-visible{color:var(--cy);outline:none;text-decoration:underline}
+.fine{grid-column:1/-1;margin:0;padding-top:18px;border-top:1px solid var(--ln);font-size:13px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="foot band" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Open a <span>channel</span></h2>
+   <p>Talk to me about MES, SCADA and connecting the shop floor to the business. Email is the fastest route.</p>
+  </div>
+  <div class="panel term m rv">
+   <div class="row"><small>Email</small><a href="mailto:goswamiom000@gmail.com">goswamiom000@gmail.com</a></div>
+   <div class="row"><small>Phone</small><b class="nw">+91 97127 87112</b></div>
+   <div class="row"><small>LinkedIn</small><a href="https://www.linkedin.com/in/omgoswami/">linkedin.com/in/omgoswami</a></div>
+   <div class="row"><small>GitHub</small><a href="https://github.com/ohhhhhhhm">github.com/ohhhhhhhm</a></div>
+   <div class="row"><small>Location</small><b>Ahmedabad, Gujarat, India</b></div>
+  </div>
+  <p class="fine m"><span>© Om Goswami</span><span><span class="lamp" style="width:7px;height:7px;margin-right:6px"></span>All systems nominal</span></p>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const clk=()=>{try{$('clock').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())}catch(e){}};
+clk();setInterval(clk,1000);
+
+const now=new Date();
+const months=(now.getFullYear()-2024)*12+now.getMonth();
+const y=Math.floor(months/12),mo=months%12;
+$('exp').innerHTML=y+'<small>yr</small> '+mo+'<small>mo</small>';
+requestAnimationFrame(()=>{$('expbar').style.cssText='width:'+Math.min(100,months/48*100)+'%;transition:width 1.4s ease-out'});
+$('leds').innerHTML=Array.from({length:9},(_,i)=>'<i style="--d:'+i+'"></i>').join('');
+$('bars').innerHTML=Array.from({length:24},(_,i)=>'<i style="animation-delay:-'+((i*37)%18)/10+'s"></i>').join('');
+
+const mods=[
+ ['CMES','Tech Lead, Composable MES','Lead solution design for a project implementing AVEVA CMES modules, in direct partnership with AVEVA.'],
+ ['OPS','MES setup and operations','Set up, configure and maintain MES applications on AVEVA/Wonderware platforms for day-to-day production across multiple customer sites.'],
+ ['INTEG','Shop floor to ERP','Connect control systems, PLCs and ERPs (SAP, Infor M3) through AVEVA EI, OI Gateway, RabbitMQ, OPC Router and KEPServerEX, for consistent data capture and end-to-end traceability.'],
+ ['SQL','SQL Server engineering','Design, develop and tune T-SQL, stored procedures, functions, triggers and SQL Agent jobs; optimize queries and schemas for transfer, reporting, archival and performance.'],
+ ['WEB','MES and SCADA web apps','C# (.NET Framework/Core) REST Web APIs and WebSockets with Angular, JavaScript, HTML and CSS front ends, including a shop-floor Handheld Terminal Interface and a Quality Management System.'],
+ ['MDM','AVEVA MDM and proofs of concept','Configure and customize the out-of-the-box AVEVA MDM module; deliver customer demos and PoCs together with AVEVA.'],
+ ['DEPLOY','Deployments and upgrades','System setup, testing and stabilization, including splitting a monolithic MES into site-based environments and executing version upgrades.'],
+ ['ONSITE','Germany, Henkel','On-site for this multi-site FMCG client: led requirements workshops with plant stakeholders and key users, supported MES deployment and go-live.'],
+ ['CONSULT','Customer consulting','Requirements, system design and code reviews; bug fixes, change requests, emergency hotfixes and new features through development, test and production, with full technical documentation.'],
+ ['SUPPORT','Troubleshooting','Resolve runtime issues across MES, SCADA and backend systems after go-live, keeping data accurate and systems reliable within ISA-95 manufacturing models.']
+];
+$('mods').innerHTML=mods.map(([t,h,p])=>'<div class="mod"><div class="tg m">'+t+'</div><h4>'+h+'</h4><p>'+p+'</p></div>').join('');
+
+const sites=['Mondi','Snellman','Henkel','NKT Cables','Erasteel','Quintus','Suntory','Swisspearl','Ovako'];
+$('sites').innerHTML=sites.map(s=>'<div class="site'+(s==='Henkel'?' hl':'')+'"><span class="lamp"></span><div>'+s+'<small>'+(s==='Henkel'?'on-site, Germany':'online')+'</small></div></div>').join('');
+
+let hr=0;try{hr=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false}).format(now)%24}catch(e){hr=now.getHours()}
+let dw=(now.getDay()+6)%7;
+$('wk').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,r)=>'<div class="day"><span class="m">'+d+'</span><div class="cells">'+Array.from({length:24},(_,h)=>'<i'+(r===dw&&h===hr?' class="hot"':'')+'></i>').join('')+'</div></div>').join('');
+$('now').textContent='Now: '+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][dw]+' '+String(hr).padStart(2,'0')+':00 IST';
+
+const S={ACTIVE:'#3ef08a',AWARD:'#ffb020',DONE:'#2fd8ff',START:'#c08bff'};
+const ev=[
+ ['NOW','ROIMA Intelligence','Tech Lead, AVEVA Composable MES','Team Lead, 24/7 Global Support','ACTIVE'],
+ ['2025-04','ROIMA Intelligence','Employee of the Month','Recognition','AWARD'],
+ ['2024','PDEU, Gujarat','B.Tech, Electronics and Communications Engineering','CGPA 9.05 / 10','DONE'],
+ ['2024-01','ROIMA Intelligence','Joined as Senior Consultant, MES and SCADA','AVEVA/Wonderware and ABB platforms','START'],
+ ['2023-05..06','eInfochips (An Arrow Company)','ECE Summer Intern','Semiconductor fundamentals with a FinFET focus; designed a 16-bit counter on the OpenROAD EDA flow','DONE'],
+ ['2022-05..06','Inexture Solutions','Python Summer Intern','Data structures and algorithms, Django websites, ML music recommender (Decision Tree), ATM simulator, school records manager','DONE'],
+ ['2020','S.S. Divine, Gujarat','Higher Secondary Certificate','GSHSEB','DONE'],
+ ['2018','Aditya Birla Public School','Secondary School Certificate','GSHSEB','DONE']
+];
+$('ev').innerHTML=ev.map(([t,s,e,d,k])=>'<tr><td>'+t+'</td><td>'+s+'</td><td>'+e+'<span>'+d+'</span></td><td><span class="pill" style="--c:'+S[k]+'">'+k+'</span></td></tr>').join('');
+
+const rk=[
+ ['MES and SCADA','AI-01',['System Platform','MES Client','Skelta / WorkTasks','Enterprise Integration (EI)','CONNECT','Operator','Supervisor','Historian','InTouch / OMI','ABB (Hitachi) MES','AVEVA PI'],['System Platform','MES Client','Enterprise Integration (EI)','InTouch / OMI']],
+ ['Integration and middleware','DI-02',['OPC UA / DA','PLC communication','KEPServerEX','OPC Router','RabbitMQ','AVEVA OI Gateway','ERP: SAP, Infor M3','RESTful Web APIs','WebSockets'],['OPC UA / DA','ERP: SAP, Infor M3','RabbitMQ']],
+ ['Databases','DB-03',['Microsoft SQL Server','T-SQL, SSMS','SQL Agent jobs','Stored procedures, functions','Triggers','Performance tuning','Oracle SQL (certified)'],['Microsoft SQL Server','T-SQL, SSMS','Performance tuning']],
+ ['Programming','CPU-04',['C# (.NET Framework / Core)','Angular','JavaScript, HTML, CSS','XSLT','Python','C / C++ (Embedded C)','Verilog'],['C# (.NET Framework / Core)','Angular','JavaScript, HTML, CSS']],
+ ['Tools and platforms','AUX-05',['VS Code','ManageEngine','Virtual machines','MATLAB, Anaconda','Ansys HFSS, CST','Cadence Virtuoso','Proteus 8, Logisim','TinkerCAD','System Advisor Model'],['VS Code','ManageEngine','Virtual machines']],
+ ['Standards and methods','STD-06',['ISA-95 manufacturing model','Agile delivery'],['ISA-95 manufacturing model','Agile delivery']]
+];
+$('rk').innerHTML=rk.map(([h,t,l,k])=>'<div class="panel io"><div class="hd"><h3>'+h+'</h3><span class="m">'+t+'</span></div><ul>'+l.map(x=>'<li'+(k.includes(x)?' class="k"':'')+'><i></i>'+x+'</li>').join('')+'</ul></div>').join('');
+
+/* ---------- factory scene decoration ---------- */
+const NS='http://www.w3.org/2000/svg';
+const put=(id,html)=>{const g=$(id);if(g)g.innerHTML=html};
+let w='';for(let x=-360;x<1960;x+=150){w+='<rect x="'+x+'" y="70" width="104" height="300" fill="url(#gw)" opacity=".55"/><path d="M'+(x+52)+' 70V370M'+x+' 170H'+(x+104)+'M'+x+' 270H'+(x+104)+'" stroke="#06101b" stroke-width="4"/>'}
+put('win',w);
+let t='M-400 40';for(let x=-400;x<2000;x+=80){t+='L'+(x+40)+' 0L'+(x+80)+' 40'}
+$('truss').setAttribute('d',t);
+put('lamps',[160,560,960,1360].map(x=>'<path d="M'+x+' 0V96" stroke="#1a3149" stroke-width="3"/><path d="M'+(x-26)+' 112h52l-12-16h-28Z" fill="#1d3550"/><path d="M'+(x-22)+' 112L'+(x-180)+' 760H'+(x+180)+'L'+(x+22)+' 112Z" fill="url(#gc)"/><rect x="'+(x-18)+'" y="110" width="36" height="4" fill="#dff6ff"/>').join(''));
+put('racks',[580,648,716].map((x,i)=>{let l='';for(let r=0;r<7;r++)l+='<rect x="'+(x+8)+'" y="'+(162+r*17)+'" width="40" height="9" rx="1" fill="#13263a"/><circle cx="'+(x+42)+'" cy="'+(166.5+r*17)+'" r="2.6" fill="'+((r+i)%3?'#3ef08a':'#ffb020')+'"><animate attributeName="opacity" values="1;.2;1" dur="'+(0.8+((r*7+i*3)%9)/6)+'s" repeatCount="indefinite"/></circle>';return'<rect x="'+x+'" y="148" width="56" height="142" rx="3" fill="#0b1626" stroke="#ffb020" stroke-opacity=".6"/>'+l}).join(''));
+put('gantt',[[0,.55,'#ffb020'],[.2,.5,'#2fd8ff'],[.45,.45,'#3ef08a'],[.1,.7,'#ffb020'],[.6,.35,'#2fd8ff']].map(([s,l,c],i)=>{const x=806+s*170,wd=l*170,y=164+i*21;return'<rect x="806" y="'+y+'" width="178" height="12" fill="#ffffff08"/><rect x="'+x+'" y="'+y+'" width="'+wd+'" height="12" rx="2" fill="'+c+'" opacity=".35"/><rect x="'+x+'" y="'+y+'" width="0" height="12" rx="2" fill="'+c+'"><animate attributeName="width" values="0;'+wd+';'+wd+'" keyTimes="0;.7;1" dur="'+(4+i)+'s" repeatCount="indefinite"/></rect>'}).join(''));
+let pl='';for(let i=0;i<6;i++)pl+='<rect x="'+(1346+i*20)+'" y="604" width="16" height="56" rx="2" fill="#13263a" stroke="#3ef08a55"/><circle cx="'+(1354+i*20)+'" cy="614" r="3" fill="#3ef08a"><animate attributeName="opacity" values="1;.15;1" dur="'+(0.5+i*0.17)+'s" repeatCount="indefinite"/></circle><circle cx="'+(1354+i*20)+'" cy="626" r="3" fill="'+(i%2?'#2fd8ff':'#3ef08a')+'" opacity=".6"/>';
+for(let i=0;i<6;i++)pl+='<rect x="'+(1346+i*20)+'" y="684" width="16" height="56" rx="2" fill="#13263a" stroke="#3ef08a55"/><circle cx="'+(1354+i*20)+'" cy="694" r="3" fill="#2fd8ff"><animate attributeName="opacity" values=".2;1;.2" dur="'+(0.7+i*0.13)+'s" repeatCount="indefinite"/></circle>';
+put('plc',pl);
+let fl='';for(let i=-12;i<=12;i++)fl+='<path d="M'+(800+i*70)+' 760L'+(800+i*190)+' 1260"/>';for(let y of[790,830,890,970])fl+='<path d="M-400 '+y+'H2000"/>';
+put('fl',fl);
+let bx='';for(let x=-110;x<1200;x+=170)bx+='<use href="#bx" x="'+x+'" y="594"/>';
+const bg=$('boxes');if(bg)bg.insertAdjacentHTML('beforeend',bx);
+let rl='';for(let x=86;x<1180;x+=52)rl+='<use href="#rl" x="'+x+'" y="675"/>';put('rollers',rl);
+put('eyes',[560,980].map(x=>'<rect x="'+x+'" y="548" width="8" height="92" fill="#2a3e55"/><rect x="'+x+'" y="548" width="52" height="8" fill="#2a3e55"/><rect x="'+(x+44)+'" y="552" width="18" height="16" rx="3" fill="#13263a" stroke="#ff4d5e"/><path d="M'+(x+53)+' 568V640" stroke="#ff4d5e" stroke-width="2" stroke-dasharray="4 4"><animate attributeName="opacity" values="1;.2;1" dur=".9s" repeatCount="indefinite"/></path>').join(''));
+put('pk',[['p1','#3ef08a',1.8],['p2','#2fd8ff',1.6],['p3','#ffb020',1.4]].map(([p,c,d])=>[0,d/2].map(b=>'<rect x="-7" y="-7" width="14" height="14" rx="2" fill="'+c+'"><animateMotion dur="'+d+'s" begin="'+b+'s" repeatCount="indefinite"><mpath href="#'+p+'"/></animateMotion></rect>').join('')).join(''));
+
+/* ---------- scroll engine ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scn=$('scn'),scene=document.querySelector('.scene');
+if(RM&&scn&&scn.pauseAnimations)scn.pauseAnimations();
+const layers=[...scn.querySelectorAll('[data-d]')].map(g=>[g,+g.dataset.d]);
+const K=[[0,800,470,.8],[.06,800,470,.8],[.17,560,620,1.5],[.28,560,620,1.5],[.37,1090,395,1.75],[.48,1090,395,1.75],[.57,790,215,1.8],[.67,790,215,1.8],[.76,1315,170,1.8],[.86,1315,170,1.8],[.96,800,470,.86],[1,800,470,.86]];
+const TH=[.12,.33,.53,.72,.9];
+const ease=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2;
+const cam=p=>{let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const a=K[i],b=K[i+1],f=ease(Math.min(1,Math.max(0,(p-a[0])/(b[0]-a[0]||1))));return[1,2,3].map(j=>a[j]+(b[j]-a[j])*f)};
+const caps=[...document.querySelectorAll('.cap')],rail=[...document.querySelectorAll('#rail span')],intro=$('intro');
+const heroW=document.querySelector('.hero .wrap');
+const say=$('say');
+if(say){const hl=['machines','shop','floor','business,','clock.'];say.innerHTML=say.textContent.trim().split(/\s+/).map(x=>'<span'+(hl.includes(x)?' class="hl"':'')+'>'+x+'</span> ').join('')}
+const words=say?[...say.children]:[];
+const belt=$('belt');
+let tick=false,lastS=-1,smooth=null;
+const frame=()=>{
+ tick=false;
+ const vh=innerHeight,vw=innerWidth;
+ /* hero: layered fade and drift */
+ if(heroW&&!RM){const y=Math.min(scrollY,vh);heroW.style.transform='translateY('+(y*.28)+'px) scale('+(1-y/vh*.06)+')';heroW.style.opacity=String(Math.max(0,1-y/vh*1.1))}
+ /* pinned factory */
+ if(scene){
+  const r=scene.getBoundingClientRect();
+  const target=Math.min(1,Math.max(0,-r.top/(r.height-vh)));
+  smooth=(smooth===null||RM)?target:smooth+(target-smooth)*.18;
+  const p=smooth;
+  if(Math.abs(target-smooth)>.0005)req();
+  const[fx,fy,s]=cam(p);
+  const port=vw/vh<1,k=port?.66:vw/vh<1.4?.84:1,cx=port?800:880,cy=port?330:440;
+  for(const[g,d]of layers){const sd=(1+(s-1)*d)*k;g.setAttribute('transform','translate('+cx+' '+cy+') scale('+sd.toFixed(4)+') translate('+(-(800+(fx-800)*d)).toFixed(1)+' '+(-(450+(fy-450)*d)).toFixed(1)+')')}
+  let st=0;while(st<TH.length&&p>=TH[st])st++;
+  const lv=st>=1&&st<=4?st:0;
+  if(st!==lastS){lastS=st;scn.dataset.s=lv;caps.forEach((c,i)=>c.classList.toggle('on',i===st-1));rail.forEach((x,i)=>x.classList.toggle('on',i===lv-1))}
+  rail.forEach((x,i)=>{const a=TH[i],b=TH[i+1];x.style.setProperty('--f',Math.min(1,Math.max(0,(p-a)/(b-a))).toFixed(3))});
+  intro.style.opacity=String(Math.max(0,1-p/.08));intro.style.transform='translateY('+(-p*900)+'px) scale('+(1+p*2)+')';
+ }
+ /* words light up */
+ if(say){const r=say.getBoundingClientRect();const q=RM?1:Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const n=Math.round(q*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<n))}
+ /* conveyor belt drift */
+ if(belt&&!RM)belt.style.backgroundPosition=(-scrollY*.6)+'px 0';
+};
+const req=()=>{if(!tick){tick=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+frame();
+
+/* ---------- staged reveals ---------- */
+const rv=[...document.querySelectorAll('.rv')];
+document.querySelectorAll('.stag').forEach(g=>[...g.children].forEach((c,i)=>{c.classList.add('rv');c.style.setProperty('--i',i%6);rv.push(c)}));
+if('IntersectionObserver' in window&&!RM){
+ document.documentElement.classList.add('js');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ rv.forEach(x=>{const b=x.getBoundingClientRect();if(b.top<innerHeight)x.classList.add('in');io.observe(x)});
+}
+}
+</script>
+</body>
+</html>
