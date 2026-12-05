@@ -97,7 +97,8 @@ svg{display:block}
  <a href="#road"><span>5 On site</span><i></i></a>
  <a href="#night"><span>6 Night shift</span><i></i></a>
  <a href="#tools"><span>7 Toolbox</span><i></i></a>
-  <a href="#contact"><span>Clock in</span><i></i></a>
+  <a href="#gifts"><span>Gift shop</span><i></i></a>
+ <a href="#contact"><span>Clock in</span><i></i></a>
 </nav>
 
 <style>
@@ -136,6 +137,12 @@ svg{display:block}
 .key:focus-visible{outline:3px solid #3fe6ff;outline-offset:3px}
 .key.y{background:var(--y)}
 .key svg{width:18px;height:18px;flex:none}
+.vgo{margin:2px 0 14px}
+.key.go{min-height:56px;padding:10px 24px;background:var(--y);font:400 clamp(16px,1.7vw,20px)/1 Bungee,Impact,sans-serif;animation:gopulse 2.2s ease-in-out infinite}
+.key.go svg{width:20px;height:20px}
+@keyframes gopulse{0%,100%{box-shadow:0 4px 0 var(--ink),0 0 0 0 #ffd23fb0}60%{box-shadow:0 4px 0 var(--ink),0 0 0 14px #ffd23f00}}
+.chips.sm .key{min-height:40px;padding:6px 12px;font-size:14px}
+body.visiting .key.go{animation:none;background:#46e88a}
 .view{position:relative;background:#bfe3d6;min-height:340px}
 .view svg{width:100%;height:100%;position:absolute;inset:0}
 .sfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px;background:#0b1428;border-top:3px solid var(--ink)}
@@ -170,13 +177,14 @@ svg{display:block}
    <div class="sbar"><span><span class="lmp"></span><b class="gl" id="st" data-t="LINE 1 RUNNING">LINE 1 RUNNING</b></span><span class="op">OPERATOR: OM GOSWAMI</span><span id="clk" style="color:#9fb3d6">IST --:--</span></div>
    <div class="sgrid">
     <div class="face">
-     <p class="tag">&gt; operator profile loaded</p>
+     <p class="tag" id="vtag">&gt; welcome, visitor. your pass is ready</p>
      <h1>Om<br>Goswami</h1>
      <p class="role">Senior Consultant, MES &amp; SCADA<span>Tech Lead and Team Lead, 24/7 Global Support</span></p>
      <p class="where">ROIMA Intelligence, Ahmedabad, Gujarat, India</p>
      <p class="sum">I design, build and integrate Manufacturing Execution Systems on AVEVA/Wonderware and ABB (Hitachi) platforms, linking machines on the shop floor to SAP and Infor M3 for manufacturing and FMCG clients across Europe.</p>
-     <div class="chips">
-      <a class="key y" href="mailto:goswamiom000@gmail.com"><svg viewBox="0 0 24 24" class="ink" style="stroke-width:2.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+     <div class="vgo"><button class="key go" id="startv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8Z" fill="#1d1a2b"/></svg>Start the visit</button></div>
+     <div class="chips sm">
+      <a class="key" href="mailto:goswamiom000@gmail.com"><svg viewBox="0 0 24 24" class="ink" style="stroke-width:2.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
       <a class="key" href="https://www.linkedin.com/in/omgoswami/">LinkedIn</a>
       <a class="key" href="https://github.com/ohhhhhhhm">GitHub</a>
      </div>
@@ -238,7 +246,7 @@ svg{display:block}
    </div>
   </div>
  </div>
- <div class="cue"><i>&darr;</i> scroll to start the shift</div>
+ <div class="cue"><i>&darr;</i> or scroll to wander on your own</div>
 </section>
 
 <style>
@@ -290,7 +298,7 @@ svg{display:block}
 .gen li:not(.done):not(.now) button{color:#8a8698}
 @media(max-width:600px){.tag{left:10px;bottom:10px;width:auto;max-width:72vw;padding:5px 26px 5px 8px;gap:8px}.pb{display:none}.tic{width:32px;height:32px}.tx b{font-size:13px}.tx small{font-size:15px}.gen{left:10px;bottom:76px}}
 </style>
-<button class="tag" id="tag" aria-expanded="false" aria-controls="gen" aria-label="Batch tracker: show batch genealogy"><svg class="tic" id="tic" viewBox="0 0 40 40" aria-hidden="true"></svg><span class="tx"><small>BATCH OG-0001 &middot; <span id="tn">1</span>/13</small><b id="tl">Raw material received</b><span class="pb"><i id="pb"></i></span></span></button>
+<button class="tag" id="tag" aria-expanded="false" aria-controls="gen" aria-label="Batch tracker: show batch genealogy"><svg class="tic" id="tic" viewBox="0 0 40 40" aria-hidden="true"></svg><span class="tx"><small>BATCH OG-0001 &middot; <span id="tn">1</span>/14</small><b id="tl">Raw material received</b><span class="pb"><i id="pb"></i></span></span></button>
 <div class="gen" id="gen" hidden><p>Batch OG-0001 genealogy</p><ol id="genl"></ol></div>
 
 <style>
@@ -509,8 +517,9 @@ svg{display:block}
 .road{background:#8fd3ff;position:relative;overflow:hidden}
 .road .wrap{position:relative}
 .road .lead{max-width:52ch;margin:14px 0 0}
-.sky{position:relative;height:clamp(220px,30vw,320px);margin:20px 0 10px}
-.sky svg{width:100%;height:100%}
+.sky{position:relative;height:clamp(220px,30vw,320px);margin:clamp(40px,6vw,80px) 0 10px}
+.sky svg{width:100%;height:100%;overflow:visible}
+.sky .hs.hi .arm.wv{animation-duration:.18s}
 .cl{animation:cl 30s linear infinite}@keyframes cl{from{transform:translateX(-120px)}to{transform:translateX(1300px)}}
 .cli{margin:6px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px}
 .cli b{margin-right:4px}
@@ -525,7 +534,7 @@ svg{display:block}
   <div class="sky hsw"><div class="bub" role="status" aria-live="polite"></div>
    <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" aria-label="Om waves from a plane flying from Ahmedabad to the world">
     <g fill="#fff" stroke="#1d1a2b" stroke-width="3"><g class="cl"><path d="M60 70a24 24 0 0 1 44-14 20 20 0 0 1 34 18H60Z"/></g><g class="cl" style="animation-delay:-14s"><path d="M300 40a24 24 0 0 1 44-14 20 20 0 0 1 34 18h-78Z"/></g></g>
-    <path id="arc" d="M90 250 C 360 20, 840 20, 1086 182" fill="none" stroke="#1d1a2b" stroke-width="3" stroke-dasharray="10 10"/>
+    <path id="arc" d="M90 250 C 360 64, 840 64, 1086 182" fill="none" stroke="#1d1a2b" stroke-width="3" stroke-dasharray="10 10"/>
     <g><circle cx="90" cy="250" r="12" fill="#ff8a1f" stroke="#1d1a2b" stroke-width="3"/><text x="90" y="290" text-anchor="middle" font-family="Bungee" font-size="20" fill="#1d1a2b">Ahmedabad</text></g>
     <g><circle cx="1110" cy="196" r="30" fill="#3fa7ff" stroke="#1d1a2b" stroke-width="3"/><path d="M1094 178q12-6 18 4t-4 16-14-4ZM1116 200q12-4 16 6t-8 14-10-8Z" fill="#46e88a" stroke="#1d1a2b" stroke-width="2.5"/><path d="M1080 196h60M1110 166c-14 18-14 42 0 60M1110 166c14 18 14 42 0 60" fill="none" stroke="#1d1a2b" stroke-width="1.5" opacity=".45"/><text x="1110" y="256" text-anchor="middle" font-family="Bungee" font-size="20" fill="#1d1a2b">The world</text></g>
     <path d="M250 292q15-7 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0" fill="none" stroke="#1d1a2b" stroke-width="2.5" opacity=".45"/><g class="sail"><path d="M262 278h124l-16 18h-94Z" fill="#e0484f" stroke="#1d1a2b" stroke-width="3" stroke-linejoin="round"/><rect x="278" y="258" width="28" height="20" fill="#2f7fd1" stroke="#1d1a2b" stroke-width="2.5"/><rect x="306" y="258" width="28" height="20" fill="#ffd23f" stroke="#1d1a2b" stroke-width="2.5"/><rect x="292" y="238" width="28" height="20" fill="#46e88a" stroke="#1d1a2b" stroke-width="2.5"/><path d="M352 278v-26h14v26" fill="#fff" stroke="#1d1a2b" stroke-width="2.5"/></g>
@@ -739,6 +748,87 @@ svg{display:block}
 </section>
 
 <style>
+.gifts{background:#ffd9e6;position:relative;overflow:hidden}
+.gifts::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ff4f7b33 2px,transparent 2.5px),radial-gradient(#3fa7ff2b 2px,transparent 2.5px);background-size:34px 34px,46px 46px;background-position:0 0,17px 23px;pointer-events:none}
+.gifts .wrap{position:relative}
+.gifts .lead{max-width:52ch;margin:14px 0 30px}
+.hampers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.gift{background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:0 7px 0 var(--ink);overflow:hidden}
+.gopen{display:block;width:100%;background:none;border:0;padding:16px 16px 8px;cursor:pointer;text-align:center;font:inherit;color:inherit}
+.gopen:focus-visible{outline:3px solid var(--o);outline-offset:-6px;border-radius:16px}
+.gopen svg{width:min(220px,100%);height:auto;margin:0 auto;overflow:visible}
+.gopen h3{font-size:18px;margin:6px 0 2px}
+.gopen .hint2{font:400 18px/1.2 VT323,monospace;color:#8a6a4a}
+.gift.open .hint2{color:#1f9d6b}
+.gift .bow{transform-box:fill-box;transform-origin:center;transition:transform .55s cubic-bezier(.3,1.4,.5,1),opacity .55s}
+.gift.open .bow{transform:translate(70px,-70px) rotate(70deg);opacity:0}
+.gift .cello{transition:opacity .45s}.gift.open .cello{opacity:0}
+.gift .it{transition:transform .6s cubic-bezier(.3,1.7,.5,1) var(--d,0s)}
+.gift.open .it{transform:translateY(-36px)}
+.gift:not(.open) .gopen:hover svg{animation:wob .5s ease-in-out}
+@keyframes wob{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.gcard{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.gift.open .gcard{grid-template-rows:1fr}
+.gcard>div{overflow:hidden}
+.gcard .in{padding:4px 18px 18px;border-top:2px dashed #1d1a2b40}
+.gcard p{margin:12px 0 10px;font-size:15.5px}
+.gcard .row2{display:flex;flex-wrap:wrap;gap:8px}
+.gcard .key{min-height:40px;padding:6px 12px;font-size:14px}
+@media(max-width:860px){.hampers{grid-template-columns:minmax(0,1fr)}.gopen svg{width:180px}}
+</style>
+<section class="gifts band" id="gifts" data-anim>
+ <div class="wrap">
+  <span class="kick rv">Gift shop &middot; exit this way</span>
+  <h2 class="rv">Take a hamper home</h2>
+  <p class="lead rv">Every batch on this site ends packed and ready. These three were wrapped by OG Packing and Co., gently this time. Tap one to unwrap it.</p>
+  <div class="hampers">
+   <article class="gift rv" style="--i:0">
+    <button class="gopen" aria-label="Visitor hamper" aria-expanded="false"><svg viewBox="0 0 220 230" aria-hidden="true">
+     <g class="it" style="--d:.05s"><path d="M52 110a20 20 0 0 1 40 0Z" fill="#ffd23f" stroke="#1d1a2b" stroke-width="3"/><rect x="46" y="108" width="54" height="7" rx="3" fill="#ffd23f" stroke="#1d1a2b" stroke-width="2.5"/></g>
+     <g class="it" style="--d:.15s"><rect x="100" y="86" width="30" height="36" rx="5" fill="#fff" stroke="#1d1a2b" stroke-width="3"/><path d="M130 94q12 0 12 11t-12 10" fill="none" stroke="#1d1a2b" stroke-width="3"/><path d="M108 80q-4-8 0-14M118 80q-4-8 0-14" fill="none" stroke="#9aa7b8" stroke-width="2.5" stroke-linecap="round"/></g>
+     <g class="it" style="--d:.25s"><circle cx="160" cy="104" r="17" fill="#e0a45a" stroke="#1d1a2b" stroke-width="3"/><circle cx="154" cy="99" r="2" fill="#1d1a2b"/><circle cx="164" cy="103" r="2" fill="#1d1a2b"/><circle cx="157" cy="110" r="2" fill="#1d1a2b"/></g>
+     <path class="cello" d="M24 126Q18 62 70 44Q110 34 150 44Q202 62 196 126Z" fill="#bfe9ff" opacity=".45" stroke="#fff" stroke-width="3"/>
+     <path d="M50 124Q110 20 170 124" fill="none" stroke="#1d1a2b" stroke-width="12" stroke-linecap="round"/><path d="M50 124Q110 20 170 124" fill="none" stroke="#c98a4e" stroke-width="6" stroke-linecap="round"/>
+     <path d="M28 122H192L178 212Q176 218 170 218H50Q44 218 42 212Z" fill="#c98a4e" stroke="#1d1a2b" stroke-width="3.5" stroke-linejoin="round"/>
+     <path d="M34 146H186M37 168H183M40 190H180M70 124V218M110 124V218M150 124V218" stroke="#a06c3a" stroke-width="3"/>
+     <g class="bow"><path d="M110 46q-30-22-30 0t30 0q30-22 30 0t-30 0Z" fill="#ff4f7b" stroke="#1d1a2b" stroke-width="3"/><circle cx="110" cy="46" r="7" fill="#ff4f7b" stroke="#1d1a2b" stroke-width="3"/></g>
+     <g transform="rotate(-10 186 150)"><path d="M178 136l-10-8" stroke="#1d1a2b" stroke-width="2"/><rect x="176" y="136" width="40" height="22" rx="4" fill="#fff6e0" stroke="#1d1a2b" stroke-width="2.5"/><text x="196" y="152" text-anchor="middle" font-family="VT323" font-size="15" fill="#1d1a2b">for you</text></g>
+    </svg><h3>Visitor hamper</h3><span class="hint2">tap to unwrap</span></button>
+    <div class="gcard"><div><div class="in"><p>A hard hat for next time, a coffee for the road, and the biscuit the control room operator has been looking for all shift. Please do not tell him.</p></div></div></div>
+   </article>
+   <article class="gift rv" style="--i:1">
+    <button class="gopen" aria-label="Engineer's hamper" aria-expanded="false"><svg viewBox="0 0 220 230" aria-hidden="true">
+     <g class="it" style="--d:.05s"><rect x="48" y="86" width="34" height="34" rx="4" fill="#2c3d63" stroke="#1d1a2b" stroke-width="3"/><path d="M54 80v6M62 80v6M70 80v6M78 80v6M54 120v6M62 120v6M70 120v6M78 120v6" stroke="#1d1a2b" stroke-width="2.5"/><rect x="56" y="94" width="18" height="18" rx="2" fill="#46e88a"/></g>
+     <g class="it" style="--d:.15s"><ellipse cx="114" cy="84" rx="18" ry="7" fill="#9fd8ff" stroke="#1d1a2b" stroke-width="3"/><path d="M96 84v30q0 7 18 7t18-7V84" fill="#9fd8ff" stroke="#1d1a2b" stroke-width="3"/><path d="M96 98q0 7 18 7t18-7" fill="none" stroke="#1d1a2b" stroke-width="2.5"/></g>
+     <g class="it" style="--d:.25s"><circle cx="162" cy="102" r="15" fill="#ffd23f" stroke="#1d1a2b" stroke-width="3" stroke-dasharray="7 4"/><circle cx="162" cy="102" r="10" fill="#ffd23f" stroke="#1d1a2b" stroke-width="3"/><circle cx="162" cy="102" r="4" fill="#fff" stroke="#1d1a2b" stroke-width="2"/></g>
+     <path class="cello" d="M24 126Q18 62 70 44Q110 34 150 44Q202 62 196 126Z" fill="#bfe9ff" opacity=".45" stroke="#fff" stroke-width="3"/>
+     <path d="M50 124Q110 20 170 124" fill="none" stroke="#1d1a2b" stroke-width="12" stroke-linecap="round"/><path d="M50 124Q110 20 170 124" fill="none" stroke="#c98a4e" stroke-width="6" stroke-linecap="round"/>
+     <path d="M28 122H192L178 212Q176 218 170 218H50Q44 218 42 212Z" fill="#c98a4e" stroke="#1d1a2b" stroke-width="3.5" stroke-linejoin="round"/>
+     <path d="M34 146H186M37 168H183M40 190H180M70 124V218M110 124V218M150 124V218" stroke="#a06c3a" stroke-width="3"/>
+     <g class="bow"><path d="M110 46q-30-22-30 0t30 0q30-22 30 0t-30 0Z" fill="#3fa7ff" stroke="#1d1a2b" stroke-width="3"/><circle cx="110" cy="46" r="7" fill="#3fa7ff" stroke="#1d1a2b" stroke-width="3"/></g>
+     <g transform="rotate(-10 186 150)"><path d="M178 136l-10-8" stroke="#1d1a2b" stroke-width="2"/><rect x="176" y="136" width="40" height="22" rx="4" fill="#fff6e0" stroke="#1d1a2b" stroke-width="2.5"/><text x="196" y="152" text-anchor="middle" font-family="VT323" font-size="15" fill="#1d1a2b">for you</text></g>
+    </svg><h3>Engineer's hamper</h3><span class="hint2">tap to unwrap</span></button>
+    <div class="gcard"><div><div class="in"><p>Packed with the tools I use every day, plus a well-thumbed copy of ISA-95. Batteries not included.</p><ul class="tags"><li>AVEVA MES &amp; SCADA</li><li>ABB (Hitachi) MES</li><li>SQL Server</li><li>C# .NET</li><li>Angular</li><li>SAP / Infor M3 integration</li><li>ISA-95</li></ul></div></div></div>
+   </article>
+   <article class="gift rv" style="--i:2">
+    <button class="gopen" aria-label="Hiring hamper" aria-expanded="false"><svg viewBox="0 0 220 230" aria-hidden="true">
+     <g class="it" style="--d:.05s"><rect x="44" y="86" width="44" height="30" rx="3" fill="#fff" stroke="#1d1a2b" stroke-width="3"/><path d="M44 88l22 16 22-16" fill="none" stroke="#1d1a2b" stroke-width="3"/></g>
+     <g class="it" style="--d:.15s"><rect x="98" y="74" width="26" height="46" rx="5" fill="#2c3d63" stroke="#1d1a2b" stroke-width="3"/><rect x="102" y="80" width="18" height="30" rx="2" fill="#46e88a"/></g>
+     <g class="it" style="--d:.25s"><rect x="138" y="80" width="40" height="44" rx="5" fill="#ffd23f" stroke="#1d1a2b" stroke-width="3"/><circle cx="158" cy="96" r="7" fill="#c98d5f" stroke="#1d1a2b" stroke-width="2"/><path d="M146 116q12-12 24 0" fill="none" stroke="#1d1a2b" stroke-width="2.5"/><path d="M158 80v-8" stroke="#ff4f7b" stroke-width="3"/></g>
+     <path class="cello" d="M24 126Q18 62 70 44Q110 34 150 44Q202 62 196 126Z" fill="#bfe9ff" opacity=".45" stroke="#fff" stroke-width="3"/>
+     <path d="M50 124Q110 20 170 124" fill="none" stroke="#1d1a2b" stroke-width="12" stroke-linecap="round"/><path d="M50 124Q110 20 170 124" fill="none" stroke="#c98a4e" stroke-width="6" stroke-linecap="round"/>
+     <path d="M28 122H192L178 212Q176 218 170 218H50Q44 218 42 212Z" fill="#c98a4e" stroke="#1d1a2b" stroke-width="3.5" stroke-linejoin="round"/>
+     <path d="M34 146H186M37 168H183M40 190H180M70 124V218M110 124V218M150 124V218" stroke="#a06c3a" stroke-width="3"/>
+     <g class="bow"><path d="M110 46q-30-22-30 0t30 0q30-22 30 0t-30 0Z" fill="#46e88a" stroke="#1d1a2b" stroke-width="3"/><circle cx="110" cy="46" r="7" fill="#46e88a" stroke="#1d1a2b" stroke-width="3"/></g>
+     <g transform="rotate(-10 186 150)"><path d="M178 136l-10-8" stroke="#1d1a2b" stroke-width="2"/><rect x="176" y="136" width="40" height="22" rx="4" fill="#fff6e0" stroke="#1d1a2b" stroke-width="2.5"/><text x="196" y="152" text-anchor="middle" font-family="VT323" font-size="15" fill="#1d1a2b">for you</text></g>
+    </svg><h3>Hiring hamper</h3><span class="hint2">tap to unwrap</span></button>
+    <div class="gcard"><div><div class="in"><p>Everything you need to bring an MES and SCADA engineer onto your team: my email, phone, LinkedIn and GitHub. Phone: <b class="nw">+91 97127 87112</b></p><div class="row2"><button class="key y" id="gcopy">Copy my email</button><a class="key" href="https://www.linkedin.com/in/omgoswami/">LinkedIn</a><a class="key" href="https://github.com/ohhhhhhhm">GitHub</a></div></div></div></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<style>
 .contact{background:var(--y);position:relative;padding-bottom:0;overflow:hidden}
 .endz{position:relative;height:clamp(210px,24vw,300px);margin:36px calc(-1 * max(5vw,16px)) 0;overflow:hidden;border-top:3px solid var(--ink);background:repeating-linear-gradient(-45deg,#f2bf12 0 2px,transparent 2px 16px) var(--y)}
 .tape{position:absolute;left:-10%;width:120%;height:clamp(38px,4vw,50px);background:#ffd23f;border-block:4px solid var(--ink);box-shadow:0 6px 0 #00000035;transform:rotate(var(--r));display:flex;align-items:center;overflow:hidden}
@@ -769,7 +859,7 @@ svg{display:block}
 <section class="contact band" id="contact" data-anim>
  <div class="wrap">
   <div>
-   <span class="kick rv">End of shift</span>
+   <span class="kick rv">End of the tour</span>
    <h2 class="rv">Clock in with me</h2>
    <p class="lead rv">Building an MES, connecting SCADA to your ERP, or setting up support that never sleeps? Punch the card and say hello.</p>
    <div class="chips rv"><button class="key y" id="punch">Punch in: copy my email</button><a class="key" href="mailto:goswamiom000@gmail.com">Write an email</a></div>
@@ -797,6 +887,17 @@ svg{display:block}
 </section>
 
 <style>
+.guide{position:fixed;left:20px;bottom:var(--gb,84px);z-index:26;transform:translateY(240%);transition:transform .45s cubic-bezier(.3,1.4,.5,1),bottom .3s;pointer-events:none}
+.guide.show{transform:none}
+.gbtn{pointer-events:auto;background:none;border:0;padding:0;width:56px;cursor:pointer;display:block}
+.gbtn svg{width:100%;height:auto;display:block;overflow:visible}
+.gbtn:focus-visible{outline:3px solid var(--o);outline-offset:2px;border-radius:8px}
+.gbob{animation:bob 2.2s ease-in-out infinite}
+.arm.fg{transform-origin:0 100%;animation:fgw 1.6s ease-in-out infinite}@keyframes fgw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg)}}
+.gsay{position:absolute;left:60px;bottom:40px;width:max-content;max-width:min(300px,calc(100vw - 100px));background:var(--paper);border:3px solid var(--ink);border-radius:14px 14px 14px 4px;box-shadow:0 4px 0 var(--ink);padding:8px 12px;font-size:14.5px;line-height:1.35;opacity:0;transform:translateY(8px) scale(.94);transform-origin:0 100%;transition:opacity .25s,transform .25s;pointer-events:none}
+.gsay.on{opacity:1;transform:none}
+.gsay b{display:block;font:400 18px/1 VT323,monospace;color:#5b5870;margin-bottom:2px}
+@media(max-width:600px){.guide{left:12px}.gbtn{width:42px}.gsay{left:44px;bottom:34px;font-size:13.5px;max-width:calc(100vw - 80px)}}
 .sb{position:fixed;right:14px;bottom:14px;z-index:25;display:grid;grid-template-columns:auto auto;align-items:baseline;gap:0 10px;padding:8px 14px 8px;background:#13203a;color:#eaf2ff;border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);font:400 18px/1 VT323,monospace;cursor:pointer;transform:translateY(160%);transition:transform .45s cubic-bezier(.3,1.4,.5,1);text-align:left}
 .sb.show{transform:none}
 .sb.thru,.tag.thru{opacity:.3;pointer-events:none}
@@ -855,6 +956,7 @@ body.panic .look,body.panic .lookup{animation:look .45s ease-in-out infinite}
 .zbody{transition:opacity .18s,transform .18s}
 .zbody.sw{opacity:0;transform:translateX(var(--sx,20px))}
 </style>
+<div class="guide" id="guide"><button class="gbtn" id="gbtn" aria-label="Mini guide: repeat the tip"><svg viewBox="-30 -112 72 116" id="gsvg" aria-hidden="true"></svg></button><div class="gsay" id="gsay" role="status" aria-live="polite"></div></div>
 <button class="sb" id="sb" aria-expanded="false" aria-controls="sbp" aria-label="Story score"><span class="sbl">SCORE</span><b id="sbn">0000</b><small id="sbs">stories 0</small></button>
 <div class="sbp" id="sbp" hidden><b>Find the stories</b><p>Tap people, machines and job notes. Every new story scores a point with a ding. Catch the boxes that fall off the night truck for bonus points.</p><p id="sbx"></p><button class="key" id="sbreset">Reset score</button></div>
 <div class="redal" aria-hidden="true"></div><div class="calm" id="calm" aria-hidden="true"></div>
@@ -879,7 +981,7 @@ const W=(x,y,o={})=>{const s=o.s||1,v=o.v||'#ff8a1f',sk=o.sk||'#c98d5f',pn=o.p||
  const legs=o.sit?'<path d="M-4 -26 L14 -24 L14 -4" fill="none" stroke="'+pn+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>':'<path class="lg1" d="M-4 -26 L-5 0" stroke="'+pn+'" stroke-width="7" stroke-linecap="round"/><path class="lg2" d="M4 -26 L5 0" stroke="'+pn+'" stroke-width="7" stroke-linecap="round"/>';
  const back=o.cross||o.point||o.trophy?'':'<path d="M-8 -46 L-14 -30" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>';
  const body='<rect x="-11" y="-53" width="22" height="30" rx="9" fill="'+v+'" stroke="'+INK+'" stroke-width="2.5"/>'+(o.tie?'<path d="M0 -52l-3 4 3 14 3-14Z" fill="#e0484f" stroke="'+INK+'" stroke-width="1.5"/>':'<path d="M-10 -39H10" stroke="#fff6c8" stroke-width="3"/>');
- const arm=o.wave?'<g class="arm wv"><path d="M8 -47 L20 -68" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><circle cx="21" cy="-71" r="4.5" fill="'+sk+'" stroke="'+INK+'" stroke-width="1.5"/></g>':o.trophy?'<path d="M-8 -46 L-11 -76M8 -47 L11 -76" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><g class="bob"><path d="M-12 -102h24v8a12 12 0 0 1-24 0Z" fill="#ffd23f" stroke="'+INK+'" stroke-width="2.5"/><path d="M-3 -86h6v4h-6Z" fill="#ff8a1f" stroke="'+INK+'" stroke-width="2"/><rect x="-8" y="-82" width="16" height="5" rx="1.5" fill="#2c3d63" stroke="'+INK+'" stroke-width="2"/></g>':o.cheer?'<g class="arm chr" style="animation-delay:'+(o.cd||0)+'s"><path d="M8 -47 L15 -70" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><rect x="9" y="-87" width="14" height="17" rx="3" fill="#ffb020" stroke="'+INK+'" stroke-width="2"/><path d="M9 -84q3-6 7-2q4-5 7 1v1h-14Z" fill="#fff" stroke="'+INK+'" stroke-width="1.5"/><path d="M23 -83q6 0 6 6t-6 5" fill="none" stroke="'+INK+'" stroke-width="2"/></g>':o.cross?'<path d="M-12 -42 L12 -37M-12 -37 L12 -42" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>':o.point?'<path d="M-8 -46 L-14 -30" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><path d="M8 -47 L26 -61" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>':'<g class="arm '+(o.arm||'')+'"><path d="M8 -47 L17 -31" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>'+tool+(o.tap?'<circle class="tap" cx="18" cy="-30" r="3.5" fill="'+sk+'" stroke="'+INK+'" stroke-width="1.5"/>':'')+'</g>';
+ const arm=o.flag?'<g class="arm fg"><path d="M8 -47 L15 -66" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><path d="M16 -64V-108" stroke="'+INK+'" stroke-width="2.5" stroke-linecap="round"/><path d="M16 -108h24l-6 7 6 7H16Z" fill="#46e88a" stroke="'+INK+'" stroke-width="2"/></g>':o.wave?'<g class="arm wv"><path d="M8 -47 L20 -68" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><circle cx="21" cy="-71" r="4.5" fill="'+sk+'" stroke="'+INK+'" stroke-width="1.5"/></g>':o.trophy?'<path d="M-8 -46 L-11 -76M8 -47 L11 -76" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><g class="bob"><path d="M-12 -102h24v8a12 12 0 0 1-24 0Z" fill="#ffd23f" stroke="'+INK+'" stroke-width="2.5"/><path d="M-3 -86h6v4h-6Z" fill="#ff8a1f" stroke="'+INK+'" stroke-width="2"/><rect x="-8" y="-82" width="16" height="5" rx="1.5" fill="#2c3d63" stroke="'+INK+'" stroke-width="2"/></g>':o.cheer?'<g class="arm chr" style="animation-delay:'+(o.cd||0)+'s"><path d="M8 -47 L15 -70" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><rect x="9" y="-87" width="14" height="17" rx="3" fill="#ffb020" stroke="'+INK+'" stroke-width="2"/><path d="M9 -84q3-6 7-2q4-5 7 1v1h-14Z" fill="#fff" stroke="'+INK+'" stroke-width="1.5"/><path d="M23 -83q6 0 6 6t-6 5" fill="none" stroke="'+INK+'" stroke-width="2"/></g>':o.cross?'<path d="M-12 -42 L12 -37M-12 -37 L12 -42" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>':o.point?'<path d="M-8 -46 L-14 -30" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/><path d="M8 -47 L26 -61" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>':'<g class="arm '+(o.arm||'')+'"><path d="M8 -47 L17 -31" stroke="'+sk+'" stroke-width="6" stroke-linecap="round"/>'+tool+(o.tap?'<circle class="tap" cx="18" cy="-30" r="3.5" fill="'+sk+'" stroke="'+INK+'" stroke-width="1.5"/>':'')+'</g>';
  const top=o.topx?o.topx:o.head?'<path d="M-13 -62a13 13 0 0 1 26 0" fill="none" stroke="'+INK+'" stroke-width="3"/><rect x="9" y="-66" width="7" height="10" rx="3" fill="#ff4f7b" stroke="'+INK+'" stroke-width="2"/><path d="M14 -58q6 6 0 10" fill="none" stroke="'+INK+'" stroke-width="2"/>':o.hair?'<path d="M-10 -64a10 10 0 0 1 20 -2q-5-3-9 0q-6-4-11 2Z" fill="#2b2233" stroke="'+INK+'" stroke-width="2"/>':'<path d="M-11 -65a11 11 0 0 1 22 0Z" fill="'+hat+'" stroke="'+INK+'" stroke-width="2.5"/><rect x="-12" y="-67" width="28" height="4" rx="2" fill="'+hat+'" stroke="'+INK+'" stroke-width="2"/>';
  const head='<g'+(o.look?' class="look"':o.lookup?' class="lookup"':'')+'><circle cy="-63" r="10" fill="'+sk+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="4" cy="-64" r="1.7" fill="'+INK+'"/><path d="M3 -59q3 2 6 0" fill="none" stroke="'+INK+'" stroke-width="1.8" stroke-linecap="round"/>'+top+'<text class="exc" x="-5" y="-80" font-family="Bungee,Impact,sans-serif" font-size="17" fill="#ff2b4a" stroke="'+INK+'" stroke-width="1.2">!</text><path class="swt" d="M-13 -71q3 5 0 7q-3-2 0-7Z" fill="#9fd8ff" stroke="'+INK+'" stroke-width="1"/></g>';
  return '<g transform="translate('+x+' '+y+') scale('+s+')"><g'+f+'>'+legs+back+(o.behind||'')+body+arm+head+'</g></g>'};
@@ -902,10 +1004,10 @@ const closeB=x=>document.querySelectorAll('.bub.on').forEach(b=>{if(b!==x)b.clas
 const say=(wrap,el,title,txt)=>{const bub=wrap.querySelector('.bub');closeB(bub);const vr=wrap.getBoundingClientRect();let x,y,below=false;
  if(el){const r=el.getBoundingClientRect();x=r.left+r.width/2-vr.left;y=r.top-vr.top;if(y<140){below=true;y=Math.min(r.bottom-vr.top,vr.height-20)}}else{x=vr.width/2;y=vr.height*.45}
  const half=Math.min(140,vr.width*.42);x=Math.max(half,Math.min(vr.width-half,x));
- bub.classList.toggle('below',below);bub.style.left=x+'px';bub.style.top=y+'px';bub.innerHTML='';const b=document.createElement('b');b.textContent=title;bub.append(b,document.createTextNode(txt));bub.classList.remove('on');void bub.offsetWidth;bub.classList.add('on')};
+ bub.classList.toggle('below',below);bub.style.left=x+'px';bub.style.top=y+'px';bub.innerHTML='';if(title){const b=document.createElement('b');b.textContent=title;bub.append(b)}bub.append(document.createTextNode(txt));bub.classList.remove('on');void bub.offsetWidth;bub.classList.add('on')};
 let sleepT=0;const op=$('op'),nwrap=$('nwrap');
 const wake=()=>{op.classList.add('awake');op.setAttribute('aria-label','Night shift engineer, awake');say(nwrap,op.querySelector('.hd'),'Night shift engineer','Huh? Wide awake! Just resting my eyes. The pager would have woken me anyway, and every ticket is covered.');clearTimeout(sleepT);sleepT=setTimeout(()=>{op.classList.remove('awake');op.setAttribute('aria-label','Night shift engineer, asleep. Click to wake him');nwrap.querySelector('.bub').classList.remove('on')},5200)};
-const act=h=>{SB.award(h);if(h===op)return wake();const w=h.closest('.hsw');if(w)say(w,h,h.dataset.t,h.dataset.tip)};
+const act=h=>{SB.award(h);if(h.closest('#planeart')){h.classList.add('hi');setTimeout(()=>h.classList.remove('hi'),1600)}if(h===op)return wake();const w=h.closest('.hsw');if(w)say(w,h,h.dataset.t,h.dataset.tip)};
 document.addEventListener('click',e=>{const h=e.target.closest('.hs,#op');if(h){act(h);return}if(!e.target.closest('.sfoot'))closeB(null)});
 document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.hs,#op');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(h)}if(e.key==='Escape')closeB(null)});
 /* alarm: siren, red alert, panic and calm */
@@ -920,7 +1022,7 @@ const sirenOn=()=>{try{if(!AC||siren)return;actx=actx||new AC();if(actx.resume)a
 const sirenOff=()=>{clearTimeout(silT);if(!siren||!actx)return;const s=siren;siren=null;try{const t=actx.currentTime;s.g.gain.cancelScheduledValues(t);s.g.gain.setValueAtTime(s.g.gain.value,t);s.g.gain.linearRampToValueAtTime(0,t+.3);[s.o,s.lfo,s.pulse].forEach(n=>n.stop(t+.35))}catch(e){}};
 const alb=$('alb'),calmEl=$('calm'),alsil=$('alsil');
 const setSil=v=>{alsil.disabled=v;alsil.textContent=v?'SIREN OFF':'SILENCE'};
-const panic=on=>{document.body.classList.toggle('panic',on);alb.hidden=!on;if(on){clearTimeout(sleepT);op.classList.add('awake');setSil(false)}else op.classList.remove('awake')};
+const panic=on=>{document.body.classList.toggle('panic',on);if(window.GUIDE_)on?GUIDE_.speak('Alarm on line 1!','Press ACK on the HMI or in the red banner.',9000):GUIDE_.speak('Phew','Everyone is calm again. Back to the tour.');alb.hidden=!on;if(on){clearTimeout(sleepT);op.classList.add('awake');setSil(false)}else op.classList.remove('awake')};
 const isAlarm=()=>hmi.classList.contains('alarm');
 const ack=()=>{setSt('','LINE 1 RUNNING');panic(false);sirenOff();calmEl.classList.remove('go');void calmEl.offsetWidth;calmEl.classList.add('go');say(view,null,'Acknowledged','Alarm cleared. Everyone breathes out and the line is running again.')};
 $('kgo').onclick=()=>{if(isAlarm())return say(view,null,'Acknowledge first','An active alarm blocks START. Press ACK.');setSt('','LINE 1 RUNNING');say(view,null,'Line started','Raw material is moving again.')};
@@ -1027,11 +1129,12 @@ document.addEventListener('keydown',e=>{if(zm.hidden)return;if(e.key==='Escape')
 
 /* chapter 5: Om on the plane, waving */
 put('planeart','<g transform="scale(1.7)"><path d="M-40 -9L-51 -28H-38L-26 -9Z" fill="#ff8a1f" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>'+
- H('Om','Off to an on-site go-live. Carry-on: one laptop, three power adapters and the whole MES design in my head.',W(-4,-9,{s:.68,sit:1,hair:1,v:'#ff8a1f',sk:'#c98d5f',wave:1}))+
+ H('Om','Om says Hi!',W(-4,-9,{s:.68,sit:1,hair:1,v:'#ff8a1f',sk:'#c98d5f',wave:1,behind:'<rect x="-22" y="-54" width="13" height="26" rx="5" fill="#3fa7ff" stroke="'+INK+'" stroke-width="2.5"/><path d="M-20 -46h9" stroke="'+INK+'" stroke-width="2"/>'}))+
  '<path d="M-48 0Q-48 -10 -32 -10H28Q46 -10 52 0Q46 9 28 9H-32Q-48 9 -48 0Z" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><path d="M34 -8Q44 -6 48 -1H34Z" fill="#9fd8ff" stroke="'+INK+'" stroke-width="1.5"/><path d="M-38 3H40" stroke="#ff8a1f" stroke-width="3"/>'+
  [-24,-14,8,18].map(x=>'<circle cx="'+x+'" cy="-3" r="2.4" fill="#9fd8ff" stroke="'+INK+'" stroke-width="1.2"/>').join('')+
  '<path d="M-6 3L-20 25H-7L13 3Z" fill="#ff8a1f" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/></g>');
 
+{const om=document.querySelector('#planeart .hs');if(om)om.dataset.t='';}
 /* chapter 6 night */
 let stars='';let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
 for(let i=0;i<(innerWidth<700?36:70);i++)stars+='<circle cx="'+(rnd()*100).toFixed(1)+'%" cy="'+(rnd()*100).toFixed(1)+'%" r="'+(rnd()*1.6+.6).toFixed(1)+'"'+(i%4?'':' class="tw" style="animation-delay:-'+(rnd()*2).toFixed(1)+'s"')+'/>';
@@ -1076,15 +1179,16 @@ const IC=[
  '<circle cx="31" cy="8" r="5" fill="#ffe9a8" stroke="#1d1a2b" stroke-width="2"/><rect x="3" y="14" width="22" height="15" rx="2" fill="#e0484f" stroke="#1d1a2b" stroke-width="2.5"/><rect x="25" y="19" width="11" height="10" rx="2" fill="#ffd23f" stroke="#1d1a2b" stroke-width="2.5"/><circle cx="10" cy="31" r="3.5" fill="#56657f" stroke="#1d1a2b" stroke-width="2"/><circle cx="30" cy="31" r="3.5" fill="#56657f" stroke="#1d1a2b" stroke-width="2"/>',
  '<rect x="5" y="31" width="30" height="5" fill="#a06c3a" stroke="#1d1a2b" stroke-width="2"/><rect x="6" y="19" width="13" height="12" fill="#d99a4e" stroke="#1d1a2b" stroke-width="2"/><rect x="21" y="19" width="13" height="12" fill="#d99a4e" stroke="#1d1a2b" stroke-width="2"/><rect x="13" y="7" width="13" height="12" fill="#d99a4e" stroke="#1d1a2b" stroke-width="2"/>',
  '<path d="M3 34h34" stroke="#a06c3a" stroke-width="4" stroke-linecap="round"/><g transform="translate(4 5) scale(.6)"><use href="#btlL"/></g><g transform="translate(14 5) scale(.6)"><use href="#btlL"/></g><g transform="translate(24 5) scale(.6)"><use href="#btlL"/></g>',
+ '<path d="M5 17h30l-4 18H9Z" fill="#c98a4e" stroke="#1d1a2b" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 17q10-14 20 0" fill="none" stroke="#1d1a2b" stroke-width="2.5"/><path d="M20 10q-7-6-7 0t7 0q7-6 7 0t-7 0Z" fill="#ff4f7b" stroke="#1d1a2b" stroke-width="1.5"/><path d="M8 24h24M9 30h22" stroke="#a06c3a" stroke-width="2"/>',
  '<circle cx="20" cy="20" r="15" fill="#46e88a" stroke="#1d1a2b" stroke-width="2.5"/><path d="M13 20l5 5 9-10" fill="none" stroke="#1d1a2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'];
-const STEPS=[['top','Raw material received'],['spark','Recipe and spec'],['firstcode','Batched and mixed'],['plant','Filled and capped',0],['plant','Process monitored',1],['plant','Labelled, QC passed',2],['plant','Booked in the ERP',3],['jobs','Packed into cartons'],['road','Shipped'],['night','In transit, tracked 24/7'],['tools','Received at the customer'],['award','On the shelf'],['contact','Batch closed']];
-const SECBASE={top:0,spark:1,firstcode:2,plant:3,jobs:7,road:8,night:9,tools:10,award:11,contact:12};
+const STEPS=[['top','Raw material received'],['spark','Recipe and spec'],['firstcode','Batched and mixed'],['plant','Filled and capped',0],['plant','Process monitored',1],['plant','Labelled, QC passed',2],['plant','Booked in the ERP',3],['jobs','Packed into cartons'],['road','Shipped'],['night','In transit, tracked 24/7'],['tools','Received at the customer'],['award','On the shelf'],['gifts','Packed as gift hampers'],['contact','Batch closed']];
+const SECBASE={top:0,spark:1,firstcode:2,plant:3,jobs:7,road:8,night:9,tools:10,award:11,gifts:12,contact:13};
 const secs=[...document.querySelectorAll('[data-anim]')];
 const tag=$('tag'),gen=$('gen'),tic=$('tic');let cur=-1;
 const drawGen=()=>{$('genl').innerHTML=STEPS.map((x,i)=>'<li class="'+(i<cur?'done':i===cur?'now':'')+'"><button data-i="'+i+'"><i>'+(i<cur?'&#10003;':'')+'</i>'+x[1]+'</button></li>').join('')};
 const setStep=i=>{if(i===cur)return;cur=i;tic.innerHTML=IC[i];tic.classList.remove('pop');void tic.getBBox;requestAnimationFrame(()=>tic.classList.add('pop'));$('tn').textContent=i+1;$('tl').textContent=STEPS[i][1];$('pb').style.width=((i+1)/STEPS.length*100)+'%';if(!gen.hidden)drawGen()};
 const plantP=()=>{const r=plant.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
-const track=()=>{const vh=innerHeight;let si=0;for(let i=0;i<secs.length;i++)if(secs[i].getBoundingClientRect().top<vh*.5)si=i;const id=secs[si].id;let st=SECBASE[id]||0;if(id==='plant')st+=Math.round(plantP()*3);setStep(st);tag.classList.toggle('show',scrollY>vh*.35)};
+const track=()=>{const vh=innerHeight;let si=0;for(let i=0;i<secs.length;i++)if(secs[i].getBoundingClientRect().top<vh*.5)si=i;const id=secs[si].id;let st=SECBASE[id]||0;const stn=id==='plant'?Math.round(plantP()*3):0;st+=stn;setStep(st);tag.classList.toggle('show',scrollY>vh*.35||document.body.classList.contains('visiting'));if(window.GUIDE_)GUIDE_.update(id,stn)};
 tag.addEventListener('click',e=>{e.stopPropagation();const open=gen.hidden;gen.hidden=!open;tag.setAttribute('aria-expanded',open);if(open)drawGen()});
 gen.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const st=STEPS[+b.dataset.i],el=$(st[0]);let y=el.getBoundingClientRect().top+scrollY;if(st[2]!==undefined)y+=(el.offsetHeight-innerHeight)*(st[2]/3)+2;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});gen.hidden=true;tag.setAttribute('aria-expanded','false')});
 document.addEventListener('click',e=>{if(!gen.hidden&&!gen.contains(e.target)){gen.hidden=true;tag.setAttribute('aria-expanded','false')}});
@@ -1170,7 +1274,7 @@ const game=(()=>{
 /* story score: find every story, catch falling boxes */
 const SB=(()=>{
  const sb=$('sb'),sbn=$('sbn'),sbs=$('sbs'),sbp=$('sbp');
- const items=[...document.querySelectorAll('.hs,#op,.tk')];const seen={};
+ const items=[...document.querySelectorAll('.hs,#op,.tk,.gopen')];const seen={};
  items.forEach(el=>{const k=(el.getAttribute('aria-label')||'story').replace(/\s+/g,' ');seen[k]=(seen[k]||0)+1;el.dataset.sid=k+'#'+seen[k]});
  const total=items.length;let found=new Set(),boxes=0,lastPt=null,lastT=0;
  try{const d=JSON.parse(localStorage.getItem('og-story-score')||'{}');(d.f||[]).forEach(id=>{if(items.some(e=>e.dataset.sid===id))found.add(id)});boxes=+d.b||0}catch(e){}
@@ -1198,8 +1302,43 @@ const SB=(()=>{
  document.addEventListener('click',e=>{if(!sbp.hidden&&!sbp.contains(e.target)){sbp.hidden=true;sb.setAttribute('aria-expanded','false')}});
  $('sbreset').onclick=e=>{e.stopPropagation();found=new Set();boxes=0;save();draw(true);vis()};
  addEventListener('scroll',vis,{passive:true});draw(false);vis();
- return{award}
+ return{award,ding}
 })();
+
+
+/* mini guide: mini Om walks the visitor through the site */
+const GUIDE=(()=>{
+ const g=$('guide'),say_=$('gsay'),gb=$('gbtn'),gameS=$('game');let key='',hideT=0,pendT=0;
+ put('gsvg','<g class="gbob">'+W(0,0,{v:'#ff8a1f',sk:'#c98d5f',flag:1,behind:'<rect x="-21" y="-53" width="12" height="24" rx="5" fill="#3fa7ff" stroke="'+INK+'" stroke-width="2.5"/>'})+'</g>');
+ const GL={top:['Mini Om, your guide','Hi! Press START THE VISIT and stay behind the yellow lines.'],
+  game:['Warm-up','Beat the forklift high score before the shift starts. Space or tap to jump.'],
+  spark:['Chapter 1','School, higher secondary, then a degree in ECE. Scroll and watch me grow up.'],
+  firstcode:['Chapter 2','Two internships: Python by day, a 16-bit counter by night.'],
+  plant0:['Level 1, field','Robots, conveyors and PLCs. Everyone here has a story, so tap them.'],
+  plant1:['Level 2, control room','Mind the supervisor reading over your shoulder.'],
+  plant2:['Level 3, MES','My home turf. That printer only jams during audits.'],
+  plant3:['Level 4, ERP','Where the plan finally meets reality.'],
+  jobs:['Chapter 4','My job sheet. Tap any note to zoom in.'],
+  road:['Chapter 5','Look up, that is me on the plane. Tap me to say hi.'],
+  night:['Chapter 6','Shh, someone is napping. Tap him if you dare, and catch the falling boxes.'],
+  tools:['Chapter 7','The toolbox. Flip a switch to isolate a module.'],
+  award:['Achievement','April 2025. Yes, there was a party.'],
+  gifts:['Gift shop','Before you leave, grab a hamper. Packed gently this time, I promise.'],
+  contact:['End of the tour','Thanks for visiting! Clock in and say hello.']};
+ const speak=(t,m,ms)=>{say_.innerHTML='';const b=document.createElement('b');b.textContent=t;say_.append(b,document.createTextNode(m));say_.classList.remove('on');void say_.offsetWidth;say_.classList.add('on');clearTimeout(hideT);hideT=setTimeout(()=>say_.classList.remove('on'),ms||(innerWidth<600?5000:7000))};
+ const place=()=>{const t=$('tag');g.style.setProperty('--gb',((t.classList.contains('show')?t.offsetHeight+12:6))+'px')};
+ const update=(id,station)=>{const vh=innerHeight,show=document.body.classList.contains('visiting')||scrollY>vh*.35;g.classList.toggle('show',show);place();if(!show)return;
+  const gr=gameS.getBoundingClientRect();let k=(gr.top<vh*.6&&gr.bottom>vh*.35)?'game':id==='plant'?'plant'+station:id;
+  if(k!==key&&GL[k]){key=k;clearTimeout(pendT);pendT=setTimeout(()=>{if(document.body.classList.contains('panic'))return;speak(GL[k][0],GL[k][1])},380)}};
+ gb.addEventListener('click',e=>{e.stopPropagation();if(say_.classList.contains('on')){say_.classList.remove('on');return}const l=GL[key]||GL.top;speak(l[0],l[1])});
+ addEventListener('resize',place);
+ return{update,speak}
+})();
+
+window.GUIDE_=GUIDE;
+$('startv').onclick=()=>{document.body.classList.add('visiting');$('vtag').textContent='> visitor checked in. enjoy the tour';SB.ding();$('startv').lastChild.textContent='Visit started';GUIDE.speak('Welcome aboard!','Follow me. First stop: a quick warm-up.');setTimeout(()=>{$('game').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})},450);setTimeout(track,60)};
+document.querySelectorAll('.gopen').forEach(b=>b.addEventListener('click',()=>{const g=b.closest('.gift');const o=!g.classList.contains('open');g.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.querySelector('.hint2').textContent=o?'unwrapped, enjoy':'tap to unwrap';if(o)SB.award(b)}));
+$('gcopy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText('goswamiom000@gmail.com');ok=true}catch(e){}$('gcopy').textContent=ok?'Email copied':'goswamiom000@gmail.com'};
 
 /* -------- scroll engine: transforms only, no smoothing loop -------- */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
